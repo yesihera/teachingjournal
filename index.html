@@ -1,0 +1,957 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Teacher's Register</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23FF9FD1'/%3E%3Cpath d='M16 25s-8-4.8-8-10.4C8 11.600 10 10 12.200 10c1.600 0 2.900.9 3.800 2.200C16.900 10.900 18.200 10 19.800 10 22 10 24 11.600 24 14.600 24 20.200 16 25 16 25z' fill='%234B2A5C'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: soft pink-and-lilac school register. Pastel fills with thin orchid outlines and gentle pink offset shadows;
+   each class has its own pastel color (grid header, labels); scores sit on mint, butter, peach or rose by band.
+   Fredoka for headings, Nunito for text. Plum ink instead of black keeps the whole page soft. */
+:root {
+  --bg: #FFF1F8;
+  --surface: #FFFDFE;
+  --ink: #4B2A5C;
+  --muted: #80598F;
+  --line: #F2D6E8;
+  --line2: #DDB6D3;
+  --edge: #E3A9D3;
+  --btn-edge: #E889BE;
+  --shadow: #F6CCE5;
+  --dot: #FBDDEC;
+  --focus: #9B3FCB;
+  --row-hover: #FFF4FA;
+  --danger-ink: #B3214F;
+  --on: #4B2A5C;
+  --white: #FFFFFF;
+  --main: #FF9FD1;
+  --st-ok: #4FCB8F;
+  --st-warn: #FF6F96;
+  --st-local: #FFC53D;
+  --st-wait: #9DB0FF;
+  --fill-green: #BDEBD2;
+  --fill-red: #FFB3C7;
+  --fill-yellow: #FFE8A6;
+  --fill-blue: #CBD6FF;
+  --fill-orange: #FFCDB2;
+  --cc0: #D6BEFF;
+  --cc1: #FFB5DA;
+  --cc2: #EFAAEA;
+  --cc3: #FFCDBB;
+  --font-display: 'Fredoka', 'Nunito', system-ui, sans-serif;
+  --font-body: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #2A1535; --surface: #3A2149; --ink: #FFEAF7; --muted: #D7B3D2; --line: #53306A; --line2: #7C5390; --edge: #8A5A9B;
+    --shadow: #1C0B26; --dot: #33193F; --focus: #FFB5F0; --row-hover: #442857; --danger-ink: #FF9DB8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #2A1535; --surface: #3A2149; --ink: #FFEAF7; --muted: #D7B3D2; --line: #53306A; --line2: #7C5390; --edge: #8A5A9B;
+  --shadow: #1C0B26; --dot: #33193F; --focus: #FFB5F0; --row-hover: #442857; --danger-ink: #FF9DB8;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--dot) 1.6px, transparent 1.8px);
+  background-size: 26px 26px;
+  color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.5;
+  padding-block: 22px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1120px; margin: 0 auto; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+h1, h2 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+h1 { font-size: 38px; line-height: 1.15; font-weight: 700; }
+h2 { font-size: 23px; font-weight: 600; }
+p { margin: 0; }
+.muted { color: var(--muted); }
+
+.top { position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 16px; }
+.hl { display: inline-block; background: var(--main); color: var(--on); border: 2px solid var(--btn-edge); border-radius: 14px;
+  padding: 0 12px 2px; box-shadow: 3px 3px 0 var(--shadow); transform: rotate(-2deg); }
+.lede { color: var(--muted); margin-top: 10px; font-weight: 600; }
+.topright { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; position: relative; z-index: 1; }
+.sync { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--ink); background: var(--surface);
+  border: 2px solid var(--edge); border-radius: 999px; padding: 3px 12px; box-shadow: 2px 2px 0 var(--shadow); }
+.sync .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--st-wait); }
+.sync[data-s="ok"] .dot { background: var(--st-ok); }
+.sync[data-s="slow"] .dot, .sync[data-s="error"] .dot, .sync[data-s="denied"] .dot { background: var(--st-warn); }
+.sync[data-s="local"] .dot { background: var(--st-local); }
+.shapes { position: absolute; right: 0; top: -8px; width: 200px; height: 74px; pointer-events: none; }
+.shapes i { position: absolute; display: block; animation: float 5s ease-in-out infinite alternate; }
+.shapes i:nth-child(1) { width: 26px; height: 26px; border-radius: 50%; background: var(--cc0); left: 6px; top: 24px; }
+.shapes i:nth-child(2) { width: 24px; height: 24px; border-radius: 8px; background: var(--cc2); left: 56px; top: 2px; transform: rotate(15deg); animation-delay: -1.2s; }
+.shapes i:nth-child(3) { width: 36px; height: 16px; border-radius: 999px; background: var(--fill-green); left: 100px; top: 36px; animation-delay: -2.4s; }
+.shapes i:nth-child(4) { width: 28px; height: 28px; background: var(--fill-yellow); left: 160px; top: 8px; clip-path: polygon(50% 0, 62% 36%, 100% 38%, 70% 60%, 80% 100%, 50% 76%, 20% 100%, 30% 60%, 0 38%, 38% 36%); animation-delay: -3.3s; }
+.shapes i:nth-child(5) { left: 126px; top: -4px; font-style: normal; font-size: 26px; line-height: 1; color: var(--main); animation-delay: -.6s; }
+@keyframes float { from { transform: translateY(0) rotate(0deg); } to { transform: translateY(-8px) rotate(10deg); } }
+
+.banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-top: 18px; padding: 12px 16px;
+  background: var(--fill-yellow); color: var(--on); font-weight: 700; border: 2px solid var(--edge); border-radius: 18px; box-shadow: 4px 4px 0 var(--shadow); }
+
+.tabs { display: flex; gap: 12px; margin-top: 22px; overflow-x: auto; padding: 6px 6px 12px; }
+.tab { background: var(--surface); color: var(--ink); border: 2px solid var(--edge); border-radius: 999px; padding: 8px 20px;
+  font: 600 16px var(--font-display); box-shadow: 3px 3px 0 var(--shadow); cursor: pointer; white-space: nowrap; transition: transform .15s, box-shadow .15s, background-color .15s; }
+.tab:hover { transform: translateY(-2px); box-shadow: 3px 5px 0 var(--shadow); }
+.tab[aria-selected="true"] { background: var(--tabc); color: var(--on); border-color: var(--btn-edge); transform: translateY(-2px); box-shadow: 3px 5px 0 var(--shadow); }
+.tab[data-t="attendance"] { --tabc: var(--cc1); }
+.tab[data-t="scores"] { --tabc: var(--cc0); }
+.tab[data-t="setup"] { --tabc: var(--cc3); }
+
+.bar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; padding: 8px 0 14px; }
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.field > span { font-size: 13px; font-weight: 700; color: var(--muted); }
+.grow { flex: 1 1 200px; }
+select, input[type="text"], input[type="date"], input[type="email"], input[type="password"], textarea, input:not([type]) {
+  background: var(--surface); border: 2px solid var(--line2); border-radius: 14px; padding: 8px 12px; min-height: 42px; max-width: 100%; font-weight: 600;
+  transition: border-color .15s, box-shadow .15s;
+}
+select:hover, input:hover, textarea:hover { border-color: var(--muted); }
+select:focus, input:focus, textarea:focus { border-color: var(--btn-edge); box-shadow: 3px 3px 0 var(--k, var(--cc1)); outline: none; }
+select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.btn { background: var(--main); color: var(--on); border: 2px solid var(--btn-edge); border-radius: 14px; padding: 8px 18px; min-height: 42px;
+  font: 700 15px var(--font-body); box-shadow: 3px 3px 0 var(--shadow); cursor: pointer; transition: transform .12s, box-shadow .12s; display: inline-flex; align-items: center; justify-content: center; }
+.btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--shadow); }
+.btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--shadow); }
+.btn.ghost { background: var(--surface); color: var(--ink); border-color: var(--edge); }
+.btn.small { min-height: 34px; padding: 4px 12px; font-size: 14px; }
+.btn.danger { color: var(--danger-ink); }
+.btn[disabled] { opacity: .5; cursor: default; transform: none; box-shadow: 3px 3px 0 var(--shadow); }
+.stepper { display: inline-flex; align-items: center; background: var(--surface); border: 2px solid var(--edge); border-radius: 14px; box-shadow: 3px 3px 0 var(--shadow); }
+.stepper button { background: none; border: 0; width: 40px; height: 38px; cursor: pointer; font-size: 22px; font-weight: 700; color: var(--ink); border-radius: 12px; transition: background-color .15s; }
+.stepper button:hover { background: var(--k, var(--cc1)); color: var(--on); }
+.stepper b { font-family: var(--font-display); font-weight: 600; min-width: 156px; text-align: center; font-size: 17px; }
+
+.view.rise { animation: rise .28s ease-out; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.adder { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 12px; padding: 14px 16px; margin-bottom: 16px;
+  background: var(--surface); border: 2px dashed var(--line2); border-radius: 20px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-bottom: 12px; font-size: 14px; font-weight: 600; color: var(--muted); align-items: center; }
+.legend i { font-style: normal; display: inline-block; min-width: 26px; text-align: center; font: 700 13px var(--font-display); border: 2px solid var(--edge); border-radius: 9px; padding: 0 5px; margin-right: 6px; color: var(--on); }
+.st-P { background: var(--fill-green); color: var(--on); }
+.st-A { background: var(--fill-red); color: var(--on); }
+.st-S { background: var(--fill-yellow); color: var(--on); }
+.st-I { background: var(--fill-blue); color: var(--on); }
+.b-high { background: var(--fill-green); color: var(--on); }
+.b-good { background: var(--fill-yellow); color: var(--on); }
+.b-fair { background: var(--fill-orange); color: var(--on); }
+.b-low { background: var(--fill-red); color: var(--on); }
+
+.gridwrap { overflow-x: auto; background: var(--surface); border: 2px solid var(--edge); border-radius: 20px; box-shadow: 5px 5px 0 var(--shadow); }
+table.grid { border-collapse: separate; border-spacing: 0; width: 100%; }
+.grid th, .grid td { border-bottom: 1px solid var(--line); padding: 7px 4px; text-align: center; font-weight: 400; }
+.grid tbody tr:last-child th, .grid tbody tr:last-child td { border-bottom: 0; }
+.grid tbody tr:hover td, .grid tbody tr:hover th.name { background: var(--row-hover); }
+.grid th.name { position: sticky; left: 0; z-index: 2; background: var(--surface); text-align: left; padding-left: 16px; min-width: 156px; max-width: 220px;
+  font-weight: 700; border-right: 2px solid var(--line); }
+.grid thead th { background: var(--k); color: var(--on); border-bottom: 2px solid var(--edge); vertical-align: bottom; padding-top: 12px; padding-bottom: 12px; font-weight: 700; }
+.grid thead th.name { background: var(--k); border-right: 2px solid var(--edge); font-family: var(--font-display); font-size: 17px; }
+.grid th.mh { min-width: 88px; }
+.dow { display: block; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.dom { display: block; font-family: var(--font-display); font-weight: 700; font-size: 26px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; margin-top: 2px; padding: 1px 8px; border-radius: 999px; font-size: 11px; letter-spacing: .05em; text-transform: uppercase; font-weight: 800; border: 2px solid var(--on); }
+.tag.exam { background: var(--on); color: var(--white); }
+.tag.fun { background: var(--fill-yellow); color: var(--on); }
+.mh-actions { display: flex; gap: 4px; justify-content: center; margin-top: 8px; }
+.mini { font: 700 11px var(--font-body); line-height: 1.2; padding: 3px 7px; border: 2px solid var(--on); background: var(--white); color: var(--on); border-radius: 8px; cursor: pointer; transition: transform .1s; }
+.mini:hover { transform: translateY(-1px); }
+.cell { width: 48px; height: 40px; border-radius: 13px; border: 2px dashed var(--line2); background: transparent; color: var(--muted); font: 700 15px var(--font-display); cursor: pointer; transition: transform .1s, border-color .15s; }
+.cell:hover { transform: scale(1.1); border-color: var(--muted); }
+.cell:active { transform: scale(.9); }
+.cell[class*="st-"] { border: 2px solid var(--edge); color: var(--on); }
+.grid td.sum { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; padding: 6px 10px; }
+.rate { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 104px; font-weight: 800; }
+.track { width: 48px; height: 12px; border-radius: 999px; background: var(--surface); border: 2px solid var(--edge); overflow: hidden; }
+.track > span { display: block; height: 100%; background: var(--fill-green); }
+.rate.low { color: var(--danger-ink); }
+.rate.low .track > span { background: var(--fill-red); }
+.hint { font-size: 14px; font-weight: 600; color: var(--muted); margin-top: 12px; }
+
+.sumline { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin: 4px 0 16px; font-weight: 700; }
+.cards { display: flex; flex-direction: column; gap: 18px; }
+.stu { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); gap: 16px 28px; padding: 18px 20px; background: var(--surface);
+  border: 2px solid var(--edge); border-radius: 22px; box-shadow: 5px 5px 0 var(--shadow); }
+.stu .left, .stu .right { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.head { display: flex; align-items: center; gap: 14px; }
+.avg { flex: none; width: 64px; height: 64px; border-radius: 50%; border: 2px solid var(--edge); display: grid; place-items: center;
+  font: 700 25px var(--font-display); font-variant-numeric: tabular-nums; box-shadow: 2px 2px 0 var(--shadow); }
+.avg.none { border: 2px dashed var(--line2); color: var(--muted); background: transparent; box-shadow: none; }
+.sname { font-family: var(--font-display); font-weight: 600; font-size: 21px; line-height: 1.2; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.chip { display: inline-flex; font-size: 12px; font-weight: 800; padding: 2px 10px; border-radius: 999px; color: var(--on); border: 2px solid var(--edge); }
+.chip.none { background: transparent; color: var(--muted); border: 2px dashed var(--line2); }
+.sc { width: 100%; text-align: center; font: 700 24px var(--font-display); padding: 8px 2px; font-variant-numeric: tabular-nums; }
+.sc[class*="b-"] { border: 2px solid var(--edge); color: var(--on); }
+input.sc.b-high { background: var(--fill-green); }
+input.sc.b-good { background: var(--fill-yellow); }
+input.sc.b-fair { background: var(--fill-orange); }
+input.sc.b-low { background: var(--fill-red); }
+.notehead { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.notehead span:first-child { background: var(--k); color: var(--on); border: 2px solid var(--edge); border-radius: 999px; padding: 1px 12px; }
+textarea.note { width: 100%; resize: vertical; line-height: 1.55; font-size: 15px; min-height: 150px; font-weight: 600; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.empty { border: 2px dashed var(--line2); border-radius: 22px; padding: 32px 20px; text-align: center; color: var(--muted); font-weight: 600;
+  display: flex; flex-direction: column; align-items: center; gap: 14px; background: var(--surface); }
+.empty strong { color: var(--ink); font-family: var(--font-display); font-size: 21px; font-weight: 600; }
+.loading { padding: 40px 0; color: var(--muted); font-weight: 700; }
+.fallback { margin-top: 18px; padding: 16px; background: var(--surface); border: 2px solid var(--edge); border-radius: 20px; box-shadow: 4px 4px 0 var(--shadow); display: flex; flex-direction: column; gap: 10px; font-weight: 600; }
+.fallback textarea { width: 100%; min-height: 170px; }
+
+.login { max-width: 420px; margin: 40px auto 0; padding: 24px; background: var(--surface); border: 2px solid var(--edge); border-radius: 24px; box-shadow: 6px 6px 0 var(--shadow);
+  display: flex; flex-direction: column; gap: 14px; }
+.login form { display: flex; flex-direction: column; gap: 12px; }
+.login .err { color: var(--danger-ink); font-weight: 700; font-size: 14px; }
+
+.section { margin-top: 28px; display: flex; flex-direction: column; gap: 12px; }
+.lrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 10px 14px; background: var(--surface); border: 2px solid var(--edge); border-radius: 18px; box-shadow: 3px 3px 0 var(--shadow); }
+.lrow input[type="text"] { flex: 1 1 180px; min-width: 0; }
+.list { display: flex; flex-direction: column; gap: 10px; }
+.swatches { display: flex; gap: 6px; }
+.sw { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--edge); cursor: pointer; transition: transform .12s; padding: 0; }
+.sw:hover { transform: scale(1.12); }
+.sw[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--ink); }
+
+.toastwrap { position: fixed; left: 0; right: 0; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); display: flex; justify-content: center;
+  pointer-events: none; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.toast { background: var(--main); color: var(--on); border: 2px solid var(--btn-edge); padding: 10px 16px; border-radius: 16px; font-size: 15px; font-weight: 700; box-shadow: 4px 4px 0 var(--shadow); max-width: 480px; }
+
+@media (max-width: 760px) {
+  .stu { grid-template-columns: minmax(0, 1fr); }
+  h1 { font-size: 30px; }
+  .shapes { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+<div class="toastwrap" aria-live="polite"><div class="toast" id="toast" hidden></div></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+/* PURE:start */
+function hash(s) { let h = 0; for (const ch of String(s)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; }
+function bandOf(v) { return v >= 90 ? 'excellent' : v >= 80 ? 'great' : v >= 70 ? 'good' : v >= 60 ? 'fair' : 'low'; }
+function fmtScore(v) { return String(Math.round(v * 10) / 10); }
+/* Each band has five slots: opener, review of the result, what is going well, a tip, and encouragement. */
+const NOTES = {
+  en: {
+    excellent: [
+      ['Congratulations, {n}, on an outstanding result in the speaking test!', 'Wonderful work, {n}, because your speaking test result is truly excellent!', 'Great news, {n}: you did an excellent job in the speaking test!'],
+      ['It shows that you speak English clearly and with real confidence.', 'This result tells me you can share your ideas smoothly and make yourself easy to understand.'],
+      ['Your hard work and regular practice are clearly paying off.', 'You should be proud of the effort you have put into speaking in class.'],
+      ['To keep growing, try challenging yourself with longer answers and new topics.', 'A good next step is to speak about more difficult topics and help your classmates practice too.'],
+      ['Keep up the amazing work, I am very proud of you!', 'Keep shining and keep speaking with confidence!', 'I am proud of your progress, so keep going and enjoy every lesson!']
+    ],
+    great: [
+      ['Great job, {n}, on a very good result in the speaking test!', 'Well done, {n}, because your speaking test result is something to be proud of!', 'You did a great job in the speaking test, {n}!'],
+      ['It shows that you can express your ideas well and that you are becoming more confident when you speak.', 'This result tells me you speak clearly and know how to share your ideas in English.'],
+      ['Your regular practice is making a real difference.', 'I can see how much effort you have put into your speaking lately.'],
+      ['To reach an even higher level, try speaking a little longer and add more details to your answers.', 'A good way to improve further is to practice speaking at home, for example by reading aloud or recording yourself.'],
+      ['Keep going, you are doing really well!', 'Keep practicing and believe in yourself, because you are on the right track!', 'I am happy with your progress, so keep up the good work!']
+    ],
+    good: [
+      ['Good job, {n}, on a solid result in the speaking test.', 'Nice work, {n}, because your speaking test result shows good progress.', 'You did well in the speaking test, {n}, and that is a good result.'],
+      ['It shows that you can communicate your ideas in English and that your confidence is growing step by step.', 'This result tells me you already understand the main points of speaking and can make yourself understood.'],
+      ['You have a good foundation, and there is still plenty of room to grow.', 'Your effort in class is appreciated, and I can see steady improvement.'],
+      ['Try to practice speaking a little every day, even just for five minutes, to feel more natural and fluent.', 'Speaking with a friend or recording your own voice is a great way to build fluency and confidence.'],
+      ['Do not be shy to speak up in class, because every attempt helps you improve!', 'Keep practicing and you will see your results improve soon!', 'I believe in you, so keep going and keep speaking!']
+    ],
+    fair: [
+      ['Thank you for your effort, {n}, because your speaking test result is a good starting point.', 'Good try, {n}, on the speaking test, and there is clear room to grow.', 'You completed the speaking test, {n}, and I really appreciate your effort.'],
+      ['It shows that you can speak English, but you still need more practice to feel comfortable.', 'This result tells me you understand the basics and are ready to build on them.'],
+      ['Speaking in another language takes courage, and every time you try, you get better.', 'Please remember that mistakes are a normal and important part of learning.'],
+      ['I suggest practicing a few sentences out loud every day and asking me for help whenever you are unsure.', 'Try reading short texts aloud and repeating after audio recordings to improve your pronunciation and fluency.'],
+      ['I know you can improve with regular practice, so keep trying and stay positive!', 'Stay confident, because small steps every day will bring big progress!', 'I am here to support you, so please keep going!']
+    ],
+    low: [
+      ['Thank you for taking the speaking test, {n}, and this result is a chance to grow.', 'Keep your head up, {n}, because I know you can do better in the speaking test with a little more practice.', 'Dear {n}, the speaking test was difficult this time, and this is only the beginning of your progress.'],
+      ['It shows that speaking is still challenging for you right now, and that is completely okay.', 'This result tells me you need more time and practice to feel comfortable speaking English.'],
+      ['Many students start in the same place, and with practice they improve quickly.', 'The most important thing is that you keep trying and do not give up.'],
+      ['Please practice speaking a little every day, for example by repeating short sentences out loud, and ask me questions in class whenever you need help.', 'Try to speak English for a few minutes each day and review the speaking activities from our lessons at home.'],
+      ['I believe in you and I am here to help, so let us work on this together!', 'Keep your spirits up, because you can improve step by step!', 'You are not alone, and I am confident you will do better next time!']
+    ]
+  },
+  id: {
+    excellent: [
+      ['Selamat, {n}, atas hasil tes berbicara yang luar biasa!', 'Kerja yang luar biasa, {n}, karena hasil tes berbicaramu sangat bagus!', 'Kabar baik, {n}: kamu melakukan tes berbicara dengan sangat baik!'],
+      ['Hasil ini menunjukkan bahwa kamu berbicara bahasa Inggris dengan jelas dan percaya diri.', 'Hasil ini menunjukkan bahwa kamu dapat menyampaikan idemu dengan lancar dan mudah dipahami.'],
+      ['Kerja keras dan latihan rutinmu terlihat membuahkan hasil.', 'Kamu patut bangga dengan usaha yang sudah kamu berikan saat berbicara di kelas.'],
+      ['Agar terus berkembang, cobalah menjawab dengan kalimat yang lebih panjang dan membahas topik-topik baru.', 'Langkah selanjutnya, cobalah berbicara tentang topik yang lebih sulit dan ajak temanmu berlatih bersama.'],
+      ['Pertahankan semangat luar biasa ini, saya sangat bangga padamu!', 'Teruslah bersinar dan berbicara dengan percaya diri!', 'Saya bangga dengan kemajuanmu, jadi teruslah melangkah dan nikmati setiap pelajaran!']
+    ],
+    great: [
+      ['Kerja bagus, {n}, atas hasil tes berbicara yang sangat baik!', 'Bagus sekali, {n}, hasil tes berbicaramu pantas dibanggakan!', 'Kamu melakukan tes berbicara dengan baik, {n}!'],
+      ['Hasil ini menunjukkan bahwa kamu mampu mengungkapkan ide dengan baik dan semakin percaya diri saat berbicara.', 'Hasil ini menunjukkan bahwa kamu berbicara dengan cukup jelas dan paham cara menyampaikan ide dalam bahasa Inggris.'],
+      ['Latihan rutinmu benar-benar membuat perbedaan.', 'Saya melihat betapa besar usahamu dalam berlatih berbicara akhir-akhir ini.'],
+      ['Untuk mencapai level yang lebih tinggi, cobalah berbicara lebih panjang dan tambahkan lebih banyak detail pada jawabanmu.', 'Cara yang baik untuk berkembang adalah berlatih di rumah, misalnya membaca dengan suara keras atau merekam suaramu sendiri.'],
+      ['Teruslah maju, kamu sudah melakukannya dengan sangat baik!', 'Teruslah berlatih dan percaya pada dirimu, karena kamu berada di jalur yang tepat!', 'Saya senang dengan kemajuanmu, jadi pertahankan kerja baikmu!']
+    ],
+    good: [
+      ['Kerja bagus, {n}, atas hasil tes berbicara yang cukup baik.', 'Bagus, {n}, hasil tes berbicaramu menunjukkan kemajuan yang baik.', 'Kamu berhasil dengan baik pada tes berbicara, {n}, dan itu hasil yang baik.'],
+      ['Hasil ini menunjukkan bahwa kamu dapat menyampaikan ide dalam bahasa Inggris dan percaya dirimu terus tumbuh sedikit demi sedikit.', 'Hasil ini menunjukkan bahwa kamu sudah memahami dasar-dasar berbicara dan dapat membuat dirimu dimengerti.'],
+      ['Kamu sudah punya dasar yang baik, dan masih banyak ruang untuk berkembang.', 'Usahamu di kelas sangat saya hargai, dan saya melihat kemajuan yang stabil.'],
+      ['Cobalah berlatih berbicara sedikit setiap hari, walau hanya lima menit, agar terasa lebih alami dan lancar.', 'Berbicara dengan teman atau merekam suaramu sendiri adalah cara yang bagus untuk melatih kelancaran dan rasa percaya diri.'],
+      ['Jangan malu untuk berbicara di kelas, karena setiap percobaan membantumu berkembang!', 'Teruslah berlatih dan hasilmu akan segera meningkat!', 'Saya percaya padamu, jadi teruslah berusaha dan teruslah berbicara!']
+    ],
+    fair: [
+      ['Terima kasih atas usahamu, {n}, hasil tes berbicaramu adalah awal yang baik.', 'Usaha yang bagus, {n}, pada tes berbicara, dan masih ada ruang untuk berkembang.', 'Kamu sudah menyelesaikan tes berbicara, {n}, dan saya menghargai usahamu.'],
+      ['Hasil ini menunjukkan bahwa kamu sudah bisa berbicara bahasa Inggris, tetapi masih perlu latihan agar lebih nyaman.', 'Hasil ini menunjukkan bahwa kamu sudah memahami dasarnya dan siap untuk melangkah lebih jauh.'],
+      ['Berbicara dalam bahasa lain membutuhkan keberanian, dan setiap kali mencoba, kamu menjadi lebih baik.', 'Ingatlah bahwa membuat kesalahan adalah bagian yang wajar dan penting dari belajar.'],
+      ['Saya sarankan kamu berlatih mengucapkan beberapa kalimat dengan suara keras setiap hari dan bertanya kepada saya jika masih ragu.', 'Cobalah membaca teks pendek dengan suara keras dan menirukan rekaman audio untuk melatih pelafalan dan kelancaranmu.'],
+      ['Saya tahu kamu bisa meningkat dengan latihan rutin, jadi teruslah mencoba dan tetap semangat!', 'Tetaplah percaya diri, karena langkah kecil setiap hari akan membawa kemajuan besar!', 'Saya di sini untuk mendukungmu, jadi teruslah berusaha!']
+    ],
+    low: [
+      ['Terima kasih sudah mengikuti tes berbicara, {n}, dan hasil ini adalah kesempatan untuk berkembang.', 'Tetap semangat, {n}, karena saya tahu kamu bisa lebih baik pada tes berbicara dengan sedikit latihan lagi.', 'Halo {n}, tes berbicara kali ini cukup sulit, dan ini baru awal dari kemajuanmu.'],
+      ['Hasil ini menunjukkan bahwa berbicara masih terasa sulit bagimu saat ini, dan itu sama sekali tidak apa-apa.', 'Hasil ini menunjukkan bahwa kamu masih perlu lebih banyak waktu dan latihan agar nyaman berbicara bahasa Inggris.'],
+      ['Banyak siswa memulai dari titik yang sama, dan dengan latihan mereka cepat berkembang.', 'Yang terpenting adalah kamu terus mencoba dan tidak menyerah.'],
+      ['Berlatihlah berbicara sedikit setiap hari, misalnya dengan mengulang kalimat pendek dengan suara keras, dan tanyakan kepada saya di kelas jika kamu butuh bantuan.', 'Cobalah berbicara bahasa Inggris beberapa menit setiap hari dan ulangi kegiatan berbicara dari pelajaran kita di rumah.'],
+      ['Saya percaya padamu dan siap membantu, jadi mari kita berlatih bersama!', 'Tetap semangat, karena kamu bisa meningkat selangkah demi selangkah!', 'Kamu tidak sendirian, dan saya yakin kamu akan lebih baik pada tes berikutnya!']
+    ]
+  }
+};
+function makeNote(name, score, lang) {
+  if (!Number.isFinite(score)) return '';
+  const slots = (NOTES[lang] || NOTES.en)[bandOf(score)];
+  const first = String(name).trim().split(/\s+/)[0] || String(name);
+  return slots.map((opts, i) => opts[hash(name + ':' + i) % opts.length]).join(' ')
+    .replace(/\{n\}/g, () => first);
+}
+function exportLines(rows) {
+  return rows.filter(r => r.note && String(r.note).trim()).map(r => {
+    const note = String(r.note).replace(/\s*\n+\s*/g, ' ').trim();
+    return Number.isFinite(r.score) ? `${r.s.name} - ${fmtScore(r.score)} - ${note}` : `${r.s.name} - ${note}`;
+  }).join('\n');
+}
+/* PURE:end */
+
+(function () {
+  'use strict';
+  const root = document.getElementById('app');
+  const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const DAYS_LONG = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const DAY_ORDER = [1, 2, 3, 4, 5, 6, 0];
+  const STATUS = ['', 'P', 'A', 'S', 'I'];
+  const STATUS_NAME = { P: 'Present', A: 'Absent', S: 'Sick', I: 'Permission' };
+  const TYPE_ORDER = { regular: 0, fun: 1, exam: 2 };
+  const COLLS = ['classes', 'students', 'meetings', 'attendance', 'scores'];
+  const COLOR_NAMES = ['Lavender', 'Pink', 'Orchid', 'Peach'];
+  const BAND_LABEL = { excellent: 'Excellent', great: 'Very good', good: 'Good', fair: 'Fair', low: 'Needs practice' };
+  const SYNC = {
+    connecting: 'Connecting…',
+    ok: 'All changes saved online',
+    local: 'Saved on this device only',
+    slow: 'Cannot reach your saved data yet. What you see may be out of date.',
+    error: 'Your saved data is unavailable right now.',
+    denied: 'This account is not allowed to open the data. Check the Firestore rules.'
+  };
+
+  const data = {}; COLLS.forEach(c => { data[c] = new Map(); });
+  const dirty = new Set();
+  const synced = {};
+  const subs = {};
+  let kind = null;        // 'claude' | 'firebase' | 'local'
+  let db = null, fbAuth = null, fbStore = null;
+  let authState = 'unknown', loginErr = '', loginBusy = false, fatal = '';
+  let ready = false, sync = 'connecting', armed = null, armT = 0, raf = 0, toastT = 0, slowT = 0;
+
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  const now = new Date();
+  const ui = {
+    tab: lsGet('reg-tab') || 'attendance',
+    classId: lsGet('reg-class') || null,
+    lang: lsGet('reg-lang') === 'id' ? 'id' : 'en',
+    ym: { y: now.getFullYear(), m: now.getMonth() },
+    examId: null,
+    fallback: null, fbSelected: false, anim: false
+  };
+
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const pad = n => String(n).padStart(2, '0');
+  const uid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const ymKey = ym => ym.y + '-' + pad(ym.m + 1);
+  const monthLabel = ym => new Date(ym.y, ym.m, 1).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+  const dateParts = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+  const fmt = (s, o) => dateParts(s).toLocaleDateString('en-GB', o);
+  const todayKey = () => { const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+  const clean = o => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined));
+  const classColor = c => c && Number.isInteger(c.color) ? c.color % 4 : hash(c ? c.id : '') % 4;
+  const bandCls = v => ({ excellent: 'b-high', great: 'b-high', good: 'b-good', fair: 'b-fair', low: 'b-low' })[bandOf(v)];
+
+  /* ---------- storage (Claude page database, Firebase, or this browser) ---------- */
+  const pool = { n: 0, q: [] };
+  function enqueue(fn) { return new Promise((res, rej) => { pool.q.push({ fn, res, rej }); pump(); }); }
+  function pump() {
+    while (pool.n < 4 && pool.q.length) {
+      const t = pool.q.shift(); pool.n++;
+      Promise.resolve().then(t.fn).then(t.res, t.rej).finally(() => { pool.n--; pump(); });
+    }
+  }
+  const chains = {};
+  function explain(e) {
+    const c = e && e.code;
+    if (c === 'invalid_argument' || c === 'permission-denied') return 'You may not have permission to change this register.';
+    if (c === 'quota_exceeded' || c === 'resource-exhausted') return 'The storage limit is full.';
+    return 'Please try again.';
+  }
+  function persistLocal() {
+    const o = {}; COLLS.forEach(c => { o[c] = [...data[c].values()]; });
+    lsSet('reg-data', JSON.stringify(o));
+  }
+  function loadLocal() {
+    try {
+      const o = JSON.parse(lsGet('reg-data') || '{}');
+      COLLS.forEach(c => (o[c] || []).forEach(d => data[c].set(d.id, d)));
+    } catch (e) {}
+  }
+  function write(coll, id, obj) {
+    const key = coll + '/' + id;
+    if (obj) data[coll].set(id, Object.assign({}, obj, { id })); else data[coll].delete(id);
+    scheduleRender();
+    if (!db) { persistLocal(); dirty.delete(key); return Promise.resolve(); }
+    const ref = db.collection(coll).doc(id);
+    const body = obj ? clean(obj) : null;
+    if (body) delete body.id;
+    chains[key] = (chains[key] || Promise.resolve())
+      .then(() => enqueue(() => body ? ref.set(body) : ref.delete()))
+      .then(() => { dirty.delete(key); }, e => { dirty.delete(key); toast('Could not save that change. ' + explain(e)); });
+    return chains[key];
+  }
+  function onSnap(name, snap) {
+    const m = new Map();
+    snap.docs.forEach(d => {
+      if (dirty.has(name + '/' + d.id) && data[name].has(d.id)) { m.set(d.id, data[name].get(d.id)); return; }
+      m.set(d.id, Object.assign({}, d.data(), { id: d.id }));
+    });
+    dirty.forEach(key => {
+      const i = key.indexOf('/'); const n = key.slice(0, i), k = key.slice(i + 1);
+      if (n === name && !m.has(k) && data[name].has(k)) m.set(k, data[name].get(k));
+    });
+    data[name] = m;
+    if (!snap.metadata.fromCache) {
+      synced[name] = true;
+      if (COLLS.every(n => synced[n])) { clearTimeout(slowT); ready = true; sync = 'ok'; }
+    }
+    scheduleRender();
+  }
+  function onSnapError(e) {
+    clearTimeout(slowT);
+    sync = e && (e.code === 'permission-denied') ? 'denied' : 'error';
+    ready = true; scheduleRender();
+  }
+  function watch(name, query) { subs[name] = query.onSnapshot(snap => onSnap(name, snap), onSnapError); }
+  function watchAttendance() {
+    if (subs.attendance) subs.attendance();
+    // Online storage only loads the month on screen, so the daily read count stays small.
+    const q = kind === 'firebase' ? db.collection('attendance').where('ym', '==', ymKey(ui.ym)) : db.collection('attendance');
+    watch('attendance', q);
+  }
+  function startWatching() {
+    stopWatching();
+    Object.keys(synced).forEach(k => delete synced[k]);
+    ready = false; sync = 'connecting';
+    slowT = setTimeout(() => { ready = true; if (sync !== 'ok') sync = 'slow'; scheduleRender(); }, 10000);
+    ['classes', 'students', 'meetings', 'scores'].forEach(n => watch(n, db.collection(n)));
+    watchAttendance();
+  }
+  function stopWatching() {
+    clearTimeout(slowT);
+    Object.keys(subs).forEach(k => { try { subs[k](); } catch (e) {} delete subs[k]; });
+  }
+  function setYm(ym) {
+    if (ym.y === ui.ym.y && ym.m === ui.ym.m) return;
+    ui.ym = ym;
+    if (kind === 'firebase' && db) {
+      data.attendance = new Map([...data.attendance].filter(([id]) => dirty.has('attendance/' + id)));
+      watchAttendance();
+    }
+  }
+  async function connect() {
+    render();
+    let c = null;
+    try { c = window.claude && window.claude.use ? await window.claude.use('db') : null; } catch (e) { c = null; }
+    if (c) { kind = 'claude'; db = c; startWatching(); scheduleRender(); return; }
+    const cfg = window.FIREBASE_CONFIG;
+    if (cfg && cfg.apiKey && !/PASTE/i.test(cfg.apiKey)) {
+      kind = 'firebase';
+      if (!window.firebase) { fatal = 'The online storage (Firebase) could not load. Check your internet connection and reload the page.'; ready = true; scheduleRender(); return; }
+      try { window.firebase.initializeApp(cfg); fbAuth = window.firebase.auth(); fbStore = window.firebase.firestore(); }
+      catch (e) { fatal = 'The settings in firebase-config.js look wrong. Copy them again from the Firebase console.'; ready = true; scheduleRender(); return; }
+      fbAuth.onAuthStateChanged(user => {
+        stopWatching();
+        if (user) { authState = 'in'; db = fbStore; startWatching(); }
+        else { authState = 'out'; db = null; COLLS.forEach(n => { data[n] = new Map(); }); ready = true; }
+        scheduleRender();
+      }, () => { authState = 'out'; ready = true; scheduleRender(); });
+      return;
+    }
+    kind = 'local'; loadLocal(); ready = true; sync = 'local'; scheduleRender();
+  }
+  function authMessage(e) {
+    const c = e && e.code;
+    if (c === 'auth/invalid-credential' || c === 'auth/wrong-password' || c === 'auth/user-not-found') return 'That email or password is not right. Please try again.';
+    if (c === 'auth/invalid-email') return 'Please enter a valid email address.';
+    if (c === 'auth/too-many-requests') return 'Too many tries. Please wait a few minutes and try again.';
+    if (c === 'auth/network-request-failed') return 'No internet connection. Please check it and try again.';
+    if (c === 'auth/user-disabled') return 'This account has been disabled in Firebase.';
+    return 'Could not sign in. Please try again.';
+  }
+
+  /* ---------- derived data ---------- */
+  const byName = (a, b) => String(a.name).localeCompare(String(b.name));
+  const classesSorted = () => [...data.classes.values()].sort(byName);
+  const studentsOf = cid => [...data.students.values()].filter(s => s.classId === cid).sort(byName);
+  function sortMeetings(a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : (TYPE_ORDER[a.type] || 0) - (TYPE_ORDER[b.type] || 0); }
+  const meetingsFor = (cid, ym) => [...data.meetings.values()].filter(m => m.classId === cid && String(m.date).startsWith(ymKey(ym))).sort(sortMeetings);
+  const examsOf = cid => [...data.meetings.values()].filter(m => m.classId === cid && m.type === 'exam').sort((a, b) => sortMeetings(b, a));
+  const statusOf = (mid, sid) => { const a = data.attendance.get(mid + '_' + sid); return a && a.status ? a.status : ''; };
+  function rateFor(sid, ms) {
+    let present = 0, marked = 0;
+    ms.forEach(m => { const s = statusOf(m.id, sid); if (s) { marked++; if (s === 'P') present++; } });
+    return { present, marked, pct: marked ? Math.round(present / marked * 100) : null };
+  }
+  function ensureClass() {
+    const cs = classesSorted();
+    if (!cs.length) return null;
+    if (!cs.some(c => c.id === ui.classId)) { ui.classId = cs[0].id; lsSet('reg-class', ui.classId); }
+    return data.classes.get(ui.classId);
+  }
+  function ensureExam(cid) {
+    const ex = examsOf(cid);
+    if (!ex.some(e => e.id === ui.examId)) ui.examId = ex.length ? ex[0].id : null;
+    return ui.examId ? data.meetings.get(ui.examId) : null;
+  }
+  const hasExamples = () => COLLS.some(c => [...data[c].values()].some(d => d.example));
+
+  /* ---------- html builders ---------- */
+  const empty = (title, text, label, act) =>
+    `<div class="empty"><strong>${esc(title)}</strong><p>${esc(text)}</p>${label ? `<button type="button" class="btn" data-act="${act}">${esc(label)}</button>` : ''}</div>`;
+  const tagHTML = m => m.type === 'exam' ? '<span class="tag exam">Exam</span>' : m.type === 'fun' ? '<span class="tag fun">Fun day</span>' : '';
+
+  function daySelect(id, name, val, extra) {
+    return `<select id="${id}" ${name ? `name="${name}"` : ''} ${extra || ''} aria-label="Class day"><option value="">No day</option>${DAY_ORDER.map(d => `<option value="${d}" ${val === d ? 'selected' : ''}>${DAYS_LONG[d]}</option>`).join('')}</select>`;
+  }
+
+  function headerHTML() {
+    const showSync = !(kind === 'firebase' && authState !== 'in') && !fatal;
+    return `<header class="top"><div><h1>Teacher's <span class="hl">Register</span></h1><p class="lede">Attendance, speaking scores and feedback notes for your classes.</p></div>
+      <div class="shapes" aria-hidden="true"><i></i><i></i><i></i><i></i><i>♥</i></div>
+      <div class="topright">${showSync ? `<p class="sync" data-s="${sync}"><span class="dot"></span>${esc(SYNC[sync])}</p>` : ''}${kind === 'firebase' && authState === 'in' ? '<button type="button" class="btn ghost small" data-act="signout">Sign out</button>' : ''}</div></header>`;
+  }
+  function bannerHTML() {
+    let h = '';
+    if (kind === 'local' && !fatal) h += `<div class="banner"><p>Online saving is not set up yet, so your data stays in this browser only. Follow the README to connect it.</p></div>`;
+    if (ready && hasExamples()) h += `<div class="banner"><p>You are looking at example classes. Clear them when you are ready to enter your own.</p>
+      <button type="button" class="btn ghost small" data-act="clearex">${armed === 'clearex' ? 'Tap again to clear' : 'Clear example data'}</button></div>`;
+    return h;
+  }
+  function loginHTML() {
+    return `<div class="login"><h2>Sign in to your register</h2><p class="muted">Use the email and password you created in Firebase.</p>
+      <form data-form="login"><label class="field"><span>Email</span><input type="email" id="loginEmail" name="email" data-keep autocomplete="username" required></label>
+      <label class="field"><span>Password</span><input type="password" id="loginPw" name="password" data-keep autocomplete="current-password" required></label>
+      <p class="err" role="alert">${esc(loginErr)}</p>
+      <button type="submit" class="btn"${loginBusy ? ' disabled' : ''}>${loginBusy ? 'Signing in…' : 'Sign in'}</button></form></div>`;
+  }
+  function navHTML() {
+    const t = [['attendance', 'Attendance'], ['scores', 'Scores and notes'], ['setup', 'Classes and students']];
+    return `<nav class="tabs" role="tablist">${t.map(([k, l]) => `<button type="button" role="tab" class="tab" data-t="${k}" aria-selected="${ui.tab === k}" data-act="tab" data-tab="${k}">${l}</button>`).join('')}</nav>`;
+  }
+  function barHTML(c) {
+    let h = `<div class="bar"><label class="field"><span>Class</span><select id="classSel">${classesSorted().map(x => `<option value="${esc(x.id)}" ${x.id === c.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></label>`;
+    if (ui.tab === 'attendance') {
+      h += `<div class="field"><span>Month</span><div class="stepper"><button type="button" data-act="prev" aria-label="Previous month">‹</button><b>${esc(monthLabel(ui.ym))}</b><button type="button" data-act="next" aria-label="Next month">›</button></div></div>`;
+    }
+    if (ui.tab === 'scores') {
+      const ex = examsOf(c.id);
+      if (ex.length) {
+        h += `<label class="field"><span>Exam</span><select id="examSel">${ex.map(e => `<option value="${esc(e.id)}" ${e.id === ui.examId ? 'selected' : ''}>${esc(fmt(e.date, { day: 'numeric', month: 'short', year: 'numeric' }) + (e.title ? ' · ' + e.title : ''))}</option>`).join('')}</select></label>`;
+      }
+      h += `<label class="field"><span>Note language</span><select id="langSel"><option value="en" ${ui.lang === 'en' ? 'selected' : ''}>English</option><option value="id" ${ui.lang === 'id' ? 'selected' : ''}>Bahasa Indonesia</option></select></label>`;
+    }
+    return h + '</div>';
+  }
+
+  function attendanceHTML(c) {
+    const sts = studentsOf(c.id), ms = meetingsFor(c.id, ui.ym);
+    const tk = todayKey();
+    const defDate = tk.startsWith(ymKey(ui.ym)) ? tk : ymKey(ui.ym) + '-01';
+    let h = `<form class="adder" data-form="meeting">
+      <label class="field"><span>Date</span><input type="date" id="mDate" name="date" value="${defDate}" data-keep required></label>
+      <label class="field"><span>Type</span><select id="mType" name="type" data-keep><option value="regular">Regular class</option><option value="fun">Fun day</option><option value="exam">Exam</option></select></label>
+      <label class="field grow"><span>Title (optional)</span><input type="text" id="mTitle" name="title" data-keep placeholder="e.g. Speaking test" autocomplete="off"></label>
+      <button class="btn" type="submit">Add meeting</button>
+      <button class="btn ghost" type="button" data-act="genmonth">Add every regular class in ${esc(monthLabel(ui.ym))}</button></form>`;
+    h += `<div class="legend"><span><i class="st-P">P</i>Present</span><span><i class="st-A">A</i>Absent</span><span><i class="st-S">S</i>Sick</span><span><i class="st-I">I</i>Permission (izin)</span><span>Rate = present ÷ meetings recorded</span></div>`;
+    if (!sts.length) return h + empty('No students in this class yet', 'Add the names under Classes and students.', 'Go to Classes and students', 'gotosetup');
+    if (!ms.length) return h + empty('No meetings in ' + monthLabel(ui.ym) + ' yet', 'Add this month\'s regular classes in one click, or add a single meeting above.', 'Add regular classes', 'genmonth');
+    const head = ms.map(m => {
+      const d = dateParts(m.date);
+      return `<th class="mh" scope="col" title="${esc(m.title || '')}"><span class="dow">${DAYS[d.getDay()]}</span><span class="dom">${d.getDate()}</span>${tagHTML(m)}
+        <span class="mh-actions"><button type="button" class="mini" data-act="allp" data-m="${esc(m.id)}" title="Mark blank cells as present" aria-label="Mark blank cells present on ${esc(fmt(m.date, { day: 'numeric', month: 'short' }))}">All P</button><button type="button" class="mini" data-act="delmeeting" data-m="${esc(m.id)}" aria-label="Remove the ${esc(fmt(m.date, { day: 'numeric', month: 'short' }))} meeting">${armed === 'dm:' + m.id ? 'Sure?' : '×'}</button></span></th>`;
+    }).join('');
+    const rows = sts.map(s => {
+      const r = rateFor(s.id, ms);
+      const cells = ms.map(m => {
+        const st = statusOf(m.id, s.id);
+        return `<td><button type="button" class="cell ${st ? 'st-' + st : ''}" data-act="cell" data-m="${esc(m.id)}" data-s="${esc(s.id)}" aria-label="${esc(s.name)}, ${esc(fmt(m.date, { day: 'numeric', month: 'short' }))}: ${st ? STATUS_NAME[st] : 'not marked'}">${st || '–'}</button></td>`;
+      }).join('');
+      const rate = r.pct == null ? '<span class="muted">–</span>' : `<div class="rate ${r.pct < 75 ? 'low' : ''}"><span class="track"><span style="width:${r.pct}%"></span></span>${r.pct}%</div>`;
+      return `<tr><th class="name" scope="row">${esc(s.name)}</th>${cells}<td class="sum">${r.present} / ${r.marked}</td><td class="sum">${rate}</td></tr>`;
+    }).join('');
+    return h + `<div class="gridwrap"><table class="grid"><thead><tr><th class="name" scope="col">Student</th>${head}<th scope="col">Present</th><th scope="col">Rate</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <p class="hint">Tap a cell to cycle P, A, S, I and back to blank.</p>`;
+  }
+
+  function scoreOf(doc) { return doc && Number.isFinite(doc.speaking) ? doc.speaking : null; }
+  function scoreRows(c, exam) {
+    return studentsOf(c.id).map(s => {
+      const doc = data.scores.get(exam.id + '_' + s.id) || null;
+      const score = scoreOf(doc);
+      const note = doc && doc.noteEdited && doc.note != null ? doc.note : makeNote(s.name, score, ui.lang);
+      return { s, doc, score, note };
+    });
+  }
+  function scoresHTML(c) {
+    const exam = ensureExam(c.id);
+    let h = `<form class="adder" data-form="exam">
+      <label class="field"><span>New exam date</span><input type="date" id="eDate" name="date" value="${todayKey()}" data-keep required></label>
+      <label class="field grow"><span>Exam name (optional)</span><input type="text" id="eTitle" name="title" data-keep placeholder="e.g. Speaking test" autocomplete="off"></label>
+      <button class="btn" type="submit">Add exam</button></form>`;
+    if (!exam) return h + empty('No exams for this class yet', 'Add an exam above. Once you type the speaking scores, each student gets a feedback note you can edit and copy.');
+    const sts = studentsOf(c.id);
+    if (!sts.length) return h + empty('No students in this class yet', 'Add the names under Classes and students.', 'Go to Classes and students', 'gotosetup');
+    const rows = scoreRows(c, exam);
+    const scored = rows.filter(r => r.score != null);
+    const clsAvg = scored.length ? Math.round(scored.reduce((a, r) => a + r.score, 0) / scored.length) : null;
+    h += `<div class="sumline"><p>${scored.length} of ${rows.length} students scored${clsAvg != null ? ` · class average ${clsAvg}` : ''}</p>
+      <button type="button" class="btn" data-act="copyall"${rows.some(r => r.note) ? '' : ' disabled'}>Copy all notes in this class</button></div><div class="cards">`;
+    h += rows.map(r => {
+      const sid = esc(r.s.id);
+      const cls = r.score != null ? bandCls(r.score) : '';
+      const avg = r.score != null ? `<div class="avg ${cls}" aria-hidden="true">${fmtScore(r.score)}</div>` : '<div class="avg none" aria-hidden="true">–</div>';
+      const label = r.score != null ? `<span class="chip ${cls}">${BAND_LABEL[bandOf(r.score)]}</span>` : '<span class="chip none">No score yet</span>';
+      const edited = r.doc && r.doc.noteEdited;
+      return `<article class="stu"><div class="left"><div class="head">${avg}<div><div class="sname">${esc(r.s.name)}</div><div class="chips">${label}</div></div></div>
+        <label class="field"><span>Speaking score (0 to 100)</span><input class="sc ${cls}" type="text" inputmode="decimal" autocomplete="off" data-fk="sc-${sid}" data-inp="sc" data-chg="sc" data-s="${sid}" value="${r.score == null ? '' : esc(fmtScore(r.score))}" aria-label="${esc(r.s.name)} speaking score"></label></div>
+        <div class="right"><div class="notehead"><span>Feedback note</span><span>${edited ? 'Edited by you' : r.note ? 'Written from the score' : ''}</span></div>
+        <textarea class="note" rows="6" data-fk="nt-${sid}" data-inp="note" data-chg="note" data-s="${sid}" aria-label="Feedback note for ${esc(r.s.name)}" placeholder="Type the speaking score and the note appears here.">${esc(r.note)}</textarea>
+        <div class="actions"><button type="button" class="btn ghost small" data-act="copynote" data-s="${sid}"${r.note ? '' : ' disabled'}>Copy note</button>${edited ? `<button type="button" class="btn ghost small" data-act="resetnote" data-s="${sid}">Write it again from the score</button>` : ''}</div></div></article>`;
+    }).join('');
+    h += '</div>';
+    if (ui.fallback) {
+      h += `<div class="fallback"><p>Your browser blocked automatic copying. Select the text below, then copy it.</p><textarea id="fbText" readonly>${esc(ui.fallback)}</textarea>
+        <div class="actions"><button type="button" class="btn ghost small" data-act="closefb">Close</button></div></div>`;
+    }
+    return h;
+  }
+
+  function setupHTML(c) {
+    const cs = classesSorted();
+    let h = `<div class="section"><h2>Classes</h2>
+      <form class="adder" data-form="class">
+        <label class="field grow"><span>Class name</span><input type="text" id="cName" name="name" data-keep placeholder="e.g. Intermediate B" autocomplete="off" required></label>
+        <label class="field"><span>First day</span>${daySelect('cDay1', 'day1', null, 'data-keep')}</label>
+        <label class="field"><span>Second day</span>${daySelect('cDay2', 'day2', null, 'data-keep')}</label>
+        <button class="btn" type="submit">Add class</button></form>
+      <div class="list">${cs.map(x => {
+        const n = studentsOf(x.id).length, col = classColor(x);
+        const dayOpts = v => `<option value="">No day</option>${DAY_ORDER.map(d => `<option value="${d}" ${v === d ? 'selected' : ''}>${DAYS_LONG[d]}</option>`).join('')}`;
+        return `<div class="lrow"><input type="text" data-fk="cn-${esc(x.id)}" data-chg="classname" data-c="${esc(x.id)}" value="${esc(x.name)}" aria-label="Class name" autocomplete="off">
+          <select data-chg="classday" data-c="${esc(x.id)}" data-n="day1" aria-label="First class day">${dayOpts(x.day1)}</select>
+          <select data-chg="classday" data-c="${esc(x.id)}" data-n="day2" aria-label="Second class day">${dayOpts(x.day2)}</select>
+          <div class="swatches" role="group" aria-label="Color for ${esc(x.name)}">${COLOR_NAMES.map((nm, i) => `<button type="button" class="sw" style="background:var(--cc${i})" data-act="classcolor" data-c="${esc(x.id)}" data-n="${i}" aria-pressed="${col === i}" aria-label="${nm}"></button>`).join('')}</div>
+          <span class="muted">${n} student${n === 1 ? '' : 's'}</span>
+          <button type="button" class="btn ghost small danger" data-act="delclass" data-c="${esc(x.id)}">${armed === 'dc:' + x.id ? 'Tap again to delete' : 'Delete'}</button></div>`;
+      }).join('')}</div></div>`;
+    const sts = studentsOf(c.id);
+    h += `<div class="section"><h2>Students in ${esc(c.name)}</h2>
+      <form class="adder" data-form="students"><label class="field grow"><span>Add students, one name per line</span>
+        <textarea id="newStudents" name="names" rows="3" data-keep placeholder="Rina Putri&#10;Dimas Pratama" autocomplete="off"></textarea></label>
+        <button class="btn" type="submit">Add students</button></form>
+      <div class="list">${sts.length ? sts.map(s => `<div class="lrow"><input type="text" data-fk="sn-${esc(s.id)}" data-chg="studentname" data-s="${esc(s.id)}" value="${esc(s.name)}" aria-label="Student name" autocomplete="off">
+        <button type="button" class="btn ghost small danger" data-act="delstudent" data-s="${esc(s.id)}">${armed === 'ds:' + s.id ? 'Tap again to delete' : 'Delete'}</button></div>`).join('') : '<p class="muted">No students yet.</p>'}</div></div>`;
+    if (kind === 'firebase') {
+      h += `<div class="section"><h2>Bring over old data</h2><p class="muted">Did you already use the Netlify version? Open that site, press Download backup, then choose the file here. Your classes, attendance and scores move into this online register.</p>
+        <div class="actions"><label class="btn ghost">Choose backup file<input type="file" id="importFile" accept="application/json,.json" hidden></label></div></div>`;
+    }
+    return h;
+  }
+
+  /* ---------- render ---------- */
+  function scheduleRender() { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; render(); }); }
+  function captureState() {
+    const a = document.activeElement; let focus = null;
+    if (a && a !== document.body && root.contains(a)) {
+      const key = a.id ? '#' + CSS.escape(a.id) : a.dataset && a.dataset.fk ? '[data-fk="' + a.dataset.fk + '"]' : null;
+      if (key) { let s = null, e = null; try { s = a.selectionStart; e = a.selectionEnd; } catch (x) {} focus = { key, s, e }; }
+    }
+    const kept = {};
+    root.querySelectorAll('[data-keep][id]').forEach(el => { kept[el.id] = el.value; });
+    const gw = root.querySelector('.gridwrap');
+    return { focus, kept, gx: gw ? gw.scrollLeft : 0 };
+  }
+  function restoreState(st) {
+    Object.keys(st.kept).forEach(id => {
+      const el = document.getElementById(id); if (!el) return;
+      if (id === 'mDate' && !String(st.kept[id]).startsWith(ymKey(ui.ym))) return;
+      el.value = st.kept[id];
+    });
+    const gw = root.querySelector('.gridwrap'); if (gw) gw.scrollLeft = st.gx;
+    if (st.focus) {
+      const el = root.querySelector(st.focus.key);
+      if (el) { el.focus({ preventScroll: true }); try { if (st.focus.s != null) el.setSelectionRange(st.focus.s, st.focus.e); } catch (x) {} }
+    }
+  }
+  function render() {
+    const st = captureState();
+    const rise = ui.anim ? ' rise' : ''; ui.anim = false;
+    const loading = '<p class="loading">Loading your classes…</p>';
+    const c = ready && !fatal && !(kind === 'firebase' && authState !== 'in') ? ensureClass() : null;
+    root.style.setProperty('--k', 'var(--cc' + (c ? classColor(c) : 1) + ')');
+    let body;
+    if (fatal) body = `<div class="empty"><strong>Something needs attention</strong><p>${esc(fatal)}</p></div>`;
+    else if (kind === 'firebase' && authState === 'unknown') body = loading;
+    else if (kind === 'firebase' && authState === 'out') body = loginHTML();
+    else if (!ready || !kind) body = loading;
+    else if (!c) {
+      body = navHTML() + `<div class="view${rise}">` + (ui.tab === 'setup' ? setupFirstClass() : empty('Welcome. Start with your first class', 'Add a class, its two weekly days and your students. Attendance, scores and notes follow from there.', 'Add my first class', 'gotosetup')) + '</div>';
+    } else {
+      body = navHTML() + barHTML(c) + `<div class="view${rise}">` + (ui.tab === 'scores' ? scoresHTML(c) : ui.tab === 'setup' ? setupHTML(c) : attendanceHTML(c)) + '</div>';
+    }
+    root.innerHTML = headerHTML() + bannerHTML() + body;
+    restoreState(st);
+    if (ui.fallback && !ui.fbSelected) {
+      const t = document.getElementById('fbText');
+      if (t) { t.focus(); t.select(); ui.fbSelected = true; }
+    }
+  }
+  function setupFirstClass() {
+    return `<div class="section"><h2>Add your first class</h2><form class="adder" data-form="class">
+      <label class="field grow"><span>Class name</span><input type="text" id="cName" name="name" data-keep placeholder="e.g. Intermediate B" autocomplete="off" required></label>
+      <label class="field"><span>First day</span>${daySelect('cDay1', 'day1', null, 'data-keep')}</label>
+      <label class="field"><span>Second day</span>${daySelect('cDay2', 'day2', null, 'data-keep')}</label>
+      <button class="btn" type="submit">Add class</button></form></div>`;
+  }
+  function toast(msg) {
+    const t = document.getElementById('toast'); t.textContent = msg; t.hidden = false;
+    clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 4000);
+  }
+  function confirmTwice(key, fn) {
+    if (armed === key) { armed = null; clearTimeout(armT); fn(); return; }
+    armed = key; clearTimeout(armT);
+    armT = setTimeout(() => { armed = null; scheduleRender(); }, 4000);
+    scheduleRender();
+  }
+
+  /* ---------- actions ---------- */
+  function removeWhere(coll, pred) { [...data[coll].values()].filter(pred).forEach(d => write(coll, d.id, null)); }
+  function addMeeting(date, type, title) {
+    const c = ensureClass(); if (!c) return null;
+    if (type === 'regular' && [...data.meetings.values()].some(m => m.classId === c.id && m.date === date && m.type === 'regular')) { toast('That class already has a regular meeting on that date.'); return null; }
+    const id = uid('m-');
+    write('meetings', id, { classId: c.id, date, type, title: title || '' });
+    if (type !== 'exam') { const d = dateParts(date); setYm({ y: d.getFullYear(), m: d.getMonth() }); }
+    return id;
+  }
+  function genMonth() {
+    const c = ensureClass(); if (!c) return;
+    if (c.day1 == null && c.day2 == null) { toast('Set the two class days first under Classes and students.'); return; }
+    const days = new Date(ui.ym.y, ui.ym.m + 1, 0).getDate(); let n = 0;
+    for (let d = 1; d <= days; d++) {
+      const dow = new Date(ui.ym.y, ui.ym.m, d).getDay();
+      if (dow !== c.day1 && dow !== c.day2) continue;
+      const date = ymKey(ui.ym) + '-' + pad(d);
+      if ([...data.meetings.values()].some(m => m.classId === c.id && m.date === date && m.type === 'regular')) continue;
+      write('meetings', c.id + '-' + date + '-regular', { classId: c.id, date, type: 'regular', title: '' }); n++;
+    }
+    toast(n ? `Added ${n} regular class${n === 1 ? '' : 'es'}.` : 'Every regular class this month is already there.');
+  }
+  function commitScore(key) {
+    const d = data.scores.get(key); if (!d) return;
+    if (!Number.isFinite(d.speaking) && !d.noteEdited) { write('scores', key, null); return; }
+    write('scores', key, d);
+  }
+  function editScore(sid, fn) {
+    const mid = ui.examId, c = ensureClass(); if (!mid || !c) return null;
+    const key = mid + '_' + sid;
+    const cur = Object.assign({ classId: c.id, meetingId: mid, studentId: sid }, data.scores.get(key) || {});
+    fn(cur);
+    data.scores.set(key, Object.assign({}, cur, { id: key })); dirty.add('scores/' + key);
+    return key;
+  }
+  function setSpeaking(d, raw) {
+    const v = raw.trim().replace(',', '.'); const n = parseFloat(v);
+    if (v === '' || !Number.isFinite(n)) delete d.speaking; else d.speaking = Math.min(100, Math.max(0, n));
+  }
+  async function copyText(text, label) {
+    try { await navigator.clipboard.writeText(text); ui.fallback = null; toast(label + ' copied.'); scheduleRender(); }
+    catch (e) { ui.fallback = text; ui.fbSelected = false; scheduleRender(); }
+  }
+  function importBackup(file) {
+    const r = new FileReader();
+    r.onload = () => {
+      try {
+        const o = JSON.parse(r.result);
+        if (!o || typeof o !== 'object' || !COLLS.some(c => Array.isArray(o[c]))) throw new Error('bad');
+        const keep = a => (a || []).filter(d => d && d.id && !d.example);
+        const meetings = new Map(keep(o.meetings).map(m => [String(m.id), m]));
+        let n = 0;
+        const put = (coll, d, extra) => { const id = String(d.id); const body = Object.assign({}, d, extra); delete body.id; write(coll, id, clean(body)); n++; };
+        keep(o.classes).forEach(d => put('classes', d, {}));
+        keep(o.students).forEach(d => put('students', d, {}));
+        keep(o.meetings).forEach(d => put('meetings', d, {}));
+        keep(o.attendance).forEach(d => { const m = meetings.get(String(d.meetingId)); put('attendance', d, { ym: m && m.date ? String(m.date).slice(0, 7) : '' }); });
+        keep(o.scores).forEach(d => put('scores', d, { grammar: undefined, vocabulary: undefined, listening: undefined, writing: undefined }));
+        toast(`Imported ${n} records.`);
+      } catch (e) { toast('That file is not a valid backup.'); }
+    };
+    r.readAsText(file);
+  }
+
+  function act(name, t) {
+    const c = ensureClass();
+    switch (name) {
+      case 'tab': ui.tab = t.dataset.tab; lsSet('reg-tab', ui.tab); ui.fallback = null; ui.anim = true; render(); break;
+      case 'gotosetup': ui.tab = 'setup'; lsSet('reg-tab', ui.tab); ui.anim = true; render(); break;
+      case 'signout': if (fbAuth) fbAuth.signOut(); break;
+      case 'prev': setYm({ y: ui.ym.m === 0 ? ui.ym.y - 1 : ui.ym.y, m: (ui.ym.m + 11) % 12 }); ui.anim = true; render(); break;
+      case 'next': setYm({ y: ui.ym.m === 11 ? ui.ym.y + 1 : ui.ym.y, m: (ui.ym.m + 1) % 12 }); ui.anim = true; render(); break;
+      case 'cell': {
+        if (!c) return;
+        const k = t.dataset.m + '_' + t.dataset.s, cur = statusOf(t.dataset.m, t.dataset.s);
+        const next = STATUS[(STATUS.indexOf(cur) + 1) % STATUS.length];
+        const mt = data.meetings.get(t.dataset.m);
+        write('attendance', k, next ? { classId: c.id, meetingId: t.dataset.m, studentId: t.dataset.s, status: next, ym: mt ? String(mt.date).slice(0, 7) : ymKey(ui.ym) } : null);
+        break;
+      }
+      case 'allp': {
+        if (!c) return;
+        const mt = data.meetings.get(t.dataset.m);
+        studentsOf(c.id).forEach(s => { if (!statusOf(t.dataset.m, s.id)) write('attendance', t.dataset.m + '_' + s.id, { classId: c.id, meetingId: t.dataset.m, studentId: s.id, status: 'P', ym: mt ? String(mt.date).slice(0, 7) : ymKey(ui.ym) }); });
+        break;
+      }
+      case 'delmeeting': confirmTwice('dm:' + t.dataset.m, () => {
+        const id = t.dataset.m;
+        removeWhere('attendance', a => a.meetingId === id); removeWhere('scores', a => a.meetingId === id); write('meetings', id, null);
+      }); break;
+      case 'genmonth': genMonth(); break;
+      case 'copynote': case 'copyall': {
+        const exam = c && ensureExam(c.id); if (!exam) return;
+        const rows = scoreRows(c, exam);
+        if (name === 'copyall') copyText(exportLines(rows), 'All notes');
+        else copyText(exportLines(rows.filter(r => r.s.id === t.dataset.s)), 'Note');
+        break;
+      }
+      case 'resetnote': {
+        const key = editScore(t.dataset.s, d => { d.noteEdited = false; delete d.note; });
+        if (key) commitScore(key); scheduleRender(); break;
+      }
+      case 'closefb': ui.fallback = null; render(); break;
+      case 'classcolor': { const x = data.classes.get(t.dataset.c); if (x) write('classes', x.id, Object.assign({}, x, { color: Number(t.dataset.n) })); break; }
+      case 'delclass': confirmTwice('dc:' + t.dataset.c, () => {
+        const id = t.dataset.c;
+        removeWhere('attendance', a => a.classId === id); removeWhere('scores', a => a.classId === id);
+        removeWhere('meetings', a => a.classId === id); removeWhere('students', a => a.classId === id); write('classes', id, null);
+      }); break;
+      case 'delstudent': confirmTwice('ds:' + t.dataset.s, () => {
+        const id = t.dataset.s;
+        removeWhere('attendance', a => a.studentId === id); removeWhere('scores', a => a.studentId === id); write('students', id, null);
+      }); break;
+      case 'clearex': confirmTwice('clearex', () => {
+        const ids = new Set([...data.classes.values()].filter(x => x.example).map(x => x.id));
+        COLLS.forEach(coll => removeWhere(coll, d => d.example || ids.has(d.classId) || (coll === 'classes' && ids.has(d.id))));
+        toast('Example data cleared.');
+      }); break;
+    }
+  }
+  function submitForm(kind2, f) {
+    const fd = new FormData(f);
+    if (kind2 === 'login') {
+      if (!fbAuth || loginBusy) return;
+      loginBusy = true; loginErr = ''; render();
+      fbAuth.signInWithEmailAndPassword(String(fd.get('email') || '').trim(), String(fd.get('password') || ''))
+        .then(() => { loginBusy = false; scheduleRender(); }, e => { loginBusy = false; loginErr = authMessage(e); scheduleRender(); });
+      return;
+    }
+    if (kind2 === 'meeting' || kind2 === 'exam') {
+      const date = fd.get('date'); if (!date) return;
+      const type = kind2 === 'exam' ? 'exam' : fd.get('type');
+      const id = addMeeting(date, type, String(fd.get('title') || '').trim());
+      f.querySelector('[name="title"]').value = '';
+      if (id && type === 'exam') { ui.examId = id; if (kind2 === 'exam') toast('Exam added. Type the speaking scores below.'); }
+    } else if (kind2 === 'class') {
+      const name = String(fd.get('name') || '').trim(); if (!name) return;
+      const num = v => v === '' || v == null ? null : Number(v);
+      const id = uid('c-');
+      write('classes', id, { name, day1: num(fd.get('day1')), day2: num(fd.get('day2')), color: classesSorted().length % 4 });
+      ui.classId = id; lsSet('reg-class', id); f.reset();
+    } else if (kind2 === 'students') {
+      const c = ensureClass(); if (!c) return;
+      const names = String(fd.get('names') || '').split('\n').map(x => x.trim()).filter(Boolean);
+      names.forEach(n => write('students', uid('s-'), { classId: c.id, name: n }));
+      f.querySelector('[name="names"]').value = '';
+      if (names.length) toast(`Added ${names.length} student${names.length === 1 ? '' : 's'}.`);
+    }
+    scheduleRender();
+  }
+  function changed(what, t) {
+    switch (what) {
+      case 'sc': {
+        const key = editScore(t.dataset.s, d => setSpeaking(d, t.value));
+        if (key) { commitScore(key); scheduleRender(); }
+        break;
+      }
+      case 'note': {
+        const text = t.value;
+        const key = editScore(t.dataset.s, d => { if (text.trim() === '') { d.noteEdited = false; delete d.note; } else { d.noteEdited = true; d.note = text; } });
+        if (key) { commitScore(key); scheduleRender(); }
+        break;
+      }
+      case 'classname': { const x = data.classes.get(t.dataset.c); if (x && t.value.trim()) write('classes', x.id, Object.assign({}, x, { name: t.value.trim() })); break; }
+      case 'classday': { const x = data.classes.get(t.dataset.c); if (x) write('classes', x.id, Object.assign({}, x, { [t.dataset.n]: t.value === '' ? null : Number(t.value) })); break; }
+      case 'studentname': { const x = data.students.get(t.dataset.s); if (x && t.value.trim()) write('students', x.id, Object.assign({}, x, { name: t.value.trim() })); break; }
+    }
+  }
+
+  root.addEventListener('click', e => { const t = e.target.closest('[data-act]'); if (t && !t.disabled) act(t.dataset.act, t); });
+  root.addEventListener('submit', e => { const f = e.target.closest('form[data-form]'); if (f) { e.preventDefault(); submitForm(f.dataset.form, f); } });
+  root.addEventListener('input', e => {
+    const t = e.target;
+    if (t.dataset.inp === 'sc') {
+      editScore(t.dataset.s, d => setSpeaking(d, t.value));
+      scheduleRender();
+    } else if (t.dataset.inp === 'note') {
+      editScore(t.dataset.s, d => { d.noteEdited = true; d.note = t.value; });
+    }
+  });
+  root.addEventListener('change', e => {
+    const t = e.target;
+    if (t.id === 'importFile') { if (t.files && t.files[0]) importBackup(t.files[0]); t.value = ''; return; }
+    if (t.dataset.chg) { changed(t.dataset.chg, t); return; }
+    if (t.id === 'classSel') { ui.classId = t.value; lsSet('reg-class', t.value); ui.examId = null; ui.fallback = null; ui.anim = true; render(); }
+    else if (t.id === 'examSel') { ui.examId = t.value; ui.fallback = null; ui.anim = true; render(); }
+    else if (t.id === 'langSel') { ui.lang = t.value === 'id' ? 'id' : 'en'; lsSet('reg-lang', ui.lang); render(); }
+  });
+
+  connect();
+})();
+</script>
+</body>
+</html>

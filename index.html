@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Teacher's Register</title>
+<title>Ms Yesi's Teaching Journal</title>
+<meta name="color-scheme" content="light only">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23FF9FD1'/%3E%3Cpath d='M16 25s-8-4.8-8-10.4C8 11.600 10 10 12.200 10c1.600 0 2.900.9 3.800 2.200C16.900 10.900 18.200 10 19.800 10 22 10 24 11.600 24 14.600 24 20.200 16 25 16 25z' fill='%234B2A5C'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
 <style>
@@ -11,6 +12,7 @@
    each class has its own pastel color (grid header, labels); scores sit on mint, butter, peach or rose by band.
    Fredoka for headings, Nunito for text. Plum ink instead of black keeps the whole page soft. */
 :root {
+  color-scheme: only light;
   --bg: #FFF1F8;
   --surface: #FFFDFE;
   --ink: #4B2A5C;
@@ -42,18 +44,6 @@
   --cc3: #FFCDBB;
   --font-display: 'Fredoka', 'Nunito', system-ui, sans-serif;
   --font-body: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #2A1535; --surface: #3A2149; --ink: #FFEAF7; --muted: #D7B3D2; --line: #53306A; --line2: #7C5390; --edge: #8A5A9B;
-    --shadow: #1C0B26; --dot: #33193F; --focus: #FFB5F0; --row-hover: #442857; --danger-ink: #FF9DB8;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #2A1535; --surface: #3A2149; --ink: #FFEAF7; --muted: #D7B3D2; --line: #53306A; --line2: #7C5390; --edge: #8A5A9B;
-  --shadow: #1C0B26; --dot: #33193F; --focus: #FFB5F0; --row-hover: #442857; --danger-ink: #FF9DB8;
-  color-scheme: dark;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -108,6 +98,7 @@ p { margin: 0; }
 .tab[data-t="attendance"] { --tabc: var(--cc1); }
 .tab[data-t="scores"] { --tabc: var(--cc0); }
 .tab[data-t="setup"] { --tabc: var(--cc3); }
+.tab[data-t="library"] { --tabc: var(--cc2); }
 
 .bar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; padding: 8px 0 14px; }
 .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
@@ -224,6 +215,35 @@ textarea.note { width: 100%; resize: vertical; line-height: 1.55; font-size: 15p
 .sw:hover { transform: scale(1.12); }
 .sw[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--ink); }
 
+.vh { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+.btn:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+.pend { display: flex; flex-wrap: wrap; gap: 8px; margin: -4px 0 14px; }
+.pitem { display: inline-flex; align-items: center; gap: 8px; background: var(--surface); border: 2px solid var(--edge); border-radius: 999px; padding: 2px 6px 2px 12px; font-weight: 700; font-size: 14px; }
+.pitem small { color: var(--muted); font-weight: 600; }
+.upl { margin: 0 0 14px; display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 14px; }
+.track.wide { width: 100%; max-width: 420px; }
+.lib-group h2 .cnt { font-size: 15px; font-weight: 600; }
+.lrow.file { align-items: center; gap: 10px 14px; }
+.kind { flex: none; min-width: 66px; text-align: center; font: 700 12px var(--font-display); letter-spacing: .06em; text-transform: uppercase; padding: 5px 8px; border-radius: 10px; border: 2px solid var(--edge); color: var(--on); background: var(--fill-blue); }
+.kind-audio { background: var(--cc0); }
+.kind-pdf { background: var(--cc1); }
+.kind-image { background: var(--cc3); }
+.kind-video { background: var(--cc2); }
+.finfo { flex: 1 1 220px; min-width: 0; }
+.ftitle { font-weight: 800; overflow-wrap: anywhere; }
+.fmeta { font-size: 13px; color: var(--muted); font-weight: 600; overflow-wrap: anywhere; }
+.now { display: inline-block; margin-left: 6px; font-size: 11px; font-weight: 800; background: var(--fill-green); color: var(--on); border: 2px solid var(--edge); border-radius: 999px; padding: 0 8px; }
+.factions { display: flex; flex-wrap: wrap; gap: 8px; }
+.lrow.file.edit .field { flex: 1 1 200px; }
+.player { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+  padding-block: 12px calc(12px + env(safe-area-inset-bottom, 0px)); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  background: var(--surface); border-top: 2px solid var(--edge); box-shadow: 0 -4px 0 var(--shadow); }
+.pinfo { display: flex; flex-direction: column; min-width: 0; flex: 0 1 260px; }
+.plabel { font-size: 12px; font-weight: 800; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+.pinfo b { font-family: var(--font-display); font-weight: 600; overflow-wrap: anywhere; }
+.player audio { flex: 1 1 280px; min-width: 0; height: 40px; max-width: 100%; }
+body.has-player { padding-bottom: 150px; }
+body.has-player .toastwrap { bottom: calc(120px + env(safe-area-inset-bottom, 0px)); }
 .toastwrap { position: fixed; left: 0; right: 0; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); display: flex; justify-content: center;
   pointer-events: none; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .toast { background: var(--main); color: var(--on); border: 2px solid var(--btn-edge); padding: 10px 16px; border-radius: 16px; font-size: 15px; font-weight: 700; box-shadow: 4px 4px 0 var(--shadow); max-width: 480px; }
@@ -239,6 +259,7 @@ textarea.note { width: 100%; resize: vertical; line-height: 1.55; font-size: 15p
 <body>
 <main class="wrap" id="app"></main>
 <div class="toastwrap" aria-live="polite"><div class="toast" id="toast" hidden></div></div>
+<div class="player" id="player" hidden><div class="pinfo"><span class="plabel">Now playing</span><b id="ptitle"></b></div><audio id="audio" controls preload="none"></audio><button type="button" class="btn ghost small" id="pclose">Close</button></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -363,6 +384,7 @@ function exportLines(rows) {
   };
 
   const data = {}; COLLS.forEach(c => { data[c] = new Map(); });
+  data.files = new Map();
   const dirty = new Set();
   const synced = {};
   const subs = {};
@@ -470,6 +492,7 @@ function exportLines(rows) {
     slowT = setTimeout(() => { ready = true; if (sync !== 'ok') sync = 'slow'; scheduleRender(); }, 10000);
     ['classes', 'students', 'meetings', 'scores'].forEach(n => watch(n, db.collection(n)));
     watchAttendance();
+    if (kind === 'firebase') watch('files', db.collection('files'));
   }
   function stopWatching() {
     clearTimeout(slowT);
@@ -497,7 +520,7 @@ function exportLines(rows) {
       fbAuth.onAuthStateChanged(user => {
         stopWatching();
         if (user) { authState = 'in'; db = fbStore; startWatching(); }
-        else { authState = 'out'; db = null; COLLS.forEach(n => { data[n] = new Map(); }); ready = true; }
+        else { authState = 'out'; db = null; COLLS.forEach(n => { data[n] = new Map(); }); data.files = new Map(); ready = true; }
         scheduleRender();
       }, () => { authState = 'out'; ready = true; scheduleRender(); });
       return;
@@ -551,7 +574,7 @@ function exportLines(rows) {
 
   function headerHTML() {
     const showSync = !(kind === 'firebase' && authState !== 'in') && !fatal;
-    return `<header class="top"><div><h1>Teacher's <span class="hl">Register</span></h1><p class="lede">Attendance, speaking scores and feedback notes for your classes.</p></div>
+    return `<header class="top"><div><h1>Ms Yesi's <span class="hl">Teaching Journal</span></h1><p class="lede">Attendance, speaking scores, feedback notes and exam files for your classes.</p></div>
       <div class="shapes" aria-hidden="true"><i></i><i></i><i></i><i></i><i>♥</i></div>
       <div class="topright">${showSync ? `<p class="sync" data-s="${sync}"><span class="dot"></span>${esc(SYNC[sync])}</p>` : ''}${kind === 'firebase' && authState === 'in' ? '<button type="button" class="btn ghost small" data-act="signout">Sign out</button>' : ''}</div></header>`;
   }
@@ -570,7 +593,9 @@ function exportLines(rows) {
       <button type="submit" class="btn"${loginBusy ? ' disabled' : ''}>${loginBusy ? 'Signing in…' : 'Sign in'}</button></form></div>`;
   }
   function navHTML() {
-    const t = [['attendance', 'Attendance'], ['scores', 'Scores and notes'], ['setup', 'Classes and students']];
+    const t = [['attendance', 'Attendance'], ['scores', 'Scores and notes']];
+    if (kind === 'firebase') t.push(['library', 'Exam library']);
+    t.push(['setup', 'Classes and students']);
     return `<nav class="tabs" role="tablist">${t.map(([k, l]) => `<button type="button" role="tab" class="tab" data-t="${k}" aria-selected="${ui.tab === k}" data-act="tab" data-tab="${k}">${l}</button>`).join('')}</nav>`;
   }
   function barHTML(c) {
@@ -694,6 +719,195 @@ function exportLines(rows) {
     return h;
   }
 
+  /* ---------- exam library (files are saved online in small pieces inside the free database) ---------- */
+  const LIB = { maxBytes: 25 * 1024 * 1024, chunk: 512 * 1024 };
+  const LEVELS = ['Beginner', 'Elementary', 'Pre-Intermediate', 'Intermediate', 'Upper-Intermediate', 'Advanced'];
+  const MIME = { mp3: 'audio/mpeg', m4a: 'audio/mp4', wav: 'audio/wav', ogg: 'audio/ogg', oga: 'audio/ogg', opus: 'audio/ogg', aac: 'audio/aac', flac: 'audio/flac', weba: 'audio/webm',
+    pdf: 'application/pdf', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp', mp4: 'video/mp4', txt: 'text/plain',
+    doc: 'application/msword', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' };
+  const KIND_LABEL = { audio: 'Audio', pdf: 'PDF', image: 'Image', video: 'Video', text: 'Text', doc: 'Word', sheet: 'Sheet', slides: 'Slides', file: 'File' };
+  const lib = { pending: [], uploading: null, level: '', q: '', edit: null, loading: {}, urls: new Map(), inflight: new Map(), links: {}, playing: null };
+  const extOf = n => { const m = /\.([a-z0-9]+)$/i.exec(n || ''); return m ? m[1].toLowerCase() : ''; };
+  function kindOf(name, mime) {
+    const e = extOf(name), m = mime || MIME[e] || '';
+    if (m.startsWith('audio/')) return 'audio';
+    if (m === 'application/pdf') return 'pdf';
+    if (m.startsWith('image/')) return 'image';
+    if (m.startsWith('video/')) return 'video';
+    if (m.startsWith('text/')) return 'text';
+    if (['doc', 'docx', 'odt', 'rtf'].includes(e)) return 'doc';
+    if (['xls', 'xlsx', 'csv', 'ods'].includes(e)) return 'sheet';
+    if (['ppt', 'pptx', 'odp'].includes(e)) return 'slides';
+    return 'file';
+  }
+  const fmtSize = n => n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
+  const levelRank = l => l === 'Other' ? 200 : (LEVELS.indexOf(l) < 0 ? 100 : LEVELS.indexOf(l));
+  const levelSort = (a, b) => levelRank(a) - levelRank(b) || a.localeCompare(b);
+  function b64ToBytes(b64) { const bin = atob(b64); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; }
+  function blobToB64(blob) {
+    return new Promise((res, rej) => {
+      const r = new FileReader();
+      r.onload = () => { const s = String(r.result); res(s.slice(s.indexOf(',') + 1)); };
+      r.onerror = () => rej(r.error);
+      r.readAsDataURL(blob);
+    });
+  }
+  async function uploadOne(file, title, level, idx, count) {
+    const id = uid('f-'), n = Math.max(1, Math.ceil(file.size / LIB.chunk)), written = [];
+    try {
+      for (let i = 0; i < n; i++) {
+        const b64 = await blobToB64(file.slice(i * LIB.chunk, Math.min(file.size, (i + 1) * LIB.chunk)));
+        await db.collection('fileChunks').doc(id + '_' + i).set({ fileId: id, i, d: b64 });
+        written.push(i);
+        lib.uploading = { name: file.name, idx, count, done: i + 1, total: n }; scheduleRender();
+      }
+      const mime = file.type || MIME[extOf(file.name)] || 'application/octet-stream';
+      const meta = { name: file.name, title, level, mime, kind: kindOf(file.name, mime), size: file.size, chunks: n, addedAt: new Date().toISOString() };
+      await db.collection('files').doc(id).set(meta);
+      data.files.set(id, Object.assign({}, meta, { id }));
+    } catch (e) {
+      await Promise.all(written.map(i => db.collection('fileChunks').doc(id + '_' + i).delete().catch(() => {})));
+      throw e;
+    }
+  }
+  async function uploadPending() {
+    if (lib.uploading || !lib.pending.length || !db) return;
+    const level = (document.getElementById('upLevel').value || '').trim() || 'Other';
+    const titleIn = (document.getElementById('upTitle').value || '').trim();
+    const list = lib.pending.slice(); let ok = 0;
+    lib.uploading = { name: list[0].name, idx: 1, count: list.length, done: 0, total: 1 }; render();
+    for (let k = 0; k < list.length; k++) {
+      const f = list[k], title = list.length === 1 && titleIn ? titleIn : f.name.replace(/\.[^.]+$/, '');
+      try { await uploadOne(f, title, level, k + 1, list.length); ok++; lib.pending = lib.pending.filter(x => x !== f); }
+      catch (e) { toast('Could not upload ' + f.name + '. ' + explain(e)); break; }
+    }
+    lib.uploading = null; lsSet('reg-uplevel', level);
+    const t = document.getElementById('upTitle'); if (t && ok) t.value = '';
+    if (ok) toast(ok === 1 ? 'File uploaded.' : ok + ' files uploaded.');
+    render();
+  }
+  function getUrl(id) {
+    if (lib.urls.has(id)) return Promise.resolve(lib.urls.get(id));
+    if (lib.inflight.has(id)) return lib.inflight.get(id);
+    const meta = data.files.get(id); if (!meta) return Promise.reject(new Error('missing'));
+    const parts = new Array(meta.chunks); let done = 0, next = 0;
+    lib.loading[id] = { done: 0, total: meta.chunks }; scheduleRender();
+    const worker = async () => {
+      while (next < meta.chunks) {
+        const i = next++;
+        const snap = await db.collection('fileChunks').doc(id + '_' + i).get();
+        const ex = typeof snap.exists === 'function' ? snap.exists() : snap.exists;
+        if (!ex) throw new Error('missing part');
+        parts[i] = b64ToBytes(snap.data().d); done++;
+        lib.loading[id] = { done, total: meta.chunks }; scheduleRender();
+      }
+    };
+    const p = (async () => {
+      await Promise.all([worker(), worker(), worker(), worker()]);
+      const url = URL.createObjectURL(new Blob(parts, { type: meta.mime || 'application/octet-stream' }));
+      lib.urls.set(id, url); return url;
+    })();
+    lib.inflight.set(id, p);
+    const clear = () => { lib.inflight.delete(id); delete lib.loading[id]; scheduleRender(); };
+    p.then(clear, clear);
+    return p;
+  }
+  async function playFile(id) {
+    const meta = data.files.get(id); if (!meta) return;
+    try {
+      const url = await getUrl(id);
+      const a = document.getElementById('audio');
+      a.src = url; lib.playing = id;
+      document.getElementById('ptitle').textContent = meta.title || meta.name;
+      document.getElementById('player').hidden = false; document.body.classList.add('has-player');
+      a.play().catch(() => {}); scheduleRender();
+    } catch (e) { toast('Could not load that file. Check your internet connection and try again.'); }
+  }
+  async function openFile(id, download) {
+    const meta = data.files.get(id); if (!meta) return;
+    let w = null;
+    if (!download) { try { w = window.open('', '_blank'); } catch (e) { w = null; } }
+    try {
+      const url = await getUrl(id);
+      if (download) { const a = document.createElement('a'); a.href = url; a.download = meta.name; document.body.appendChild(a); a.click(); a.remove(); }
+      else if (w) w.location.href = url;
+      else { lib.links[id] = url; scheduleRender(); toast('Your browser blocked the new tab. Use the Open file link under the title.'); }
+    } catch (e) { if (w) w.close(); toast('Could not load that file. Check your internet connection and try again.'); }
+  }
+  function closePlayer() {
+    const a = document.getElementById('audio'), pl = document.getElementById('player');
+    if (a) { a.pause(); a.removeAttribute('src'); try { a.load(); } catch (e) {} }
+    if (pl) pl.hidden = true;
+    document.body.classList.remove('has-player'); lib.playing = null; scheduleRender();
+  }
+  async function saveFile(id) {
+    const meta = data.files.get(id); if (!meta) return;
+    const title = (document.getElementById('edTitle').value || '').trim() || meta.name;
+    const level = (document.getElementById('edLevel').value || '').trim() || 'Other';
+    const body = clean(Object.assign({}, meta, { title, level })); delete body.id;
+    data.files.set(id, Object.assign({}, body, { id })); lib.edit = null; scheduleRender();
+    try { await db.collection('files').doc(id).set(body); } catch (e) { toast('Could not save that change. ' + explain(e)); }
+  }
+  async function deleteFile(id) {
+    const meta = data.files.get(id); if (!meta) return;
+    data.files.delete(id);
+    if (lib.playing === id) closePlayer();
+    if (lib.urls.has(id)) { URL.revokeObjectURL(lib.urls.get(id)); lib.urls.delete(id); }
+    delete lib.links[id]; scheduleRender();
+    try {
+      await db.collection('files').doc(id).delete();
+      for (let i = 0; i < meta.chunks; i++) await db.collection('fileChunks').doc(id + '_' + i).delete();
+      toast('File deleted.');
+    } catch (e) { toast('Could not delete that file. ' + explain(e)); }
+  }
+  function fileRow(f) {
+    const id = esc(f.id), kind = f.kind || kindOf(f.name, f.mime);
+    if (lib.edit === f.id) {
+      return `<div class="lrow file edit"><label class="field"><span>Title</span><input type="text" id="edTitle" data-keep value="${esc(f.title || f.name)}" autocomplete="off"></label>
+        <label class="field"><span>Level</span><input type="text" id="edLevel" data-keep list="levelList" value="${esc(f.level || '')}" autocomplete="off"></label>
+        <button type="button" class="btn small" data-act="libsave" data-f="${id}">Save</button><button type="button" class="btn ghost small" data-act="libcancel">Cancel</button></div>`;
+    }
+    const ld = lib.loading[f.id], playing = lib.playing === f.id;
+    let a = '';
+    if (kind === 'audio') a += `<button type="button" class="btn small" data-act="libplay" data-f="${id}"${ld ? ' disabled' : ''}>${ld ? 'Loading ' + ld.done + ' / ' + ld.total : playing ? 'Play again' : 'Play'}</button>`;
+    else if (['pdf', 'image', 'video', 'text'].includes(kind)) a += `<button type="button" class="btn small" data-act="libopen" data-f="${id}"${ld ? ' disabled' : ''}>${ld ? 'Loading ' + ld.done + ' / ' + ld.total : 'Open'}</button>`;
+    a += `<button type="button" class="btn ghost small" data-act="libdl" data-f="${id}"${ld ? ' disabled' : ''}>Download</button>`;
+    if (lib.links[f.id]) a += `<a class="btn ghost small" href="${esc(lib.links[f.id])}" target="_blank" rel="noopener">Open file</a>`;
+    a += `<button type="button" class="btn ghost small" data-act="libedit" data-f="${id}">Edit</button><button type="button" class="btn ghost small danger" data-act="libdel" data-f="${id}">${armed === 'lf:' + f.id ? 'Tap again to delete' : 'Delete'}</button>`;
+    const when = f.addedAt ? ' · ' + fmt(String(f.addedAt).slice(0, 10), { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+    return `<article class="lrow file"><span class="kind kind-${esc(kind)}">${KIND_LABEL[kind] || 'File'}</span>
+      <div class="finfo"><div class="ftitle">${esc(f.title || f.name)}${playing ? ' <span class="now">Now playing</span>' : ''}</div><div class="fmeta">${esc(f.name)} · ${fmtSize(f.size || 0)}${esc(when)}</div></div>
+      <div class="factions">${a}</div></article>`;
+  }
+  function libraryHTML() {
+    const files = [...data.files.values()];
+    const levels = [...new Set(files.map(f => f.level || 'Other'))].sort(levelSort);
+    if (lib.level && !levels.includes(lib.level)) lib.level = '';
+    const q = lib.q.trim().toLowerCase();
+    const shown = files.filter(f => (!lib.level || (f.level || 'Other') === lib.level) && (!q || (String(f.title || '') + ' ' + String(f.name || '')).toLowerCase().includes(q)));
+    const sugg = [...new Set([...LEVELS, ...levels.filter(l => l !== 'Other'), ...classesSorted().map(c => c.name)])];
+    const up = lib.uploading, np = lib.pending.length;
+    let h = `<div class="adder"><label class="field grow"><span>Level</span><input type="text" id="upLevel" data-keep list="levelList" placeholder="e.g. Intermediate" autocomplete="off" value="${esc(lsGet('reg-uplevel') || '')}"></label>
+      <label class="field grow"><span>Title (optional, one file only)</span><input type="text" id="upTitle" data-keep placeholder="e.g. Unit 4 listening test" autocomplete="off"></label>
+      <label class="btn ghost">Choose files<input type="file" id="upFiles" class="vh" multiple></label>
+      <button type="button" class="btn" data-act="upload"${np && !up ? '' : ' disabled'}>${up ? 'Uploading…' : np ? 'Upload ' + np + ' file' + (np === 1 ? '' : 's') : 'Upload'}</button>
+      <datalist id="levelList">${sugg.map(x => `<option value="${esc(x)}"></option>`).join('')}</datalist></div>`;
+    if (np) h += `<div class="pend">${lib.pending.map((f, i) => `<span class="pitem">${esc(f.name)} <small>${fmtSize(f.size)}</small><button type="button" class="mini" data-act="pendrm" data-i="${i}" aria-label="Remove ${esc(f.name)}">×</button></span>`).join('')}</div>`;
+    if (up) h += `<div class="upl" role="status"><p>Uploading ${esc(up.name)} (file ${up.idx} of ${up.count}), part ${up.done} of ${up.total}</p><div class="track wide"><span style="width:${Math.round(up.done / up.total * 100)}%"></span></div></div>`;
+    h += `<p class="hint">Up to 25 MB per file. For audio, MP3 files are the smallest. Files stay saved in your account, so you can open or play them from any device.</p>`;
+    if (files.length) h += `<div class="bar"><label class="field"><span>Level</span><select id="libLevel"><option value="">All levels</option>${levels.map(l => `<option value="${esc(l)}" ${lib.level === l ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>
+      <label class="field grow"><span>Search</span><input type="text" id="libQ" value="${esc(lib.q)}" placeholder="Type a title or file name" autocomplete="off"></label></div>`;
+    if (!files.length) return h + empty('No files yet', 'Choose your exam papers and audio above. They are saved online, so you can open or play them from any device without uploading again.');
+    if (!shown.length) return h + empty('Nothing matches', 'Try another level or clear the search.');
+    const groups = {}; shown.forEach(f => { const l = f.level || 'Other'; (groups[l] = groups[l] || []).push(f); });
+    Object.keys(groups).sort(levelSort).forEach(l => {
+      groups[l].sort((a, b) => String(a.title || a.name).localeCompare(String(b.title || b.name)));
+      h += `<div class="section lib-group"><h2>${esc(l)} <span class="muted cnt">${groups[l].length}</span></h2><div class="list">${groups[l].map(fileRow).join('')}</div></div>`;
+    });
+    const bytes = files.reduce((a, f) => a + (f.size || 0), 0);
+    return h + `<p class="hint">${files.length} file${files.length === 1 ? '' : 's'}, about ${fmtSize(Math.round(bytes * 1.34))} of your free 1 GB online storage.</p>`;
+  }
+
   /* ---------- render ---------- */
   function scheduleRender() { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; render(); }); }
   function captureState() {
@@ -722,6 +936,7 @@ function exportLines(rows) {
   function render() {
     const st = captureState();
     const rise = ui.anim ? ' rise' : ''; ui.anim = false;
+    if (ui.tab === 'library' && kind && kind !== 'firebase') ui.tab = 'attendance';
     const loading = '<p class="loading">Loading your classes…</p>';
     const c = ready && !fatal && !(kind === 'firebase' && authState !== 'in') ? ensureClass() : null;
     root.style.setProperty('--k', 'var(--cc' + (c ? classColor(c) : 1) + ')');
@@ -730,6 +945,7 @@ function exportLines(rows) {
     else if (kind === 'firebase' && authState === 'unknown') body = loading;
     else if (kind === 'firebase' && authState === 'out') body = loginHTML();
     else if (!ready || !kind) body = loading;
+    else if (ui.tab === 'library' && kind === 'firebase') body = navHTML() + `<div class="view${rise}">` + libraryHTML() + '</div>';
     else if (!c) {
       body = navHTML() + `<div class="view${rise}">` + (ui.tab === 'setup' ? setupFirstClass() : empty('Welcome. Start with your first class', 'Add a class, its two weekly days and your students. Attendance, scores and notes follow from there.', 'Add my first class', 'gotosetup')) + '</div>';
     } else {
@@ -828,9 +1044,18 @@ function exportLines(rows) {
   function act(name, t) {
     const c = ensureClass();
     switch (name) {
+      case 'libplay': playFile(t.dataset.f); break;
+      case 'libopen': openFile(t.dataset.f, false); break;
+      case 'libdl': openFile(t.dataset.f, true); break;
+      case 'libedit': lib.edit = t.dataset.f; render(); break;
+      case 'libcancel': lib.edit = null; render(); break;
+      case 'libsave': saveFile(t.dataset.f); break;
+      case 'libdel': confirmTwice('lf:' + t.dataset.f, () => deleteFile(t.dataset.f)); break;
+      case 'upload': uploadPending(); break;
+      case 'pendrm': lib.pending.splice(Number(t.dataset.i), 1); render(); break;
       case 'tab': ui.tab = t.dataset.tab; lsSet('reg-tab', ui.tab); ui.fallback = null; ui.anim = true; render(); break;
       case 'gotosetup': ui.tab = 'setup'; lsSet('reg-tab', ui.tab); ui.anim = true; render(); break;
-      case 'signout': if (fbAuth) fbAuth.signOut(); break;
+      case 'signout': closePlayer(); lib.urls.forEach(u => URL.revokeObjectURL(u)); lib.urls.clear(); if (fbAuth) fbAuth.signOut(); break;
       case 'prev': setYm({ y: ui.ym.m === 0 ? ui.ym.y - 1 : ui.ym.y, m: (ui.ym.m + 11) % 12 }); ui.anim = true; render(); break;
       case 'next': setYm({ y: ui.ym.m === 11 ? ui.ym.y + 1 : ui.ym.y, m: (ui.ym.m + 1) % 12 }); ui.anim = true; render(); break;
       case 'cell': {
@@ -934,6 +1159,7 @@ function exportLines(rows) {
   root.addEventListener('submit', e => { const f = e.target.closest('form[data-form]'); if (f) { e.preventDefault(); submitForm(f.dataset.form, f); } });
   root.addEventListener('input', e => {
     const t = e.target;
+    if (t.id === 'libQ') { lib.q = t.value; scheduleRender(); return; }
     if (t.dataset.inp === 'sc') {
       editScore(t.dataset.s, d => setSpeaking(d, t.value));
       scheduleRender();
@@ -943,6 +1169,16 @@ function exportLines(rows) {
   });
   root.addEventListener('change', e => {
     const t = e.target;
+    if (t.id === 'upFiles') {
+      const add = [...(t.files || [])]; t.value = '';
+      add.forEach(f => {
+        if (f.size === 0) toast(f.name + ' is empty.');
+        else if (f.size > LIB.maxBytes) toast(f.name + ' is ' + fmtSize(f.size) + '. The limit is 25 MB. For audio, try saving it as an MP3 first.');
+        else lib.pending.push(f);
+      });
+      render(); return;
+    }
+    if (t.id === 'libLevel') { lib.level = t.value; render(); return; }
     if (t.id === 'importFile') { if (t.files && t.files[0]) importBackup(t.files[0]); t.value = ''; return; }
     if (t.dataset.chg) { changed(t.dataset.chg, t); return; }
     if (t.id === 'classSel') { ui.classId = t.value; lsSet('reg-class', t.value); ui.examId = null; ui.fallback = null; ui.anim = true; render(); }
@@ -950,6 +1186,7 @@ function exportLines(rows) {
     else if (t.id === 'langSel') { ui.lang = t.value === 'id' ? 'id' : 'en'; lsSet('reg-lang', ui.lang); render(); }
   });
 
+  document.getElementById('pclose').addEventListener('click', closePlayer);
   connect();
 })();
 </script>

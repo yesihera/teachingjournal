@@ -215,6 +215,27 @@ textarea.note { width: 100%; resize: vertical; line-height: 1.55; font-size: 15p
 .sw:hover { transform: scale(1.12); }
 .sw[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--ink); }
 
+.lib-group h3.cat { font: 600 16px var(--font-display); color: var(--muted); margin: 16px 0 8px; }
+.docview { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: var(--bg); }
+.dvbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding-block: calc(10px + env(safe-area-inset-top, 0px)) 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); background: var(--surface); border-bottom: 2px solid var(--edge); }
+.dvbar b { flex: 1 1 180px; min-width: 0; font-family: var(--font-display); font-weight: 600; overflow-wrap: anywhere; }
+.dvscroll { flex: 1; min-height: 0; overflow: auto; padding-block: 16px calc(24px + env(safe-area-inset-bottom, 0px)); padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px)); }
+.dvmsg { text-align: center; font-weight: 700; color: var(--muted); padding: 40px 0; }
+.docpage { background: #fff; color: #222; max-width: 860px; margin: 0 auto; padding: clamp(14px, 4vw, 48px); border: 2px solid var(--edge); border-radius: 14px; box-shadow: 4px 4px 0 var(--shadow); font: 11pt/1.45 "Carlito", "Calibri", "Segoe UI", system-ui, sans-serif; overflow-wrap: anywhere; }
+.docpage p, .docpage h2, .docpage h3, .docpage h4, .docpage h5, .docpage h6 { margin: 0 0 .5em; white-space: pre-wrap; font-family: inherit; color: #222; }
+.docpage h2 { font-size: 16pt; } .docpage h3 { font-size: 14pt; } .docpage h4, .docpage h5, .docpage h6 { font-size: 12pt; }
+.docpage .doctitle { font-size: 22pt; font-weight: 700; }
+.docpage img { max-width: 100%; height: auto; vertical-align: middle; }
+.docpage a { color: #6b21a8; }
+.docpage .dlab { display: inline-block; min-width: 1.6em; }
+.docpage .docpb { border: 0; border-top: 2px dashed #ccc; margin: 1.2em 0; }
+.docpage .docbox { border: 1px solid #bbb; padding: 6px 10px; margin: .4em 0; }
+.doctblw { overflow-x: auto; margin: .4em 0 .8em; }
+.doctbl { border-collapse: collapse; width: 100%; }
+.doctbl td { border: 1px solid #999; padding: 4px 8px; vertical-align: top; min-width: 40px; }
+.doctbl.nob td { border: 0; }
+.doctbl td p { margin: 0 0 .25em; }
+body.noscroll { overflow: hidden; }
 .vh { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
 .btn:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
 .pend { display: flex; flex-wrap: wrap; gap: 8px; margin: -4px 0 14px; }
@@ -259,6 +280,7 @@ body.has-player .toastwrap { bottom: calc(120px + env(safe-area-inset-bottom, 0p
 <body>
 <main class="wrap" id="app"></main>
 <div class="toastwrap" aria-live="polite"><div class="toast" id="toast" hidden></div></div>
+<div class="docview" id="docview" role="dialog" aria-modal="true" aria-labelledby="doctitle" hidden><div class="dvbar"><b id="doctitle"></b><button type="button" class="btn ghost small" id="docdl">Download</button><button type="button" class="btn small" id="docclose">Close</button></div><div class="dvscroll" id="docbody"></div></div>
 <div class="player" id="player" hidden><div class="pinfo"><span class="plabel">Now playing</span><b id="ptitle"></b></div><audio id="audio" controls preload="none"></audio><button type="button" class="btn ghost small" id="pclose">Close</button></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -270,80 +292,62 @@ body.has-player .toastwrap { bottom: calc(120px + env(safe-area-inset-bottom, 0p
 function hash(s) { let h = 0; for (const ch of String(s)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; }
 function bandOf(v) { return v >= 90 ? 'excellent' : v >= 80 ? 'great' : v >= 70 ? 'good' : v >= 60 ? 'fair' : 'low'; }
 function fmtScore(v) { return String(Math.round(v * 10) / 10); }
-/* Each band has five slots: opener, review of the result, what is going well, a tip, and encouragement. */
+/* Each note has three short sentences: a greeting with the name, a remark on the speaking, and a tip with encouragement.
+   Each part has 7 variants per band. The pick depends on the name AND the score, and 7 is prime, so two scores that differ
+   by 1 point always get a different sentence in every part. */
 const NOTES = {
   en: {
     excellent: [
-      ['Congratulations, {n}, on an outstanding result in the speaking test!', 'Wonderful work, {n}, because your speaking test result is truly excellent!', 'Great news, {n}: you did an excellent job in the speaking test!'],
-      ['It shows that you speak English clearly and with real confidence.', 'This result tells me you can share your ideas smoothly and make yourself easy to understand.'],
-      ['Your hard work and regular practice are clearly paying off.', 'You should be proud of the effort you have put into speaking in class.'],
-      ['To keep growing, try challenging yourself with longer answers and new topics.', 'A good next step is to speak about more difficult topics and help your classmates practice too.'],
-      ['Keep up the amazing work, I am very proud of you!', 'Keep shining and keep speaking with confidence!', 'I am proud of your progress, so keep going and enjoy every lesson!']
+      ['Excellent work, {n}!', 'Congratulations, {n}, that was an outstanding speaking test!', 'Wow, {n}, what a fantastic result!', 'Superb job, {n}!', '{n}, you did brilliantly in the speaking test!', 'Well done, {n}, this is truly excellent!', 'Fantastic, {n}, you should be very proud!'],
+      ['You speak clearly and confidently, and your ideas are easy to follow.', 'You answer fluently and your English sounds natural in class.', 'Your hard work and regular practice really show when you speak.', 'You express yourself smoothly and you are not afraid to speak up.', 'Your speaking is clear, confident and a pleasure to listen to.', 'You catch new language quickly and use it well when you speak.', 'You speak with great energy and your pronunciation is very clear.'],
+      ['Keep challenging yourself with longer answers and new topics!', 'Keep up the amazing work, and try helping your classmates practice too!', 'Keep shining, and try speaking about harder topics to grow even more!', 'I am so proud of you, so keep speaking with confidence!', 'Keep this great habit going and enjoy every lesson!', 'Keep practicing and aim even higher, because you can do it!', 'Keep it up, and never stop speaking English with a big smile!']
     ],
     great: [
-      ['Great job, {n}, on a very good result in the speaking test!', 'Well done, {n}, because your speaking test result is something to be proud of!', 'You did a great job in the speaking test, {n}!'],
-      ['It shows that you can express your ideas well and that you are becoming more confident when you speak.', 'This result tells me you speak clearly and know how to share your ideas in English.'],
-      ['Your regular practice is making a real difference.', 'I can see how much effort you have put into your speaking lately.'],
-      ['To reach an even higher level, try speaking a little longer and add more details to your answers.', 'A good way to improve further is to practice speaking at home, for example by reading aloud or recording yourself.'],
-      ['Keep going, you are doing really well!', 'Keep practicing and believe in yourself, because you are on the right track!', 'I am happy with your progress, so keep up the good work!']
+      ['Great job, {n}!', 'Well done, {n}, that is a very good result!', 'Nice work, {n}, you did really well in the speaking test!', 'Good job, {n}, I am happy with your result!', '{n}, you should be proud of this speaking test!', 'Very good, {n}!', 'Awesome, {n}, you did a great job!'],
+      ['You speak clearly and your confidence is growing every week.', 'You share your ideas well and people can easily understand you.', 'Your regular practice is making a real difference.', 'You catch the lesson quickly and answer with good confidence.', 'You are using English more naturally each time you speak.', 'Your effort in class really shows in your speaking.', 'Your answers are clear and you speak with growing confidence.'],
+      ['Try adding a few more details to your answers to reach an even higher level.', 'Keep practicing at home, for example by reading aloud, to sound even smoother.', 'Keep it up and try speaking a little longer each time!', 'Practice a little every day and your fluency will grow even more.', 'Keep going, because you are on the right track!', 'Keep speaking with confidence and enjoy the progress!', 'Keep practicing and you will reach the top level soon!']
     ],
     good: [
-      ['Good job, {n}, on a solid result in the speaking test.', 'Nice work, {n}, because your speaking test result shows good progress.', 'You did well in the speaking test, {n}, and that is a good result.'],
-      ['It shows that you can communicate your ideas in English and that your confidence is growing step by step.', 'This result tells me you already understand the main points of speaking and can make yourself understood.'],
-      ['You have a good foundation, and there is still plenty of room to grow.', 'Your effort in class is appreciated, and I can see steady improvement.'],
-      ['Try to practice speaking a little every day, even just for five minutes, to feel more natural and fluent.', 'Speaking with a friend or recording your own voice is a great way to build fluency and confidence.'],
-      ['Do not be shy to speak up in class, because every attempt helps you improve!', 'Keep practicing and you will see your results improve soon!', 'I believe in you, so keep going and keep speaking!']
+      ['Good job, {n}!', 'Nice work, {n}, you did well in the speaking test.', 'Well done, {n}, that is a solid result!', '{n}, you passed the speaking test well!', 'Thank you for your effort, {n}, and good progress!', 'You did well, {n}!', 'Nicely done, {n}!'],
+      ['You can express your ideas in English and you are getting more confident step by step.', 'You understand the main points and can make yourself understood.', 'You have a good foundation and I can see steady improvement.', 'You catch the lesson well, and there is still room to grow.', 'Your effort in class is appreciated and it shows in your speaking.', 'You are speaking more clearly than before.', 'You are making good progress and your speaking gets better each time.'],
+      ['Keep practicing a little every day to sound more natural and confident.', 'Try speaking with a friend or recording yourself to build your fluency.', 'Do not be shy to speak up in class, because every try helps!', 'Keep practicing and put more confidence when you speak English!', 'Practice a few sentences out loud each day and you will improve soon.', 'Keep going, I believe in you!', 'A little practice every day will take you far, so keep going!']
     ],
     fair: [
-      ['Thank you for your effort, {n}, because your speaking test result is a good starting point.', 'Good try, {n}, on the speaking test, and there is clear room to grow.', 'You completed the speaking test, {n}, and I really appreciate your effort.'],
-      ['It shows that you can speak English, but you still need more practice to feel comfortable.', 'This result tells me you understand the basics and are ready to build on them.'],
-      ['Speaking in another language takes courage, and every time you try, you get better.', 'Please remember that mistakes are a normal and important part of learning.'],
-      ['I suggest practicing a few sentences out loud every day and asking me for help whenever you are unsure.', 'Try reading short texts aloud and repeating after audio recordings to improve your pronunciation and fluency.'],
-      ['I know you can improve with regular practice, so keep trying and stay positive!', 'Stay confident, because small steps every day will bring big progress!', 'I am here to support you, so please keep going!']
+      ['Good try, {n}!', 'Thank you for your effort, {n}.', '{n}, you did your best in the speaking test, and that matters.', 'Nice effort, {n}!', 'Well done for trying, {n}.', 'Thank you for taking the speaking test, {n}.', 'Keep going, {n}, you are making progress!'],
+      ['You know the basics, and with more practice you will feel more comfortable speaking.', 'Speaking takes courage, and every attempt makes you better.', 'Mistakes are a normal part of learning, so do not worry about them.', 'You can already speak English, and now it needs a bit more practice.', 'You are ready to build on what you already know.', 'There is clear room to grow, and I can see your effort.', 'You have already taken an important step by joining in and speaking.'],
+      ['Try reading short texts aloud every day to improve your pronunciation and fluency.', 'Practice a few sentences out loud each day and ask me whenever you are unsure!', 'Stay positive, because small steps every day bring big progress!', 'Keep trying, I am here to support you!', 'Repeat after audio recordings to feel more confident.', 'Keep going, you can improve with regular practice!', 'Try speaking English for a few minutes every day, and you will feel the difference!']
     ],
     low: [
-      ['Thank you for taking the speaking test, {n}, and this result is a chance to grow.', 'Keep your head up, {n}, because I know you can do better in the speaking test with a little more practice.', 'Dear {n}, the speaking test was difficult this time, and this is only the beginning of your progress.'],
-      ['It shows that speaking is still challenging for you right now, and that is completely okay.', 'This result tells me you need more time and practice to feel comfortable speaking English.'],
-      ['Many students start in the same place, and with practice they improve quickly.', 'The most important thing is that you keep trying and do not give up.'],
-      ['Please practice speaking a little every day, for example by repeating short sentences out loud, and ask me questions in class whenever you need help.', 'Try to speak English for a few minutes each day and review the speaking activities from our lessons at home.'],
-      ['I believe in you and I am here to help, so let us work on this together!', 'Keep your spirits up, because you can improve step by step!', 'You are not alone, and I am confident you will do better next time!']
+      ['Thank you for taking the speaking test, {n}.', 'Keep your head up, {n}!', 'Do not worry, {n}, this is only the beginning.', '{n}, this result is a chance to grow.', 'Stay positive, {n}!', 'Thank you for trying, {n}.', 'Hello {n}, thank you for doing your best.'],
+      ['Speaking is still challenging right now, and that is completely okay.', 'You need a little more time and practice to feel comfortable, and that is normal.', 'Many students start at the same point and improve quickly with practice.', 'The most important thing is that you keep trying and do not give up.', 'I know you can do better with a bit more practice.', 'Every small step counts, and you are already on your way.', 'This is just a starting point, and you will grow from here.'],
+      ['Practice speaking a few minutes every day and ask me for help in class.', 'Try repeating short sentences out loud each day to build your confidence.', 'Review our speaking activities at home, and we will practice together!', 'I believe in you, so let us keep practicing together!', 'Keep going step by step, and you will improve!', 'You are not alone, and I am ready to help you!', 'Practice a little each day, and I will be happy to help you along the way!']
     ]
   },
   id: {
     excellent: [
-      ['Selamat, {n}, atas hasil tes berbicara yang luar biasa!', 'Kerja yang luar biasa, {n}, karena hasil tes berbicaramu sangat bagus!', 'Kabar baik, {n}: kamu melakukan tes berbicara dengan sangat baik!'],
-      ['Hasil ini menunjukkan bahwa kamu berbicara bahasa Inggris dengan jelas dan percaya diri.', 'Hasil ini menunjukkan bahwa kamu dapat menyampaikan idemu dengan lancar dan mudah dipahami.'],
-      ['Kerja keras dan latihan rutinmu terlihat membuahkan hasil.', 'Kamu patut bangga dengan usaha yang sudah kamu berikan saat berbicara di kelas.'],
-      ['Agar terus berkembang, cobalah menjawab dengan kalimat yang lebih panjang dan membahas topik-topik baru.', 'Langkah selanjutnya, cobalah berbicara tentang topik yang lebih sulit dan ajak temanmu berlatih bersama.'],
-      ['Pertahankan semangat luar biasa ini, saya sangat bangga padamu!', 'Teruslah bersinar dan berbicara dengan percaya diri!', 'Saya bangga dengan kemajuanmu, jadi teruslah melangkah dan nikmati setiap pelajaran!']
+      ['Kerja bagus, {n}!', 'Selamat, {n}, tes berbicaramu luar biasa!', 'Wah, {n}, hasil yang fantastis!', 'Hebat sekali, {n}!', '{n}, kamu tampil sangat baik di tes berbicara!', 'Bagus sekali, {n}, ini benar-benar istimewa!', 'Fantastis, {n}, kamu patut sangat bangga!'],
+      ['Kamu berbicara dengan jelas dan percaya diri, dan idemu mudah dipahami.', 'Kamu menjawab dengan lancar dan bahasa Inggrismu terdengar alami.', 'Kerja keras dan latihan rutinmu terlihat jelas saat kamu berbicara.', 'Kamu mengungkapkan diri dengan lancar dan tidak takut untuk bicara.', 'Cara bicaramu jelas, percaya diri, dan enak didengar.', 'Kamu cepat menangkap hal baru dan menggunakannya dengan baik.', 'Kamu berbicara dengan penuh semangat dan pelafalanmu sangat jelas.'],
+      ['Teruslah menantang dirimu dengan jawaban yang lebih panjang dan topik baru!', 'Pertahankan kerja bagusmu, dan coba bantu teman sekelas berlatih juga!', 'Tetaplah bersinar, dan cobalah topik yang lebih sulit agar makin berkembang!', 'Saya bangga padamu, jadi teruslah berbicara dengan percaya diri!', 'Pertahankan kebiasaan baik ini dan nikmati setiap pelajaran!', 'Teruslah berlatih dan targetkan lebih tinggi, kamu pasti bisa!', 'Pertahankan, dan jangan berhenti berbicara bahasa Inggris dengan senyum lebar!']
     ],
     great: [
-      ['Kerja bagus, {n}, atas hasil tes berbicara yang sangat baik!', 'Bagus sekali, {n}, hasil tes berbicaramu pantas dibanggakan!', 'Kamu melakukan tes berbicara dengan baik, {n}!'],
-      ['Hasil ini menunjukkan bahwa kamu mampu mengungkapkan ide dengan baik dan semakin percaya diri saat berbicara.', 'Hasil ini menunjukkan bahwa kamu berbicara dengan cukup jelas dan paham cara menyampaikan ide dalam bahasa Inggris.'],
-      ['Latihan rutinmu benar-benar membuat perbedaan.', 'Saya melihat betapa besar usahamu dalam berlatih berbicara akhir-akhir ini.'],
-      ['Untuk mencapai level yang lebih tinggi, cobalah berbicara lebih panjang dan tambahkan lebih banyak detail pada jawabanmu.', 'Cara yang baik untuk berkembang adalah berlatih di rumah, misalnya membaca dengan suara keras atau merekam suaramu sendiri.'],
-      ['Teruslah maju, kamu sudah melakukannya dengan sangat baik!', 'Teruslah berlatih dan percaya pada dirimu, karena kamu berada di jalur yang tepat!', 'Saya senang dengan kemajuanmu, jadi pertahankan kerja baikmu!']
+      ['Kerja bagus, {n}!', 'Bagus, {n}, hasilnya sangat baik!', 'Mantap, {n}, kamu tampil baik di tes berbicara!', 'Pekerjaan yang baik, {n}, saya senang dengan hasilmu!', '{n}, kamu patut bangga dengan tes berbicaramu!', 'Sangat baik, {n}!', 'Keren, {n}, kamu melakukan pekerjaan yang hebat!'],
+      ['Kamu berbicara dengan jelas dan makin percaya diri setiap minggu.', 'Kamu menyampaikan ide dengan baik dan mudah dipahami.', 'Latihan rutinmu membuat perbedaan yang nyata.', 'Kamu cepat menangkap pelajaran dan menjawab dengan percaya diri.', 'Bahasa Inggrismu terdengar makin alami setiap kali kamu berbicara.', 'Usahamu di kelas terlihat jelas dalam cara bicaramu.', 'Jawabanmu jelas dan kamu berbicara dengan makin percaya diri.'],
+      ['Coba tambahkan beberapa detail pada jawabanmu agar naik ke level lebih tinggi.', 'Berlatihlah di rumah, misalnya membaca dengan suara keras, agar makin lancar.', 'Teruskan dan coba berbicara sedikit lebih panjang setiap kali!', 'Berlatih sedikit setiap hari dan kelancaranmu akan makin baik.', 'Teruslah maju, kamu sudah di jalur yang benar!', 'Tetaplah berbicara dengan percaya diri dan nikmati kemajuanmu!', 'Teruslah berlatih dan kamu akan segera mencapai level teratas!']
     ],
     good: [
-      ['Kerja bagus, {n}, atas hasil tes berbicara yang cukup baik.', 'Bagus, {n}, hasil tes berbicaramu menunjukkan kemajuan yang baik.', 'Kamu berhasil dengan baik pada tes berbicara, {n}, dan itu hasil yang baik.'],
-      ['Hasil ini menunjukkan bahwa kamu dapat menyampaikan ide dalam bahasa Inggris dan percaya dirimu terus tumbuh sedikit demi sedikit.', 'Hasil ini menunjukkan bahwa kamu sudah memahami dasar-dasar berbicara dan dapat membuat dirimu dimengerti.'],
-      ['Kamu sudah punya dasar yang baik, dan masih banyak ruang untuk berkembang.', 'Usahamu di kelas sangat saya hargai, dan saya melihat kemajuan yang stabil.'],
-      ['Cobalah berlatih berbicara sedikit setiap hari, walau hanya lima menit, agar terasa lebih alami dan lancar.', 'Berbicara dengan teman atau merekam suaramu sendiri adalah cara yang bagus untuk melatih kelancaran dan rasa percaya diri.'],
-      ['Jangan malu untuk berbicara di kelas, karena setiap percobaan membantumu berkembang!', 'Teruslah berlatih dan hasilmu akan segera meningkat!', 'Saya percaya padamu, jadi teruslah berusaha dan teruslah berbicara!']
+      ['Bagus, {n}!', 'Kerja bagus, {n}, kamu cukup baik di tes berbicara.', 'Selamat, {n}, hasilnya solid!', '{n}, kamu lulus tes berbicara dengan baik!', 'Terima kasih atas usahamu, {n}, dan kemajuannya bagus!', 'Kamu sudah berusaha dengan baik, {n}!', 'Bagus sekali, {n}!'],
+      ['Kamu bisa mengungkapkan ide dalam bahasa Inggris dan makin percaya diri selangkah demi selangkah.', 'Kamu memahami poin utama dan bisa membuat dirimu dimengerti.', 'Dasarmu sudah baik dan saya melihat peningkatan yang stabil.', 'Kamu cepat menangkap pelajaran, dan masih ada ruang untuk berkembang.', 'Usahamu di kelas dihargai dan terlihat dalam caramu berbicara.', 'Bicaramu terdengar lebih jelas dari sebelumnya.', 'Kamu membuat kemajuan yang baik dan bicaramu makin baik setiap kali.'],
+      ['Berlatihlah sedikit setiap hari agar lebih natural dan percaya diri.', 'Coba berbicara dengan teman atau rekam suaramu untuk melatih kelancaran.', 'Jangan malu bicara di kelas, karena setiap percobaan membantumu!', 'Teruslah berlatih dan tambahkan rasa percaya dirimu saat berbicara bahasa Inggris!', 'Latih beberapa kalimat dengan suara keras setiap hari dan kamu akan segera membaik.', 'Teruslah maju, saya percaya padamu!', 'Sedikit latihan setiap hari akan membawamu jauh, jadi teruslah maju!']
     ],
     fair: [
-      ['Terima kasih atas usahamu, {n}, hasil tes berbicaramu adalah awal yang baik.', 'Usaha yang bagus, {n}, pada tes berbicara, dan masih ada ruang untuk berkembang.', 'Kamu sudah menyelesaikan tes berbicara, {n}, dan saya menghargai usahamu.'],
-      ['Hasil ini menunjukkan bahwa kamu sudah bisa berbicara bahasa Inggris, tetapi masih perlu latihan agar lebih nyaman.', 'Hasil ini menunjukkan bahwa kamu sudah memahami dasarnya dan siap untuk melangkah lebih jauh.'],
-      ['Berbicara dalam bahasa lain membutuhkan keberanian, dan setiap kali mencoba, kamu menjadi lebih baik.', 'Ingatlah bahwa membuat kesalahan adalah bagian yang wajar dan penting dari belajar.'],
-      ['Saya sarankan kamu berlatih mengucapkan beberapa kalimat dengan suara keras setiap hari dan bertanya kepada saya jika masih ragu.', 'Cobalah membaca teks pendek dengan suara keras dan menirukan rekaman audio untuk melatih pelafalan dan kelancaranmu.'],
-      ['Saya tahu kamu bisa meningkat dengan latihan rutin, jadi teruslah mencoba dan tetap semangat!', 'Tetaplah percaya diri, karena langkah kecil setiap hari akan membawa kemajuan besar!', 'Saya di sini untuk mendukungmu, jadi teruslah berusaha!']
+      ['Usaha yang baik, {n}!', 'Terima kasih atas usahamu, {n}.', '{n}, kamu sudah berusaha sebaik mungkin di tes berbicara, dan itu penting.', 'Bagus sudah mencoba, {n}!', 'Terima kasih sudah mengikuti tes berbicara, {n}.', 'Semangat, {n}, usahamu terlihat!', 'Teruslah maju, {n}, kamu sedang berkembang!'],
+      ['Kamu sudah tahu dasarnya, dan dengan latihan lagi kamu akan lebih nyaman berbicara.', 'Berbicara itu butuh keberanian, dan setiap percobaan membuatmu lebih baik.', 'Kesalahan adalah bagian normal dari belajar, jadi jangan khawatir.', 'Kamu sudah bisa berbicara bahasa Inggris, tinggal lebih banyak latihan.', 'Kamu siap mengembangkan apa yang sudah kamu ketahui.', 'Masih ada ruang untuk berkembang, dan saya melihat usahamu.', 'Kamu sudah mengambil langkah penting dengan ikut berbicara.'],
+      ['Coba baca teks pendek dengan suara keras setiap hari untuk melatih pelafalan dan kelancaran.', 'Latih beberapa kalimat dengan suara keras setiap hari dan tanyakan kepada saya jika ragu!', 'Tetap positif, karena langkah kecil setiap hari membawa kemajuan besar!', 'Teruslah mencoba, saya siap mendukungmu!', 'Ulangi rekaman audio agar kamu lebih percaya diri.', 'Teruslah maju, kamu bisa membaik dengan latihan rutin!', 'Cobalah berbicara bahasa Inggris beberapa menit setiap hari dan kamu akan merasakan bedanya!']
     ],
     low: [
-      ['Terima kasih sudah mengikuti tes berbicara, {n}, dan hasil ini adalah kesempatan untuk berkembang.', 'Tetap semangat, {n}, karena saya tahu kamu bisa lebih baik pada tes berbicara dengan sedikit latihan lagi.', 'Halo {n}, tes berbicara kali ini cukup sulit, dan ini baru awal dari kemajuanmu.'],
-      ['Hasil ini menunjukkan bahwa berbicara masih terasa sulit bagimu saat ini, dan itu sama sekali tidak apa-apa.', 'Hasil ini menunjukkan bahwa kamu masih perlu lebih banyak waktu dan latihan agar nyaman berbicara bahasa Inggris.'],
-      ['Banyak siswa memulai dari titik yang sama, dan dengan latihan mereka cepat berkembang.', 'Yang terpenting adalah kamu terus mencoba dan tidak menyerah.'],
-      ['Berlatihlah berbicara sedikit setiap hari, misalnya dengan mengulang kalimat pendek dengan suara keras, dan tanyakan kepada saya di kelas jika kamu butuh bantuan.', 'Cobalah berbicara bahasa Inggris beberapa menit setiap hari dan ulangi kegiatan berbicara dari pelajaran kita di rumah.'],
-      ['Saya percaya padamu dan siap membantu, jadi mari kita berlatih bersama!', 'Tetap semangat, karena kamu bisa meningkat selangkah demi selangkah!', 'Kamu tidak sendirian, dan saya yakin kamu akan lebih baik pada tes berikutnya!']
+      ['Terima kasih sudah mengikuti tes berbicara, {n}.', 'Tetap semangat, {n}!', 'Jangan khawatir, {n}, ini baru permulaan.', '{n}, hasil ini adalah kesempatan untuk berkembang.', 'Tetap positif, {n}!', 'Terima kasih sudah mencoba, {n}.', 'Halo {n}, terima kasih sudah melakukan yang terbaik.'],
+      ['Berbicara masih terasa sulit saat ini, dan itu tidak apa-apa.', 'Kamu butuh sedikit lebih banyak waktu dan latihan agar nyaman, dan itu normal.', 'Banyak siswa memulai dari titik yang sama dan cepat berkembang dengan latihan.', 'Yang terpenting kamu terus mencoba dan tidak menyerah.', 'Saya tahu kamu bisa lebih baik dengan sedikit latihan lagi.', 'Setiap langkah kecil berarti, dan kamu sudah di jalan yang benar.', 'Ini hanya titik awal, dan kamu akan berkembang dari sini.'],
+      ['Berlatihlah berbicara beberapa menit setiap hari dan tanyakan kepada saya di kelas jika butuh bantuan.', 'Coba ulangi kalimat pendek dengan suara keras setiap hari untuk membangun percaya diri.', 'Ulangi kegiatan berbicara dari pelajaran kita di rumah, lalu kita berlatih bersama!', 'Saya percaya padamu, jadi mari kita berlatih bersama!', 'Teruslah selangkah demi selangkah, dan kamu akan membaik!', 'Kamu tidak sendirian, dan saya siap membantu!', 'Berlatihlah sedikit setiap hari, dan saya senang membantumu sepanjang jalan!']
     ]
   }
 };
@@ -351,14 +355,15 @@ function makeNote(name, score, lang) {
   if (!Number.isFinite(score)) return '';
   const slots = (NOTES[lang] || NOTES.en)[bandOf(score)];
   const first = String(name).trim().split(/\s+/)[0] || String(name);
-  return slots.map((opts, i) => opts[hash(name + ':' + i) % opts.length]).join(' ')
+  const s = Math.round(score), step = [1, 3, 2];
+  return slots.map((opts, i) => opts[(hash(name + ':' + i) + step[i] * s) % opts.length]).join(' ')
     .replace(/\{n\}/g, () => first);
 }
 function exportLines(rows) {
   return rows.filter(r => r.note && String(r.note).trim()).map(r => {
     const note = String(r.note).replace(/\s*\n+\s*/g, ' ').trim();
-    return Number.isFinite(r.score) ? `${r.s.name} - ${fmtScore(r.score)} - ${note}` : `${r.s.name} - ${note}`;
-  }).join('\n');
+    return (Number.isFinite(r.score) ? `${r.s.name} - ${fmtScore(r.score)}` : r.s.name) + '\n' + note;
+  }).join('\n\n');
 }
 /* PURE:end */
 
@@ -721,12 +726,13 @@ function exportLines(rows) {
 
   /* ---------- exam library (files are saved online in small pieces inside the free database) ---------- */
   const LIB = { maxBytes: 25 * 1024 * 1024, chunk: 512 * 1024 };
+  const CATS = ['Mid test', 'Final test'];
   const LEVELS = ['Beginner', 'Elementary', 'Pre-Intermediate', 'Intermediate', 'Upper-Intermediate', 'Advanced'];
   const MIME = { mp3: 'audio/mpeg', m4a: 'audio/mp4', wav: 'audio/wav', ogg: 'audio/ogg', oga: 'audio/ogg', opus: 'audio/ogg', aac: 'audio/aac', flac: 'audio/flac', weba: 'audio/webm',
     pdf: 'application/pdf', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp', mp4: 'video/mp4', txt: 'text/plain',
     doc: 'application/msword', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' };
   const KIND_LABEL = { audio: 'Audio', pdf: 'PDF', image: 'Image', video: 'Video', text: 'Text', doc: 'Word', sheet: 'Sheet', slides: 'Slides', file: 'File' };
-  const lib = { pending: [], uploading: null, level: '', q: '', edit: null, loading: {}, urls: new Map(), inflight: new Map(), links: {}, playing: null };
+  const lib = { pending: [], uploading: null, level: '', cat: '', q: '', edit: null, loading: {}, urls: new Map(), inflight: new Map(), links: {}, playing: null };
   const extOf = n => { const m = /\.([a-z0-9]+)$/i.exec(n || ''); return m ? m[1].toLowerCase() : ''; };
   function kindOf(name, mime) {
     const e = extOf(name), m = mime || MIME[e] || '';
@@ -752,7 +758,7 @@ function exportLines(rows) {
       r.readAsDataURL(blob);
     });
   }
-  async function uploadOne(file, title, level, idx, count) {
+  async function uploadOne(file, title, level, cat, idx, count) {
     const id = uid('f-'), n = Math.max(1, Math.ceil(file.size / LIB.chunk)), written = [];
     try {
       for (let i = 0; i < n; i++) {
@@ -762,7 +768,7 @@ function exportLines(rows) {
         lib.uploading = { name: file.name, idx, count, done: i + 1, total: n }; scheduleRender();
       }
       const mime = file.type || MIME[extOf(file.name)] || 'application/octet-stream';
-      const meta = { name: file.name, title, level, mime, kind: kindOf(file.name, mime), size: file.size, chunks: n, addedAt: new Date().toISOString() };
+      const meta = { name: file.name, title, level, cat, mime, kind: kindOf(file.name, mime), size: file.size, chunks: n, addedAt: new Date().toISOString() };
       await db.collection('files').doc(id).set(meta);
       data.files.set(id, Object.assign({}, meta, { id }));
     } catch (e) {
@@ -773,16 +779,15 @@ function exportLines(rows) {
   async function uploadPending() {
     if (lib.uploading || !lib.pending.length || !db) return;
     const level = (document.getElementById('upLevel').value || '').trim() || 'Other';
-    const titleIn = (document.getElementById('upTitle').value || '').trim();
+    const cat = document.getElementById('upCat').value || CATS[0];
     const list = lib.pending.slice(); let ok = 0;
     lib.uploading = { name: list[0].name, idx: 1, count: list.length, done: 0, total: 1 }; render();
     for (let k = 0; k < list.length; k++) {
-      const f = list[k], title = list.length === 1 && titleIn ? titleIn : f.name.replace(/\.[^.]+$/, '');
-      try { await uploadOne(f, title, level, k + 1, list.length); ok++; lib.pending = lib.pending.filter(x => x !== f); }
+      const f = list[k], title = f.name.replace(/\.[^.]+$/, '');
+      try { await uploadOne(f, title, level, cat, k + 1, list.length); ok++; lib.pending = lib.pending.filter(x => x !== f); }
       catch (e) { toast('Could not upload ' + f.name + '. ' + explain(e)); break; }
     }
-    lib.uploading = null; lsSet('reg-uplevel', level);
-    const t = document.getElementById('upTitle'); if (t && ok) t.value = '';
+    lib.uploading = null; lsSet('reg-uplevel', level); lsSet('reg-upcat', cat);
     if (ok) toast(ok === 1 ? 'File uploaded.' : ok + ' files uploaded.');
     render();
   }
@@ -844,7 +849,8 @@ function exportLines(rows) {
     const meta = data.files.get(id); if (!meta) return;
     const title = (document.getElementById('edTitle').value || '').trim() || meta.name;
     const level = (document.getElementById('edLevel').value || '').trim() || 'Other';
-    const body = clean(Object.assign({}, meta, { title, level })); delete body.id;
+    const cat = document.getElementById('edCat').value;
+    const body = clean(Object.assign({}, meta, { title, level, cat })); delete body.id;
     data.files.set(id, Object.assign({}, body, { id })); lib.edit = null; scheduleRender();
     try { await db.collection('files').doc(id).set(body); } catch (e) { toast('Could not save that change. ' + explain(e)); }
   }
@@ -860,23 +866,221 @@ function exportLines(rows) {
       toast('File deleted.');
     } catch (e) { toast('Could not delete that file. ' + explain(e)); }
   }
+  /* ---------- Word viewer (.docx): reads the file inside the page, nothing is sent anywhere ---------- */
+  async function unzip(buf) {
+    const dv = new DataView(buf), u8 = new Uint8Array(buf);
+    let e = -1;
+    for (let i = u8.length - 22; i >= Math.max(0, u8.length - 65557); i--) if (dv.getUint32(i, true) === 0x06054b50) { e = i; break; }
+    if (e < 0) throw new Error('not a zip');
+    const n = dv.getUint16(e + 10, true); let p = dv.getUint32(e + 16, true);
+    const ents = {}, dec = new TextDecoder();
+    for (let k = 0; k < n; k++) {
+      if (dv.getUint32(p, true) !== 0x02014b50) break;
+      const nl = dv.getUint16(p + 28, true), el = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true);
+      ents[dec.decode(u8.subarray(p + 46, p + 46 + nl))] = { method: dv.getUint16(p + 10, true), csize: dv.getUint32(p + 20, true), lo: dv.getUint32(p + 42, true) };
+      p += 46 + nl + el + cl;
+    }
+    return async name => {
+      const ent = ents[name]; if (!ent) return null;
+      const start = ent.lo + 30 + dv.getUint16(ent.lo + 26, true) + dv.getUint16(ent.lo + 28, true), raw = u8.subarray(start, start + ent.csize);
+      if (ent.method === 0) return raw;
+      if (ent.method !== 8 || typeof DecompressionStream === 'undefined') throw new Error('unsupported');
+      return new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+    };
+  }
+  const kids = (el, ...names) => el ? [...el.children].filter(c => names.includes(c.localName)) : [];
+  const kid = (el, name) => el ? [...el.children].find(c => c.localName === name) || null : null;
+  const xa = (el, name) => { if (el) for (const a of el.attributes) if (a.localName === name) return a.value; return null; };
+  const HILITE = { yellow: '#ffff00', green: '#00ff00', cyan: '#00ffff', magenta: '#ff00ff', blue: '#8fa8ff', red: '#ff7777', lightGray: '#d3d3d3', darkYellow: '#c9b400' };
+  function fmtNum(v, f) {
+    const letter = x => String.fromCharCode(96 + ((x - 1) % 26) + 1);
+    const roman = x => { let r = '', m = [[1000, 'm'], [900, 'cm'], [500, 'd'], [400, 'cd'], [100, 'c'], [90, 'xc'], [50, 'l'], [40, 'xl'], [10, 'x'], [9, 'ix'], [5, 'v'], [4, 'iv'], [1, 'i']]; m.forEach(([n, s]) => { while (x >= n) { r += s; x -= n; } }); return r; };
+    switch (f) { case 'lowerLetter': return letter(v); case 'upperLetter': return letter(v).toUpperCase(); case 'lowerRoman': return roman(v); case 'upperRoman': return roman(v).toUpperCase(); case 'decimalZero': return (v < 10 ? '0' : '') + v; default: return String(v); }
+  }
+  async function renderDocx(buf, host, imgUrls) {
+    const read = await unzip(buf), dec = new TextDecoder();
+    const text = async n => { const b = await read(n); return b ? dec.decode(b) : null; };
+    const parse = s => { const d = new DOMParser().parseFromString(s, 'application/xml'); if (d.getElementsByTagName('parsererror').length) throw new Error('bad xml'); return d; };
+    const docXml = await text('word/document.xml'); if (!docXml) throw new Error('no document');
+    const doc = parse(docXml), body = kid(doc.documentElement, 'body');
+    const rels = {}; const relsXml = await text('word/_rels/document.xml.rels');
+    if (relsXml) [...parse(relsXml).documentElement.children].forEach(r => { rels[r.getAttribute('Id')] = { t: r.getAttribute('Target') || '', ext: r.getAttribute('TargetMode') === 'External' }; });
+    const styles = {}; const stXml = await text('word/styles.xml');
+    if (stXml) kids(parse(stXml).documentElement, 'style').forEach(s => { styles[xa(s, 'styleId')] = { name: xa(kid(s, 'name'), 'val') || '', based: xa(kid(s, 'basedOn'), 'val'), rpr: kid(s, 'rPr'), ppr: kid(s, 'pPr') }; });
+    const absMap = {}, numMap = {}; const numXml = await text('word/numbering.xml');
+    if (numXml) {
+      const nd = parse(numXml).documentElement;
+      kids(nd, 'abstractNum').forEach(a => { const lv = {}; kids(a, 'lvl').forEach(l => { lv[Number(xa(l, 'ilvl'))] = { fmt: xa(kid(l, 'numFmt'), 'val') || 'decimal', text: xa(kid(l, 'lvlText'), 'val') || '', start: Number(xa(kid(l, 'start'), 'val') || 1) }; }); absMap[xa(a, 'abstractNumId')] = lv; });
+      kids(nd, 'num').forEach(m => { numMap[xa(m, 'numId')] = { abs: xa(kid(m, 'abstractNumId'), 'val'), ov: kids(m, 'lvlOverride').some(o => kid(o, 'startOverride')) }; });
+    }
+    const counters = {};
+    const numLabel = (numId, ilvl) => {
+      const nm = numMap[numId]; if (!nm) return '•'; const lv = absMap[nm.abs]; if (!lv) return '•';
+      const l = lv[ilvl]; if (!l) return '•';
+      if (l.fmt === 'bullet') return /[-]/.test(l.text) || !l.text.trim() ? '•' : (l.text === 'o' ? '◦' : l.text);
+      const key = nm.ov ? 'n' + numId : 'a' + nm.abs, c = counters[key] = counters[key] || [];
+      c[ilvl] = c[ilvl] === undefined ? l.start : c[ilvl] + 1;
+      for (let j = ilvl + 1; j < 9; j++) c[j] = undefined;
+      return l.text.replace(/%(\d)/g, (m, d) => { const j = d - 1, l2 = lv[j]; return fmtNum(c[j] === undefined ? (l2 ? l2.start : 1) : c[j], l2 ? l2.fmt : 'decimal'); }) || '•';
+    };
+    const chain = id => { const out = []; let g = 0; while (id && styles[id] && g++ < 12) { out.unshift(styles[id]); id = styles[id].based; } return out; };
+    const onOff = el => { if (!el) return undefined; const v = xa(el, 'val'); return !(v === '0' || v === 'false' || v === 'off'); };
+    function rprInto(rp, into) {
+      if (!rp) return into;
+      for (const c of rp.children) switch (c.localName) {
+        case 'b': into.b = onOff(c); break; case 'i': into.i = onOff(c); break;
+        case 'strike': case 'dstrike': into.s = onOff(c); break;
+        case 'u': into.u = xa(c, 'val') !== 'none'; break;
+        case 'caps': into.caps = onOff(c); break;
+        case 'color': { const v = xa(c, 'val'); if (v && v !== 'auto' && /^[0-9a-f]{6}$/i.test(v)) into.color = '#' + v; break; }
+        case 'sz': { const v = Number(xa(c, 'val')); if (v) into.sz = v / 2; break; }
+        case 'highlight': { const v = xa(c, 'val'); if (HILITE[v]) into.hl = HILITE[v]; else if (v === 'none') into.hl = null; break; }
+        case 'vertAlign': { const v = xa(c, 'val'); into.va = v === 'superscript' ? 'sup' : v === 'subscript' ? 'sub' : null; break; }
+      }
+      return into;
+    }
+    const mk = (tag, cls) => { const e = document.createElement(tag); if (cls) e.className = cls; return e; };
+    function styleOf(span, p) {
+      let st = '';
+      if (p.b) st += 'font-weight:700;'; if (p.i) st += 'font-style:italic;';
+      if (p.u || p.s) st += 'text-decoration:' + [p.u ? 'underline' : '', p.s ? 'line-through' : ''].filter(Boolean).join(' ') + ';';
+      if (p.color) st += 'color:' + p.color + ';'; if (p.sz) st += 'font-size:' + p.sz + 'pt;'; if (p.hl) st += 'background:' + p.hl + ';';
+      if (p.caps) st += 'text-transform:uppercase;'; if (p.va) st += 'vertical-align:' + (p.va === 'sup' ? 'super' : 'sub') + ';font-size:' + (p.sz ? p.sz * 0.7 : 8) + 'pt;';
+      if (st) span.style.cssText = st;
+    }
+    async function addImage(parent, rid, widthEmu) {
+      const rel = rels[rid]; if (!rel || rel.ext) return;
+      let path = rel.t.replace(/^\//, ''); path = path.startsWith('word/') ? path : 'word/' + path;
+      const ext = (path.match(/\.([a-z0-9]+)$/i) || [])[1] || ''; if (/^(emf|wmf|tif|tiff)$/i.test(ext)) return;
+      const bytes = await read(path); if (!bytes) return;
+      const url = URL.createObjectURL(new Blob([bytes], { type: MIME[ext.toLowerCase()] || 'image/png' })); imgUrls.push(url);
+      const im = mk('img'); im.src = url; im.alt = ''; if (widthEmu) im.style.width = Math.round(widthEmu / 9525) + 'px'; parent.append(im);
+    }
+    async function runKids(parent, node, p) {
+      for (const c of node.children) {
+        switch (c.localName) {
+          case 't': parent.append(c.textContent); break;
+          case 'tab': parent.append(' '); break;
+          case 'noBreakHyphen': parent.append('‑'); break;
+          case 'br': case 'cr': if (xa(c, 'type') === 'page') parent.append(mk('hr', 'docpb')); else parent.append(mk('br')); break;
+          case 'drawing': {
+            const tb = c.getElementsByTagNameNS('*', 'txbxContent')[0];
+            if (tb) { const box = mk('div', 'docbox'); await blocks(tb, box); parent.append(box); break; }
+            const bl = c.getElementsByTagNameNS('*', 'blip')[0], ex = c.getElementsByTagNameNS('*', 'extent')[0];
+            if (bl) await addImage(parent, xa(bl, 'embed'), ex ? Number(xa(ex, 'cx')) : 0); break;
+          }
+          case 'pict': { const im = c.getElementsByTagNameNS('*', 'imagedata')[0]; if (im) await addImage(parent, xa(im, 'id'), 0); break; }
+          case 'AlternateContent': { const ch = kid(c, 'Choice') || kid(c, 'Fallback'); if (ch) await runKids(parent, ch, p); break; }
+        }
+      }
+    }
+    async function inline(parent, node, base, sty) {
+      for (const c of node.children) {
+        const n = c.localName;
+        if (n === 'r') {
+          const props = Object.assign({}, base); rprInto(kid(c, 'rPr'), props);
+          const rs = xa(kid(kid(c, 'rPr'), 'rStyle'), 'val'); if (rs) chain(rs).forEach(s => rprInto(s.rpr, props));
+          const span = mk('span'); styleOf(span, Object.assign({}, props, rs ? {} : {})); await runKids(span, c, props); parent.append(span);
+        } else if (n === 'hyperlink') {
+          const rel = rels[xa(c, 'id')]; let host2 = parent;
+          if (rel && rel.ext && /^https?:\/\//i.test(rel.t)) { host2 = mk('a'); host2.href = rel.t; host2.target = '_blank'; host2.rel = 'noopener noreferrer'; parent.append(host2); }
+          await inline(host2, c, base, sty);
+        } else if (n === 'ins' || n === 'smartTag' || n === 'fldSimple' || n === 'moveTo' || n === 'dir' || n === 'bdo') await inline(parent, c, base, sty);
+        else if (n === 'sdt') { const sc = kid(c, 'sdtContent'); if (sc) await inline(parent, sc, base, sty); }
+      }
+    }
+    async function para(p) {
+      const ppr = kid(p, 'pPr'), sid = xa(kid(ppr, 'pStyle'), 'val'), ch = chain(sid);
+      let heading = 0, title = false; const base = {};
+      ch.forEach(s => { rprInto(s.rpr, base); const m = /^heading\s*(\d)/i.exec(s.name); if (m) heading = Number(m[1]); if (/^title$/i.test(s.name)) title = true; });
+      let jc = null; ch.forEach(s => { const j = xa(kid(s.ppr, 'jc'), 'val'); if (j) jc = j; }); const dj = xa(kid(ppr, 'jc'), 'val'); if (dj) jc = dj;
+      const el = mk(heading ? 'h' + Math.min(heading + 1, 6) : 'p', title ? 'doctitle' : '');
+      const al = { center: 'center', right: 'right', end: 'right', both: 'justify', distribute: 'justify' }[jc]; if (al) el.style.textAlign = al;
+      const ind = kid(ppr, 'ind'); let left = Number(xa(ind, 'left') || xa(ind, 'start') || 0), hang = Number(xa(ind, 'hanging') || 0), first = Number(xa(ind, 'firstLine') || 0);
+      let np = kid(ppr, 'numPr'); if (!np) for (let k = ch.length - 1; k >= 0 && !np; k--) np = kid(ch[k].ppr, 'numPr');
+      const numId = xa(kid(np, 'numId'), 'val');
+      if (np && numId && numId !== '0') {
+        const il = Number(xa(kid(np, 'ilvl'), 'val') || 0), lab = mk('span', 'dlab'); lab.textContent = numLabel(numId, il) + ' ';
+        if (!left) left = 720 * (il + 1); if (!hang) hang = 360;
+        el.append(lab);
+      }
+      if (left) el.style.marginLeft = (left / 20) + 'pt'; if (hang) el.style.textIndent = (-hang / 20) + 'pt'; else if (first) el.style.textIndent = (first / 20) + 'pt';
+      const sp = kid(ppr, 'spacing'); if (sp) { const a = xa(sp, 'after'), b = xa(sp, 'before'); if (a !== null) el.style.marginBottom = Math.min(Number(a) / 20, 24) + 'pt'; if (b !== null) el.style.marginTop = Math.min(Number(b) / 20, 24) + 'pt'; }
+      await inline(el, p, base);
+      if (!el.textContent.trim() && !el.querySelector('img,hr,.docbox')) el.append(mk('br'));
+      return el;
+    }
+    async function table(t) {
+      const wrap = mk('div', 'doctblw'), tb = mk('table', 'doctbl'), bd = kid(kid(t, 'tblPr'), 'tblBorders');
+      if (bd && [...bd.children].every(b => /^(none|nil)$/.test(xa(b, 'val') || ''))) tb.classList.add('nob');
+      const open = [];
+      for (const tr of kids(t, 'tr')) {
+        const row = mk('tr'); let col = 0;
+        for (const tc of kids(tr, 'tc')) {
+          const tp = kid(tc, 'tcPr'), span = Number(xa(kid(tp, 'gridSpan'), 'val') || 1), vm = kid(tp, 'vMerge');
+          if (vm && xa(vm, 'val') !== 'restart') { if (open[col]) open[col].rowSpan++; col += span; continue; }
+          const td = mk('td'); if (span > 1) td.colSpan = span;
+          const fill = xa(kid(tp, 'shd'), 'fill'); if (fill && /^[0-9a-f]{6}$/i.test(fill)) td.style.background = '#' + fill;
+          await blocks(tc, td); if (!td.childNodes.length) td.append(' ');
+          row.append(td); open[col] = vm ? td : null; col += span;
+        }
+        tb.append(row);
+      }
+      wrap.append(tb); return wrap;
+    }
+    async function blocks(node, out) {
+      for (const c of node.children) {
+        if (c.localName === 'p') out.append(await para(c));
+        else if (c.localName === 'tbl') out.append(await table(c));
+        else if (c.localName === 'sdt') { const sc = kid(c, 'sdtContent'); if (sc) await blocks(sc, out); }
+      }
+    }
+    await blocks(body, host);
+    if (!host.textContent.trim() && !host.querySelector('img')) throw new Error('empty');
+  }
+  const docUi = { imgs: [], id: null, seq: 0 };
+  async function viewDoc(id) {
+    const meta = data.files.get(id); if (!meta) return;
+    const box = document.getElementById('docview'), scroll = document.getElementById('docbody'), mySeq = ++docUi.seq;
+    document.getElementById('doctitle').textContent = meta.title || meta.name; docUi.id = id;
+    scroll.textContent = ''; const msg = mk0('p', 'dvmsg', 'Opening your file…'); scroll.append(msg);
+    box.hidden = false; document.body.classList.add('noscroll');
+    try {
+      const url = await getUrl(id), buf = await (await fetch(url)).arrayBuffer(), page = mk0('div', 'docpage');
+      const imgs = []; await renderDocx(buf, page, imgs);
+      if (mySeq !== docUi.seq) { imgs.forEach(u => URL.revokeObjectURL(u)); return; }
+      docUi.imgs = imgs; scroll.textContent = ''; scroll.append(page); scroll.scrollTop = 0;
+    } catch (e) {
+      if (mySeq !== docUi.seq) return;
+      msg.textContent = 'This file could not be shown here. Use Download to open it in Word.';
+    }
+  }
+  function mk0(tag, cls, txt) { const e = document.createElement(tag); e.className = cls; if (txt) e.textContent = txt; return e; }
+  function closeDoc() {
+    docUi.seq++; docUi.imgs.forEach(u => URL.revokeObjectURL(u)); docUi.imgs = []; docUi.id = null;
+    const box = document.getElementById('docview'); if (box) box.hidden = true;
+    const b = document.getElementById('docbody'); if (b) b.textContent = '';
+    document.body.classList.remove('noscroll');
+  }
   function fileRow(f) {
     const id = esc(f.id), kind = f.kind || kindOf(f.name, f.mime);
     if (lib.edit === f.id) {
       return `<div class="lrow file edit"><label class="field"><span>Title</span><input type="text" id="edTitle" data-keep value="${esc(f.title || f.name)}" autocomplete="off"></label>
         <label class="field"><span>Level</span><input type="text" id="edLevel" data-keep list="levelList" value="${esc(f.level || '')}" autocomplete="off"></label>
+        <label class="field"><span>Category</span><select id="edCat" data-keep>${CATS.map(x => `<option ${f.cat === x ? 'selected' : ''}>${x}</option>`).join('')}<option value="" ${f.cat ? '' : 'selected'}>Not sorted</option></select></label>
         <button type="button" class="btn small" data-act="libsave" data-f="${id}">Save</button><button type="button" class="btn ghost small" data-act="libcancel">Cancel</button></div>`;
     }
     const ld = lib.loading[f.id], playing = lib.playing === f.id;
     let a = '';
     if (kind === 'audio') a += `<button type="button" class="btn small" data-act="libplay" data-f="${id}"${ld ? ' disabled' : ''}>${ld ? 'Loading ' + ld.done + ' / ' + ld.total : playing ? 'Play again' : 'Play'}</button>`;
+    else if (kind === 'doc' && extOf(f.name) === 'docx') a += `<button type="button" class="btn small" data-act="libview" data-f="${id}"${ld ? ' disabled' : ''}>${ld ? 'Loading ' + ld.done + ' / ' + ld.total : 'View'}</button>`;
     else if (['pdf', 'image', 'video', 'text'].includes(kind)) a += `<button type="button" class="btn small" data-act="libopen" data-f="${id}"${ld ? ' disabled' : ''}>${ld ? 'Loading ' + ld.done + ' / ' + ld.total : 'Open'}</button>`;
     a += `<button type="button" class="btn ghost small" data-act="libdl" data-f="${id}"${ld ? ' disabled' : ''}>Download</button>`;
     if (lib.links[f.id]) a += `<a class="btn ghost small" href="${esc(lib.links[f.id])}" target="_blank" rel="noopener">Open file</a>`;
     a += `<button type="button" class="btn ghost small" data-act="libedit" data-f="${id}">Edit</button><button type="button" class="btn ghost small danger" data-act="libdel" data-f="${id}">${armed === 'lf:' + f.id ? 'Tap again to delete' : 'Delete'}</button>`;
     const when = f.addedAt ? ' · ' + fmt(String(f.addedAt).slice(0, 10), { day: 'numeric', month: 'short', year: 'numeric' }) : '';
     return `<article class="lrow file"><span class="kind kind-${esc(kind)}">${KIND_LABEL[kind] || 'File'}</span>
-      <div class="finfo"><div class="ftitle">${esc(f.title || f.name)}${playing ? ' <span class="now">Now playing</span>' : ''}</div><div class="fmeta">${esc(f.name)} · ${fmtSize(f.size || 0)}${esc(when)}</div></div>
+      <div class="finfo"><div class="ftitle">${esc(f.title || f.name)}${playing ? ' <span class="now">Now playing</span>' : ''}</div><div class="fmeta">${esc(f.name)} · ${fmtSize(f.size || 0)}${esc(when)}${extOf(f.name) === 'doc' ? ' · Old .doc format: save it as .docx in Word and upload again to view it here' : ''}</div></div>
       <div class="factions">${a}</div></article>`;
   }
   function libraryHTML() {
@@ -884,25 +1088,31 @@ function exportLines(rows) {
     const levels = [...new Set(files.map(f => f.level || 'Other'))].sort(levelSort);
     if (lib.level && !levels.includes(lib.level)) lib.level = '';
     const q = lib.q.trim().toLowerCase();
-    const shown = files.filter(f => (!lib.level || (f.level || 'Other') === lib.level) && (!q || (String(f.title || '') + ' ' + String(f.name || '')).toLowerCase().includes(q)));
+    const shown = files.filter(f => (!lib.level || (f.level || 'Other') === lib.level) && (!lib.cat || (f.cat || '_') === lib.cat) && (!q || (String(f.title || '') + ' ' + String(f.name || '')).toLowerCase().includes(q)));
     const sugg = [...new Set([...LEVELS, ...levels.filter(l => l !== 'Other'), ...classesSorted().map(c => c.name)])];
     const up = lib.uploading, np = lib.pending.length;
     let h = `<div class="adder"><label class="field grow"><span>Level</span><input type="text" id="upLevel" data-keep list="levelList" placeholder="e.g. Intermediate" autocomplete="off" value="${esc(lsGet('reg-uplevel') || '')}"></label>
-      <label class="field grow"><span>Title (optional, one file only)</span><input type="text" id="upTitle" data-keep placeholder="e.g. Unit 4 listening test" autocomplete="off"></label>
+      <label class="field"><span>Category</span><select id="upCat" data-keep>${CATS.map(x => `<option ${(lsGet('reg-upcat') || CATS[0]) === x ? 'selected' : ''}>${x}</option>`).join('')}</select></label>
       <label class="btn ghost">Choose files<input type="file" id="upFiles" class="vh" multiple></label>
       <button type="button" class="btn" data-act="upload"${np && !up ? '' : ' disabled'}>${up ? 'Uploading…' : np ? 'Upload ' + np + ' file' + (np === 1 ? '' : 's') : 'Upload'}</button>
       <datalist id="levelList">${sugg.map(x => `<option value="${esc(x)}"></option>`).join('')}</datalist></div>`;
     if (np) h += `<div class="pend">${lib.pending.map((f, i) => `<span class="pitem">${esc(f.name)} <small>${fmtSize(f.size)}</small><button type="button" class="mini" data-act="pendrm" data-i="${i}" aria-label="Remove ${esc(f.name)}">×</button></span>`).join('')}</div>`;
     if (up) h += `<div class="upl" role="status"><p>Uploading ${esc(up.name)} (file ${up.idx} of ${up.count}), part ${up.done} of ${up.total}</p><div class="track wide"><span style="width:${Math.round(up.done / up.total * 100)}%"></span></div></div>`;
-    h += `<p class="hint">Up to 25 MB per file. For audio, MP3 files are the smallest. Files stay saved in your account, so you can open or play them from any device.</p>`;
+    h += `<p class="hint">Up to 25 MB per file. For audio, MP3 files are the smallest. Word (.docx) files can be read right here with View. Files stay saved in your account, so you can open or play them from any device.</p>`;
     if (files.length) h += `<div class="bar"><label class="field"><span>Level</span><select id="libLevel"><option value="">All levels</option>${levels.map(l => `<option value="${esc(l)}" ${lib.level === l ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>
+      <label class="field"><span>Category</span><select id="libCat"><option value="">All categories</option>${CATS.map(x => `<option ${lib.cat === x ? 'selected' : ''}>${x}</option>`).join('')}${files.some(f => !f.cat) ? `<option value="_" ${lib.cat === '_' ? 'selected' : ''}>Not sorted</option>` : ''}</select></label>
       <label class="field grow"><span>Search</span><input type="text" id="libQ" value="${esc(lib.q)}" placeholder="Type a title or file name" autocomplete="off"></label></div>`;
     if (!files.length) return h + empty('No files yet', 'Choose your exam papers and audio above. They are saved online, so you can open or play them from any device without uploading again.');
     if (!shown.length) return h + empty('Nothing matches', 'Try another level or clear the search.');
     const groups = {}; shown.forEach(f => { const l = f.level || 'Other'; (groups[l] = groups[l] || []).push(f); });
     Object.keys(groups).sort(levelSort).forEach(l => {
       groups[l].sort((a, b) => String(a.title || a.name).localeCompare(String(b.title || b.name)));
-      h += `<div class="section lib-group"><h2>${esc(l)} <span class="muted cnt">${groups[l].length}</span></h2><div class="list">${groups[l].map(fileRow).join('')}</div></div>`;
+      h += `<div class="section lib-group"><h2>${esc(l)} <span class="muted cnt">${groups[l].length}</span></h2>`;
+      [...CATS, ''].forEach(cat => {
+        const part = groups[l].filter(f => (f.cat || '') === cat); if (!part.length) return;
+        h += `<h3 class="cat">${esc(cat || 'Not sorted yet')} <span class="muted cnt">${part.length}</span></h3><div class="list">${part.map(fileRow).join('')}</div>`;
+      });
+      h += '</div>';
     });
     const bytes = files.reduce((a, f) => a + (f.size || 0), 0);
     return h + `<p class="hint">${files.length} file${files.length === 1 ? '' : 's'}, about ${fmtSize(Math.round(bytes * 1.34))} of your free 1 GB online storage.</p>`;
@@ -1045,6 +1255,7 @@ function exportLines(rows) {
     const c = ensureClass();
     switch (name) {
       case 'libplay': playFile(t.dataset.f); break;
+      case 'libview': viewDoc(t.dataset.f); break;
       case 'libopen': openFile(t.dataset.f, false); break;
       case 'libdl': openFile(t.dataset.f, true); break;
       case 'libedit': lib.edit = t.dataset.f; render(); break;
@@ -1055,7 +1266,7 @@ function exportLines(rows) {
       case 'pendrm': lib.pending.splice(Number(t.dataset.i), 1); render(); break;
       case 'tab': ui.tab = t.dataset.tab; lsSet('reg-tab', ui.tab); ui.fallback = null; ui.anim = true; render(); break;
       case 'gotosetup': ui.tab = 'setup'; lsSet('reg-tab', ui.tab); ui.anim = true; render(); break;
-      case 'signout': closePlayer(); lib.urls.forEach(u => URL.revokeObjectURL(u)); lib.urls.clear(); if (fbAuth) fbAuth.signOut(); break;
+      case 'signout': closeDoc(); closePlayer(); lib.urls.forEach(u => URL.revokeObjectURL(u)); lib.urls.clear(); if (fbAuth) fbAuth.signOut(); break;
       case 'prev': setYm({ y: ui.ym.m === 0 ? ui.ym.y - 1 : ui.ym.y, m: (ui.ym.m + 11) % 12 }); ui.anim = true; render(); break;
       case 'next': setYm({ y: ui.ym.m === 11 ? ui.ym.y + 1 : ui.ym.y, m: (ui.ym.m + 1) % 12 }); ui.anim = true; render(); break;
       case 'cell': {
@@ -1179,6 +1390,7 @@ function exportLines(rows) {
       render(); return;
     }
     if (t.id === 'libLevel') { lib.level = t.value; render(); return; }
+    if (t.id === 'libCat') { lib.cat = t.value; render(); return; }
     if (t.id === 'importFile') { if (t.files && t.files[0]) importBackup(t.files[0]); t.value = ''; return; }
     if (t.dataset.chg) { changed(t.dataset.chg, t); return; }
     if (t.id === 'classSel') { ui.classId = t.value; lsSet('reg-class', t.value); ui.examId = null; ui.fallback = null; ui.anim = true; render(); }
@@ -1187,6 +1399,9 @@ function exportLines(rows) {
   });
 
   document.getElementById('pclose').addEventListener('click', closePlayer);
+  document.getElementById('docclose').addEventListener('click', closeDoc);
+  document.getElementById('docdl').addEventListener('click', () => { if (docUi.id) openFile(docUi.id, true); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !document.getElementById('docview').hidden) closeDoc(); });
   connect();
 })();
 </script>

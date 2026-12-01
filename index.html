@@ -6,7 +6,7 @@
 <title>Ms Yesi's Teaching Journal</title>
 <meta name="color-scheme" content="light only">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23FF9FD1'/%3E%3Cpath d='M16 25s-8-4.8-8-10.4C8 11.600 10 10 12.200 10c1.600 0 2.900.9 3.800 2.200C16.900 10.900 18.200 10 19.800 10 22 10 24 11.600 24 14.600 24 20.200 16 25 16 25z' fill='%234B2A5C'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Arimo:ital,wght@0,400;0,700;1,400;1,700&family=Tinos:ital,wght@0,400;0,700;1,400;1,700&family=Cousine:wght@400;700&display=swap">
 <style>
 /* Layout: soft pink-and-lilac school register. Pastel fills with thin orchid outlines and gentle pink offset shadows;
    each class has its own pastel color (grid header, labels); scores sit on mint, butter, peach or rose by band.
@@ -99,6 +99,7 @@ p { margin: 0; }
 .tab[data-t="scores"] { --tabc: var(--cc0); }
 .tab[data-t="setup"] { --tabc: var(--cc3); }
 .tab[data-t="library"] { --tabc: var(--cc2); }
+.tab[data-t="work"] { --tabc: #BDEBD2; }
 
 .bar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; padding: 8px 0 14px; }
 .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
@@ -215,26 +216,94 @@ textarea.note { width: 100%; resize: vertical; line-height: 1.55; font-size: 15p
 .sw:hover { transform: scale(1.12); }
 .sw[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--ink); }
 
+.case { position: relative; margin: 44px 0 26px; padding: 34px 14px 8px; background: linear-gradient(180deg, #FFF7F0 0%, #FDEFFA 100%); border: 11px solid #F2C3A7; border-radius: 20px; box-shadow: 0 0 0 2px #D99A78, 5px 6px 0 var(--shadow), inset 0 8px 0 rgba(160, 100, 70, .10), inset 6px 0 0 rgba(160, 100, 70, .06); }
+.case .sign { position: absolute; left: 50%; top: -34px; transform: translateX(-50%); max-width: calc(100% - 60px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: #F9D5BE; border: 2px solid #D99A78; border-radius: 12px; padding: 4px 20px; font: 600 18px var(--font-display); color: var(--ink); box-shadow: 0 3px 0 #D99A78; }
+.case .sign small { font-size: 13px; font-weight: 700; color: var(--muted); margin-left: 4px; }
+.case .sign::before, .case .sign::after { content: ""; position: absolute; top: -10px; width: 2px; height: 10px; background: #D99A78; }
+.case .sign::before { left: 16px; } .case .sign::after { right: 16px; }
+.shelf { margin-bottom: 4px; }
+.shelf-tag { display: inline-block; margin: 0 0 8px 2px; padding: 1px 12px; font: 800 12px var(--font-body, inherit); letter-spacing: .04em; text-transform: uppercase; border: 2px solid var(--edge); border-radius: 999px; color: var(--ink); background: var(--surface); }
+.shelf-tag.cat-mid { background: #E7D8FF; } .shelf-tag.cat-final { background: #FFD3E8; } .shelf-tag.cat-none { background: #FFE3D6; }
+.books { display: flex; flex-wrap: wrap; gap: 0 10px; background-image: linear-gradient(to bottom, transparent 0 148px, #FCE3D2 148px 150px, #F0BA9A 150px 160px, #D99A78 160px 162px, rgba(150, 90, 130, .16) 162px 168px, transparent 168px); background-size: 100% 170px; background-repeat: repeat-y; padding-inline: 4px; min-height: 170px; }
+.slot { height: 148px; margin-bottom: 22px; display: flex; align-items: flex-end; }
+.book { --cover: #E7D8FF; --spine: #B994F2; position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 4px; padding: 8px 8px 8px 20px; background: var(--cover); border: 2px solid var(--edge); border-radius: 4px 10px 10px 4px; box-shadow: 3px 0 0 rgba(75, 42, 92, .08); transition: transform .15s ease; color: var(--ink); }
+.book.cat-final { --cover: #FFD3E8; --spine: #F58DC0; } .book.cat-none { --cover: #FFE3D6; --spine: #F2A98A; }
+.book::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 13px; background: var(--spine); border-right: 2px solid rgba(75, 42, 92, .2); border-radius: 2px 0 0 2px; }
+.book::after { content: ""; position: absolute; left: 3px; right: auto; top: 14px; width: 7px; height: 22px; border-block: 2px solid rgba(255, 255, 255, .7); }
+.book:hover, .book.sel { transform: translateY(-9px); }
+.book.sel { box-shadow: 0 0 0 3px var(--focus), 3px 0 0 rgba(75, 42, 92, .08); }
+.book.playing { box-shadow: 0 0 0 3px #4FCB8F, 3px 0 0 rgba(75, 42, 92, .08); }
+.bk { align-self: flex-start; font: 800 10px var(--font-display); letter-spacing: .06em; text-transform: uppercase; padding: 1px 6px; background: rgba(255, 255, 255, .75); border: 1.5px solid var(--edge); border-radius: 6px; }
+.bnote { position: absolute; top: -12px; right: -6px; background: #BDEBD2; border: 2px solid var(--edge); border-radius: 999px; width: 24px; height: 24px; display: grid; place-items: center; font-size: 14px; }
+.bt { all: unset; box-sizing: border-box; cursor: pointer; flex: 1; min-height: 0; font: 600 12.5px/1.2 var(--font-display); color: var(--ink); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+.bt:focus-visible, .bgo:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+.bgo { appearance: none; font: 800 12px var(--font-display); padding: 3px 0; border: 2px solid var(--btn-edge); background: var(--main); color: var(--ink); border-radius: 999px; cursor: pointer; }
+.bgo:disabled { opacity: .6; cursor: default; }
+.tray { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 2px 0 12px; padding: 10px 14px; background: var(--surface); border: 2px solid var(--edge); border-radius: 14px; box-shadow: 3px 3px 0 var(--shadow); }
+.tray.edit .field { flex: 1 1 180px; }
+.emptycase .books { min-height: 170px; }
+.emptynote { text-align: center; margin: -120px 0 100px; padding: 0 14px; color: var(--muted); font-weight: 600; position: relative; }
+.emptynote strong { color: var(--ink); font-family: var(--font-display); font-size: 18px; }
+.shelves { padding-top: 6px; }
+.wsum { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin: 4px 0 16px; }
+.wcard { background: var(--surface); border: 2px solid var(--edge); border-radius: 18px; padding: 10px 14px; box-shadow: 3px 3px 0 var(--shadow); display: flex; flex-direction: column; }
+.wcard span { font-size: 13px; font-weight: 700; color: var(--muted); }
+.wcard b { font: 600 22px var(--font-display); }
+.wcard.big { grid-column: 1 / -1; background: #BDEBD2; }
+.wcard.big b { font-size: clamp(28px, 7vw, 40px); }
+.wdate { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+.wdate input[type="date"] { min-width: 0; }
+.wday-title { font: 600 20px var(--font-display); margin: 6px 0 2px; }
+.wlab { margin: 12px 0 6px; font-weight: 700; }
+.chips, .privrow, .otherrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.chip { appearance: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 16px; font: 700 15px var(--font-body); color: var(--ink); background: var(--surface); border: 2px solid var(--edge); border-radius: 999px; box-shadow: 3px 3px 0 var(--shadow); cursor: pointer; }
+.chip small { font-weight: 700; color: var(--muted); }
+.chip .chk { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--edge); background: #fff; font-weight: 800; }
+.chip.on { background: var(--k, var(--cc1)); border-color: var(--btn-edge); }
+.chip.on .chk { background: #4FCB8F; border-color: #2E9C69; color: #fff; }
+.chip.priv { background: #E7D8FF; }
+.privrow input, .otherrow input { flex: 1 1 140px; min-width: 0; }
+.otherrow input:nth-child(2) { flex: 0 1 140px; }
+.wrow { gap: 8px 14px; }
+.wstep { display: inline-flex; align-items: center; gap: 8px; }
+.wstep button { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--btn-edge); background: var(--main); font: 800 18px var(--font-display); color: var(--ink); cursor: pointer; }
+.wstep b { min-width: 52px; text-align: center; font-family: var(--font-display); }
+.wamt { font-family: var(--font-display); min-width: 100px; text-align: right; }
+.wtotal { margin: 10px 2px; font-weight: 700; }
+.wmonth { width: 100%; text-align: left; cursor: pointer; font: inherit; color: var(--ink); display: grid; grid-template-columns: 92px 1fr auto auto; gap: 4px 12px; align-items: center; }
+.wmonth.sel { background: #FFE8F4; border-color: var(--btn-edge); }
+.wmonth .wl { min-width: 0; color: var(--muted); font-weight: 600; overflow-wrap: anywhere; }
+.wmonth .wd { font-weight: 800; }
+@media (max-width: 560px) { .wmonth { grid-template-columns: 1fr auto auto; } .wmonth .wl { grid-column: 1 / -1; order: 3; } }
+.seg { display: inline-flex; border: 2px solid var(--edge); border-radius: 999px; overflow: hidden; background: var(--surface); }
+.seg button { appearance: none; border: 0; background: transparent; padding: 7px 14px; font: 700 14px var(--font-body); color: var(--ink); cursor: pointer; min-height: 36px; }
+.seg button + button { border-left: 2px solid var(--edge); }
+.seg button.on { background: var(--main); }
 .lib-group h3.cat { font: 600 16px var(--font-display); color: var(--muted); margin: 16px 0 8px; }
 .docview { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: var(--bg); }
 .dvbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding-block: calc(10px + env(safe-area-inset-top, 0px)) 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); background: var(--surface); border-bottom: 2px solid var(--edge); }
 .dvbar b { flex: 1 1 180px; min-width: 0; font-family: var(--font-display); font-weight: 600; overflow-wrap: anywhere; }
 .dvscroll { flex: 1; min-height: 0; overflow: auto; padding-block: 16px calc(24px + env(safe-area-inset-bottom, 0px)); padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px)); }
 .dvmsg { text-align: center; font-weight: 700; color: var(--muted); padding: 40px 0; }
-.docpage { background: #fff; color: #222; max-width: 860px; margin: 0 auto; padding: clamp(14px, 4vw, 48px); border: 2px solid var(--edge); border-radius: 14px; box-shadow: 4px 4px 0 var(--shadow); font: 11pt/1.45 "Carlito", "Calibri", "Segoe UI", system-ui, sans-serif; overflow-wrap: anywhere; }
-.docpage p, .docpage h2, .docpage h3, .docpage h4, .docpage h5, .docpage h6 { margin: 0 0 .5em; white-space: pre-wrap; font-family: inherit; color: #222; }
-.docpage h2 { font-size: 16pt; } .docpage h3 { font-size: 14pt; } .docpage h4, .docpage h5, .docpage h6 { font-size: 12pt; }
-.docpage .doctitle { font-size: 22pt; font-weight: 700; }
+.docfit { margin: 0 auto; }
+.docpage { background: #fff; color: #000; transform-origin: 0 0; box-sizing: border-box; border: 0; box-shadow: 0 0 0 2px var(--edge), 6px 6px 0 var(--shadow); font-family: "Times New Roman", "Tinos", "Liberation Serif", serif; overflow-wrap: break-word; line-height: normal; }
+.docpage p { margin: 0; white-space: pre-wrap; }
+.docpage .dc { display: flex; flex-direction: column; }
+.docpage .dc > p, .docpage .dc > .doctblw { flex: none; }
+.docpage .sec:not(.dc) > p { break-inside: auto; }
 .docpage img { max-width: 100%; height: auto; vertical-align: middle; }
-.docpage a { color: #6b21a8; }
-.docpage .dlab { display: inline-block; min-width: 1.6em; }
-.docpage .docpb { border: 0; border-top: 2px dashed #ccc; margin: 1.2em 0; }
-.docpage .docbox { border: 1px solid #bbb; padding: 6px 10px; margin: .4em 0; }
-.doctblw { overflow-x: auto; margin: .4em 0 .8em; }
-.doctbl { border-collapse: collapse; width: 100%; }
-.doctbl td { border: 1px solid #999; padding: 4px 8px; vertical-align: top; min-width: 40px; }
-.doctbl.nob td { border: 0; }
-.doctbl td p { margin: 0 0 .25em; }
+.docpage a { color: #0563c1; }
+.docpage .dlab { display: inline-block; white-space: pre; text-indent: 0; }
+.docpage .dtab { display: inline-block; width: 0; height: 1em; text-indent: 0; }
+.docpage .docpb { border: 0; border-top: 1px dashed #bbb; margin: 14pt 0; width: 100%; }
+.docpage .docbox { border: 1px solid #777; padding: 4pt 6pt; margin: 2pt 0; box-sizing: border-box; max-width: 100%; }
+.docpage .dochf { color: #555; padding-bottom: 8pt; opacity: .9; }
+.docpage .dochf:last-child { padding-top: 10pt; padding-bottom: 0; }
+.doctblw { max-width: 100%; }
+.doctbl { border-collapse: collapse; }
+.doctbl td { overflow-wrap: anywhere; }
+.dvzoom { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; }
+.dvzoom .btn { min-width: 34px; padding-inline: 10px; }
 body.noscroll { overflow: hidden; }
 .vh { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
 .btn:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
@@ -280,7 +349,7 @@ body.has-player .toastwrap { bottom: calc(120px + env(safe-area-inset-bottom, 0p
 <body>
 <main class="wrap" id="app"></main>
 <div class="toastwrap" aria-live="polite"><div class="toast" id="toast" hidden></div></div>
-<div class="docview" id="docview" role="dialog" aria-modal="true" aria-labelledby="doctitle" hidden><div class="dvbar"><b id="doctitle"></b><button type="button" class="btn ghost small" id="docdl">Download</button><button type="button" class="btn small" id="docclose">Close</button></div><div class="dvscroll" id="docbody"></div></div>
+<div class="docview" id="docview" role="dialog" aria-modal="true" aria-labelledby="doctitle" hidden><div class="dvbar"><b id="doctitle"></b><span class="dvzoom"><button type="button" class="btn ghost small" id="dzout" aria-label="Zoom out">−</button><span id="dzlabel">100%</span><button type="button" class="btn ghost small" id="dzin" aria-label="Zoom in">+</button><button type="button" class="btn ghost small" id="dzfit">Fit</button></span><button type="button" class="btn ghost small" id="docdl">Download</button><button type="button" class="btn small" id="docclose">Close</button></div><div class="dvscroll" id="docbody"></div></div>
 <div class="player" id="player" hidden><div class="pinfo"><span class="plabel">Now playing</span><b id="ptitle"></b></div><audio id="audio" controls preload="none"></audio><button type="button" class="btn ghost small" id="pclose">Close</button></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -376,7 +445,7 @@ function exportLines(rows) {
   const STATUS = ['', 'P', 'A', 'S', 'I'];
   const STATUS_NAME = { P: 'Present', A: 'Absent', S: 'Sick', I: 'Permission' };
   const TYPE_ORDER = { regular: 0, fun: 1, exam: 2 };
-  const COLLS = ['classes', 'students', 'meetings', 'attendance', 'scores'];
+  const COLLS = ['classes', 'students', 'meetings', 'attendance', 'scores', 'work', 'settings'];
   const COLOR_NAMES = ['Lavender', 'Pink', 'Orchid', 'Peach'];
   const BAND_LABEL = { excellent: 'Excellent', great: 'Very good', good: 'Good', fair: 'Fair', low: 'Needs practice' };
   const SYNC = {
@@ -406,7 +475,7 @@ function exportLines(rows) {
     classId: lsGet('reg-class') || null,
     lang: lsGet('reg-lang') === 'id' ? 'id' : 'en',
     ym: { y: now.getFullYear(), m: now.getMonth() },
-    examId: null,
+    examId: null, workDate: null,
     fallback: null, fbSelected: false, anim: false
   };
 
@@ -490,13 +559,18 @@ function exportLines(rows) {
     const q = kind === 'firebase' ? db.collection('attendance').where('ym', '==', ymKey(ui.ym)) : db.collection('attendance');
     watch('attendance', q);
   }
+  function watchWork() {
+    if (subs.work) subs.work();
+    const q = kind === 'firebase' ? db.collection('work').where('ym', '==', ymKey(ui.ym)) : db.collection('work');
+    watch('work', q);
+  }
   function startWatching() {
     stopWatching();
     Object.keys(synced).forEach(k => delete synced[k]);
     ready = false; sync = 'connecting';
     slowT = setTimeout(() => { ready = true; if (sync !== 'ok') sync = 'slow'; scheduleRender(); }, 10000);
-    ['classes', 'students', 'meetings', 'scores'].forEach(n => watch(n, db.collection(n)));
-    watchAttendance();
+    ['classes', 'students', 'meetings', 'scores', 'settings'].forEach(n => watch(n, db.collection(n)));
+    watchAttendance(); watchWork();
     if (kind === 'firebase') watch('files', db.collection('files'));
   }
   function stopWatching() {
@@ -505,10 +579,11 @@ function exportLines(rows) {
   }
   function setYm(ym) {
     if (ym.y === ui.ym.y && ym.m === ui.ym.m) return;
-    ui.ym = ym;
+    ui.ym = ym; ui.workDate = todayKey().startsWith(ymKey(ym)) ? todayKey() : ymKey(ym) + '-01';
     if (kind === 'firebase' && db) {
       data.attendance = new Map([...data.attendance].filter(([id]) => dirty.has('attendance/' + id)));
-      watchAttendance();
+      data.work = new Map([...data.work].filter(([id]) => dirty.has('work/' + id)));
+      watchAttendance(); watchWork();
     }
   }
   async function connect() {
@@ -600,6 +675,7 @@ function exportLines(rows) {
   function navHTML() {
     const t = [['attendance', 'Attendance'], ['scores', 'Scores and notes']];
     if (kind === 'firebase') t.push(['library', 'Exam library']);
+    t.push(['work', 'Work hours']);
     t.push(['setup', 'Classes and students']);
     return `<nav class="tabs" role="tablist">${t.map(([k, l]) => `<button type="button" role="tab" class="tab" data-t="${k}" aria-selected="${ui.tab === k}" data-act="tab" data-tab="${k}">${l}</button>`).join('')}</nav>`;
   }
@@ -732,7 +808,7 @@ function exportLines(rows) {
     pdf: 'application/pdf', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp', mp4: 'video/mp4', txt: 'text/plain',
     doc: 'application/msword', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' };
   const KIND_LABEL = { audio: 'Audio', pdf: 'PDF', image: 'Image', video: 'Video', text: 'Text', doc: 'Word', sheet: 'Sheet', slides: 'Slides', file: 'File' };
-  const lib = { pending: [], uploading: null, level: '', cat: '', q: '', edit: null, loading: {}, urls: new Map(), inflight: new Map(), links: {}, playing: null };
+  const lib = { pending: [], uploading: null, level: '', cat: '', sel: null, q: '', edit: null, loading: {}, urls: new Map(), inflight: new Map(), links: {}, playing: null };
   const extOf = n => { const m = /\.([a-z0-9]+)$/i.exec(n || ''); return m ? m[1].toLowerCase() : ''; };
   function kindOf(name, mime) {
     const e = extOf(name), m = mime || MIME[e] || '';
@@ -897,80 +973,138 @@ function exportLines(rows) {
     const roman = x => { let r = '', m = [[1000, 'm'], [900, 'cm'], [500, 'd'], [400, 'cd'], [100, 'c'], [90, 'xc'], [50, 'l'], [40, 'xl'], [10, 'x'], [9, 'ix'], [5, 'v'], [4, 'iv'], [1, 'i']]; m.forEach(([n, s]) => { while (x >= n) { r += s; x -= n; } }); return r; };
     switch (f) { case 'lowerLetter': return letter(v); case 'upperLetter': return letter(v).toUpperCase(); case 'lowerRoman': return roman(v); case 'upperRoman': return roman(v).toUpperCase(); case 'decimalZero': return (v < 10 ? '0' : '') + v; default: return String(v); }
   }
+  const FONT_MAP = {
+    'times new roman': '"Times New Roman","Tinos","Liberation Serif",Times,serif', 'arial': '"Arial","Arimo","Liberation Sans",Helvetica,sans-serif',
+    'calibri': '"Calibri","Carlito","Lato","Segoe UI",sans-serif', 'cambria': '"Cambria","Caladea","Georgia",serif', 'courier new': '"Courier New","Cousine","Liberation Mono",monospace',
+    'georgia': 'Georgia,"Tinos",serif', 'verdana': 'Verdana,"DejaVu Sans",sans-serif', 'tahoma': 'Tahoma,"Arimo",sans-serif', 'comic sans ms': '"Comic Sans MS","Comic Neue",cursive',
+    'segoe ui': '"Segoe UI","Arimo",sans-serif', 'trebuchet ms': '"Trebuchet MS","Arimo",sans-serif', 'century gothic': '"Century Gothic","Arimo",sans-serif'
+  };
+  const fontCss = n => { const k = String(n).toLowerCase(); return FONT_MAP[k] || `"${String(n).replace(/"/g, '')}",${/serif|times|garamond|book|palatino|minion|roman|georgia|cambria/i.test(k) && !/sans/i.test(k) ? 'serif' : 'sans-serif'}`; };
+  const firstOf = (...v) => v.find(x => x !== null && x !== undefined) ?? null;
+  const bcss = b => {
+    if (!b) return null; const v = xa(b, 'val'); if (!v || v === 'nil' || v === 'none') return 'none';
+    const w = Math.max(1, Math.round(Number(xa(b, 'sz') || 4) / 8 * 1.333)), col = xa(b, 'color'), color = col && /^[0-9a-f]{6}$/i.test(col) ? '#' + col : '#000';
+    const style = /double/.test(v) ? 'double' : /dash/.test(v) ? 'dashed' : /dot/.test(v) ? 'dotted' : 'solid';
+    return `${style === 'double' ? Math.max(3, w) : w}px ${style} ${color}`;
+  };
+  const PUA = { '': '•', '': '▪', '': '➢', '': '✓', '': '❖', '': '❖', '': '□' };
   async function renderDocx(buf, host, imgUrls) {
     const read = await unzip(buf), dec = new TextDecoder();
     const text = async n => { const b = await read(n); return b ? dec.decode(b) : null; };
     const parse = s => { const d = new DOMParser().parseFromString(s, 'application/xml'); if (d.getElementsByTagName('parsererror').length) throw new Error('bad xml'); return d; };
     const docXml = await text('word/document.xml'); if (!docXml) throw new Error('no document');
-    const doc = parse(docXml), body = kid(doc.documentElement, 'body');
-    const rels = {}; const relsXml = await text('word/_rels/document.xml.rels');
-    if (relsXml) [...parse(relsXml).documentElement.children].forEach(r => { rels[r.getAttribute('Id')] = { t: r.getAttribute('Target') || '', ext: r.getAttribute('TargetMode') === 'External' }; });
-    const styles = {}; const stXml = await text('word/styles.xml');
-    if (stXml) kids(parse(stXml).documentElement, 'style').forEach(s => { styles[xa(s, 'styleId')] = { name: xa(kid(s, 'name'), 'val') || '', based: xa(kid(s, 'basedOn'), 'val'), rpr: kid(s, 'rPr'), ppr: kid(s, 'pPr') }; });
+    const body = kid(parse(docXml).documentElement, 'body');
+    const relsOf = async part => { const m = {}, x = await text(part.replace(/([^/]+)$/, '_rels/$1.rels')); if (x) [...parse(x).documentElement.children].forEach(r => { m[r.getAttribute('Id')] = { t: r.getAttribute('Target') || '', ext: r.getAttribute('TargetMode') === 'External' }; }); return m; };
+    let rels = await relsOf('word/document.xml');
+    // theme fonts
+    const theme = {}; const thXml = await text('word/theme/theme1.xml');
+    if (thXml) { const t = parse(thXml); ['major', 'minor'].forEach(k => { const f = t.getElementsByTagNameNS('*', k + 'Font')[0], l = f && kid(f, 'latin'); if (l) theme[k] = l.getAttribute('typeface'); }); }
+    // styles
+    const styles = {}; let dd = { ppr: null, rpr: null }, defPara = null; const stXml = await text('word/styles.xml');
+    if (stXml) {
+      const sr = parse(stXml).documentElement, d = kid(sr, 'docDefaults');
+      if (d) dd = { ppr: kid(kid(d, 'pPrDefault'), 'pPr'), rpr: kid(kid(d, 'rPrDefault'), 'rPr') };
+      kids(sr, 'style').forEach(s => {
+        const id = xa(s, 'styleId'); styles[id] = { type: xa(s, 'type'), name: xa(kid(s, 'name'), 'val') || '', based: xa(kid(s, 'basedOn'), 'val'), rpr: kid(s, 'rPr'), ppr: kid(s, 'pPr'), tblPr: kid(s, 'tblPr'), tcPr: kid(s, 'tcPr') };
+        if (xa(s, 'type') === 'paragraph' && xa(s, 'default') === '1') defPara = id;
+      });
+    }
+    // numbering
     const absMap = {}, numMap = {}; const numXml = await text('word/numbering.xml');
     if (numXml) {
       const nd = parse(numXml).documentElement;
-      kids(nd, 'abstractNum').forEach(a => { const lv = {}; kids(a, 'lvl').forEach(l => { lv[Number(xa(l, 'ilvl'))] = { fmt: xa(kid(l, 'numFmt'), 'val') || 'decimal', text: xa(kid(l, 'lvlText'), 'val') || '', start: Number(xa(kid(l, 'start'), 'val') || 1) }; }); absMap[xa(a, 'abstractNumId')] = lv; });
+      kids(nd, 'abstractNum').forEach(a => { const lv = {}; kids(a, 'lvl').forEach(l => { lv[Number(xa(l, 'ilvl'))] = { fmt: xa(kid(l, 'numFmt'), 'val') || 'decimal', text: xa(kid(l, 'lvlText'), 'val') || '', start: Number(xa(kid(l, 'start'), 'val') || 1), suff: xa(kid(l, 'suff'), 'val') || 'tab', ppr: kid(l, 'pPr'), rpr: kid(l, 'rPr'), pstyle: xa(kid(l, 'pStyle'), 'val') }; }); absMap[xa(a, 'abstractNumId')] = lv; });
       kids(nd, 'num').forEach(m => { numMap[xa(m, 'numId')] = { abs: xa(kid(m, 'abstractNumId'), 'val'), ov: kids(m, 'lvlOverride').some(o => kid(o, 'startOverride')) }; });
     }
     const counters = {};
-    const numLabel = (numId, ilvl) => {
-      const nm = numMap[numId]; if (!nm) return '•'; const lv = absMap[nm.abs]; if (!lv) return '•';
-      const l = lv[ilvl]; if (!l) return '•';
-      if (l.fmt === 'bullet') return /[-]/.test(l.text) || !l.text.trim() ? '•' : (l.text === 'o' ? '◦' : l.text);
-      const key = nm.ov ? 'n' + numId : 'a' + nm.abs, c = counters[key] = counters[key] || [];
+    const levelOf = (numId, ilvl) => { const nm = numMap[numId]; return nm && absMap[nm.abs] ? { nm, lv: absMap[nm.abs], l: absMap[nm.abs][ilvl] } : null; };
+    const numLabel = (info, ilvl) => {
+      const { nm, lv, l } = info; if (!l) return '•';
+      if (l.fmt === 'bullet') { const c = l.text; return PUA[c] || (/[-]/.test(c) || !c.trim() ? '•' : (c === 'o' ? '◦' : c)); }
+      if (l.fmt === 'none') return '';
+      const key = nm.ov ? 'n' + nm.abs + info.id : 'a' + nm.abs, c = counters[key] = counters[key] || [];
       c[ilvl] = c[ilvl] === undefined ? l.start : c[ilvl] + 1;
       for (let j = ilvl + 1; j < 9; j++) c[j] = undefined;
-      return l.text.replace(/%(\d)/g, (m, d) => { const j = d - 1, l2 = lv[j]; return fmtNum(c[j] === undefined ? (l2 ? l2.start : 1) : c[j], l2 ? l2.fmt : 'decimal'); }) || '•';
+      return l.text.replace(/%(\d)/g, (m, d) => { const j = d - 1, l2 = lv[j]; return fmtNum(c[j] === undefined ? (l2 ? l2.start : 1) : c[j], l2 ? l2.fmt : 'decimal'); });
     };
-    const chain = id => { const out = []; let g = 0; while (id && styles[id] && g++ < 12) { out.unshift(styles[id]); id = styles[id].based; } return out; };
+    const chain = (id, type) => { const out = []; let g = 0; while (id && styles[id] && g++ < 12) { out.unshift(styles[id]); id = styles[id].based; } return out; };
     const onOff = el => { if (!el) return undefined; const v = xa(el, 'val'); return !(v === '0' || v === 'false' || v === 'off'); };
     function rprInto(rp, into) {
       if (!rp) return into;
       for (const c of rp.children) switch (c.localName) {
+        case 'rFonts': { const th = xa(c, 'asciiTheme') || xa(c, 'hAnsiTheme'), nm = xa(c, 'ascii') || xa(c, 'hAnsi'); if (th) { const f = /^major/.test(th) ? theme.major : theme.minor; if (f) into.font = f; } else if (nm) into.font = nm; break; }
         case 'b': into.b = onOff(c); break; case 'i': into.i = onOff(c); break;
         case 'strike': case 'dstrike': into.s = onOff(c); break;
         case 'u': into.u = xa(c, 'val') !== 'none'; break;
-        case 'caps': into.caps = onOff(c); break;
-        case 'color': { const v = xa(c, 'val'); if (v && v !== 'auto' && /^[0-9a-f]{6}$/i.test(v)) into.color = '#' + v; break; }
+        case 'caps': into.caps = onOff(c); break; case 'smallCaps': into.sc = onOff(c); break; case 'vanish': into.vanish = onOff(c); break;
+        case 'color': { const v = xa(c, 'val'); if (v && v !== 'auto' && /^[0-9a-f]{6}$/i.test(v)) into.color = '#' + v; else if (v === 'auto') into.color = null; break; }
         case 'sz': { const v = Number(xa(c, 'val')); if (v) into.sz = v / 2; break; }
+        case 'spacing': { const v = Number(xa(c, 'val')); if (!isNaN(v)) into.ls = v / 20; break; }
+        case 'shd': { const f = xa(c, 'fill'); into.shd = f && /^[0-9a-f]{6}$/i.test(f) ? '#' + f : null; break; }
         case 'highlight': { const v = xa(c, 'val'); if (HILITE[v]) into.hl = HILITE[v]; else if (v === 'none') into.hl = null; break; }
         case 'vertAlign': { const v = xa(c, 'val'); into.va = v === 'superscript' ? 'sup' : v === 'subscript' ? 'sub' : null; break; }
       }
       return into;
     }
-    const mk = (tag, cls) => { const e = document.createElement(tag); if (cls) e.className = cls; return e; };
-    function styleOf(span, p) {
-      let st = '';
-      if (p.b) st += 'font-weight:700;'; if (p.i) st += 'font-style:italic;';
-      if (p.u || p.s) st += 'text-decoration:' + [p.u ? 'underline' : '', p.s ? 'line-through' : ''].filter(Boolean).join(' ') + ';';
-      if (p.color) st += 'color:' + p.color + ';'; if (p.sz) st += 'font-size:' + p.sz + 'pt;'; if (p.hl) st += 'background:' + p.hl + ';';
-      if (p.caps) st += 'text-transform:uppercase;'; if (p.va) st += 'vertical-align:' + (p.va === 'sup' ? 'super' : 'sub') + ';font-size:' + (p.sz ? p.sz * 0.7 : 8) + 'pt;';
-      if (st) span.style.cssText = st;
+    function pprInto(pp, P) {
+      if (!pp) return P;
+      for (const c of pp.children) switch (c.localName) {
+        case 'jc': P.jc = xa(c, 'val'); break;
+        case 'ind': {
+          const l = firstOf(xa(c, 'left'), xa(c, 'start')), r = firstOf(xa(c, 'right'), xa(c, 'end')), h = xa(c, 'hanging'), f = xa(c, 'firstLine');
+          if (l !== null) P.left = Number(l); if (r !== null) P.right = Number(r); if (h !== null) P.first = -Number(h); else if (f !== null) P.first = Number(f); break;
+        }
+        case 'spacing': {
+          const b = xa(c, 'before'), a = xa(c, 'after'), ln = xa(c, 'line');
+          if (b !== null) P.before = Number(b); if (a !== null) P.after = Number(a); if (ln !== null) { P.line = Number(ln); P.rule = xa(c, 'lineRule') || 'auto'; } break;
+        }
+        case 'shd': { const f = xa(c, 'fill'); P.shd = f && /^[0-9a-f]{6}$/i.test(f) ? '#' + f : null; break; }
+        case 'pBdr': P.bdr = Object.assign({}, P.bdr); kids(c, 'top', 'left', 'bottom', 'right').forEach(b => { P.bdr[b.localName] = b; }); break;
+        case 'tabs': P.tabs = (P.tabs || []).slice(); kids(c, 'tab').forEach(t => { const pos = Number(xa(t, 'pos')), val = xa(t, 'val'); P.tabs = P.tabs.filter(x => x.pos !== pos); if (val !== 'clear') P.tabs.push({ pos, val, leader: xa(t, 'leader') || 'none' }); }); break;
+        case 'contextualSpacing': P.ctx = onOff(c); break;
+        case 'pageBreakBefore': P.pbb = onOff(c); break;
+      }
+      return P;
     }
-    async function addImage(parent, rid, widthEmu) {
+    const mk = (tag, cls) => { const e = document.createElement(tag); if (cls) e.className = cls; return e; };
+    function styleOf(el, p, base) {
+      let st = '';
+      if (p.font && p.font !== base.font) st += 'font-family:' + fontCss(p.font) + ';';
+      if (!!p.b !== !!base.b) st += 'font-weight:' + (p.b ? 700 : 400) + ';'; if (!!p.i !== !!base.i) st += 'font-style:' + (p.i ? 'italic' : 'normal') + ';';
+      if (!!p.u !== !!base.u || !!p.s !== !!base.s) st += 'text-decoration:' + ([p.u ? 'underline' : '', p.s ? 'line-through' : ''].filter(Boolean).join(' ') || 'none') + ';';
+      if (p.color !== base.color && p.color) st += 'color:' + p.color + ';'; if (p.sz && p.sz !== base.sz) st += 'font-size:' + p.sz + 'pt;';
+      if (p.hl && p.hl !== base.hl) st += 'background:' + p.hl + ';'; else if (p.shd && p.shd !== base.shd) st += 'background:' + p.shd + ';';
+      if (!!p.caps !== !!base.caps) st += 'text-transform:' + (p.caps ? 'uppercase' : 'none') + ';'; if (!!p.sc !== !!base.sc) st += 'font-variant:' + (p.sc ? 'small-caps' : 'normal') + ';';
+      if (p.ls !== base.ls && p.ls !== undefined) st += 'letter-spacing:' + p.ls + 'pt;';
+      if (p.va !== base.va && p.va) st += 'vertical-align:' + (p.va === 'sup' ? 'super' : 'sub') + ';font-size:' + ((p.sz || base.sz || 10) * 0.7) + 'pt;';
+      if (st) el.style.cssText += st;
+    }
+    let cur = { tbl: null };
+    async function addImage(parent, rid, cx, cy) {
       const rel = rels[rid]; if (!rel || rel.ext) return;
-      let path = rel.t.replace(/^\//, ''); path = path.startsWith('word/') ? path : 'word/' + path;
+      let path = rel.t.replace(/^\//, ''); path = path.startsWith('word/') ? path : 'word/' + path; path = path.replace(/\/[^/]+\/\.\.\//g, '/');
       const ext = (path.match(/\.([a-z0-9]+)$/i) || [])[1] || ''; if (/^(emf|wmf|tif|tiff)$/i.test(ext)) return;
       const bytes = await read(path); if (!bytes) return;
       const url = URL.createObjectURL(new Blob([bytes], { type: MIME[ext.toLowerCase()] || 'image/png' })); imgUrls.push(url);
-      const im = mk('img'); im.src = url; im.alt = ''; if (widthEmu) im.style.width = Math.round(widthEmu / 9525) + 'px'; parent.append(im);
+      const im = mk('img'); im.src = url; im.alt = ''; if (cx) { im.style.width = Math.round(cx / 9525) + 'px'; if (cy) im.style.aspectRatio = cx + ' / ' + cy; } parent.append(im);
     }
-    async function runKids(parent, node, p) {
+    async function runKids(parent, node, props) {
       for (const c of node.children) {
         switch (c.localName) {
           case 't': parent.append(c.textContent); break;
-          case 'tab': parent.append(' '); break;
+          case 'tab': case 'ptab': parent.append(mk('span', 'dtab')); break;
           case 'noBreakHyphen': parent.append('‑'); break;
+          case 'sym': { const ch = (xa(c, 'char') || '').toUpperCase(); parent.append(PUA[String.fromCharCode(parseInt(ch, 16))] || '•'); break; }
           case 'br': case 'cr': if (xa(c, 'type') === 'page') parent.append(mk('hr', 'docpb')); else parent.append(mk('br')); break;
           case 'drawing': {
+            const anc = kid(c, 'anchor'); if (anc && xa(anc, 'behindDoc') === '1') break;
+            const ex = c.getElementsByTagNameNS('*', 'extent')[0], cx = ex ? Number(xa(ex, 'cx')) : 0, cy = ex ? Number(xa(ex, 'cy')) : 0;
             const tb = c.getElementsByTagNameNS('*', 'txbxContent')[0];
-            if (tb) { const box = mk('div', 'docbox'); await blocks(tb, box); parent.append(box); break; }
-            const bl = c.getElementsByTagNameNS('*', 'blip')[0], ex = c.getElementsByTagNameNS('*', 'extent')[0];
-            if (bl) await addImage(parent, xa(bl, 'embed'), ex ? Number(xa(ex, 'cx')) : 0); break;
+            if (tb) { const box = mk('div', 'docbox dc'); if (cx) box.style.width = Math.round(cx / 9525) + 'px'; const ln = c.getElementsByTagNameNS('*', 'ln')[0]; if (!ln || ln.getElementsByTagNameNS('*', 'noFill').length) box.style.border = '0'; await blocks(tb, box); parent.append(box); break; }
+            const bl = c.getElementsByTagNameNS('*', 'blip')[0]; if (bl) await addImage(parent, xa(bl, 'embed'), cx, cy); break;
           }
-          case 'pict': { const im = c.getElementsByTagNameNS('*', 'imagedata')[0]; if (im) await addImage(parent, xa(im, 'id'), 0); break; }
-          case 'AlternateContent': { const ch = kid(c, 'Choice') || kid(c, 'Fallback'); if (ch) await runKids(parent, ch, p); break; }
+          case 'pict': { const im = c.getElementsByTagNameNS('*', 'imagedata')[0]; if (im) await addImage(parent, xa(im, 'id'), 0, 0); break; }
+          case 'AlternateContent': { const ch = kid(c, 'Choice') || kid(c, 'Fallback'); if (ch) await runKids(parent, ch, props); break; }
         }
       }
     }
@@ -978,110 +1112,306 @@ function exportLines(rows) {
       for (const c of node.children) {
         const n = c.localName;
         if (n === 'r') {
-          const props = Object.assign({}, base); rprInto(kid(c, 'rPr'), props);
-          const rs = xa(kid(kid(c, 'rPr'), 'rStyle'), 'val'); if (rs) chain(rs).forEach(s => rprInto(s.rpr, props));
-          const span = mk('span'); styleOf(span, Object.assign({}, props, rs ? {} : {})); await runKids(span, c, props); parent.append(span);
+          const rp = kid(c, 'rPr'), props = Object.assign({}, base), rs = xa(kid(rp, 'rStyle'), 'val');
+          if (rs) chain(rs).forEach(s => rprInto(s.rpr, props)); rprInto(rp, props);
+          if (props.vanish) continue;
+          const span = mk('span'); styleOf(span, props, base); await runKids(span, c, props); parent.append(span);
         } else if (n === 'hyperlink') {
-          const rel = rels[xa(c, 'id')]; let host2 = parent;
-          if (rel && rel.ext && /^https?:\/\//i.test(rel.t)) { host2 = mk('a'); host2.href = rel.t; host2.target = '_blank'; host2.rel = 'noopener noreferrer'; parent.append(host2); }
-          await inline(host2, c, base, sty);
-        } else if (n === 'ins' || n === 'smartTag' || n === 'fldSimple' || n === 'moveTo' || n === 'dir' || n === 'bdo') await inline(parent, c, base, sty);
+          const rel = rels[xa(c, 'id')]; let h2 = parent;
+          if (rel && rel.ext && /^https?:\/\//i.test(rel.t)) { h2 = mk('a'); h2.href = rel.t; h2.target = '_blank'; h2.rel = 'noopener noreferrer'; parent.append(h2); }
+          await inline(h2, c, base, sty);
+        } else if (['ins', 'smartTag', 'fldSimple', 'moveTo', 'dir', 'bdo'].includes(n)) await inline(parent, c, base, sty);
         else if (n === 'sdt') { const sc = kid(c, 'sdtContent'); if (sc) await inline(parent, sc, base, sty); }
       }
     }
     async function para(p) {
-      const ppr = kid(p, 'pPr'), sid = xa(kid(ppr, 'pStyle'), 'val'), ch = chain(sid);
-      let heading = 0, title = false; const base = {};
-      ch.forEach(s => { rprInto(s.rpr, base); const m = /^heading\s*(\d)/i.exec(s.name); if (m) heading = Number(m[1]); if (/^title$/i.test(s.name)) title = true; });
-      let jc = null; ch.forEach(s => { const j = xa(kid(s.ppr, 'jc'), 'val'); if (j) jc = j; }); const dj = xa(kid(ppr, 'jc'), 'val'); if (dj) jc = dj;
-      const el = mk(heading ? 'h' + Math.min(heading + 1, 6) : 'p', title ? 'doctitle' : '');
-      const al = { center: 'center', right: 'right', end: 'right', both: 'justify', distribute: 'justify' }[jc]; if (al) el.style.textAlign = al;
-      const ind = kid(ppr, 'ind'); let left = Number(xa(ind, 'left') || xa(ind, 'start') || 0), hang = Number(xa(ind, 'hanging') || 0), first = Number(xa(ind, 'firstLine') || 0);
+      const ppr = kid(p, 'pPr'), sid = xa(kid(ppr, 'pStyle'), 'val') || defPara, ch = chain(sid);
+      const P = pprInto(dd.ppr, {}), R = rprInto(dd.rpr, {});
+      ch.forEach(s => { pprInto(s.ppr, P); rprInto(s.rpr, R); });
+      if (cur.tbl) { cur.tbl.forEach(s => { pprInto(s.ppr, P); rprInto(s.rpr, R); }); }
       let np = kid(ppr, 'numPr'); if (!np) for (let k = ch.length - 1; k >= 0 && !np; k--) np = kid(ch[k].ppr, 'numPr');
-      const numId = xa(kid(np, 'numId'), 'val');
+      const numId = xa(kid(np, 'numId'), 'val'); let lab = null, labR = null, suff = 'tab';
       if (np && numId && numId !== '0') {
-        const il = Number(xa(kid(np, 'ilvl'), 'val') || 0), lab = mk('span', 'dlab'); lab.textContent = numLabel(numId, il) + ' ';
-        if (!left) left = 720 * (il + 1); if (!hang) hang = 360;
-        el.append(lab);
+        const il = Number(xa(kid(np, 'ilvl'), 'val') || 0), info = levelOf(numId, il);
+        if (info && info.l) { info.id = numId; pprInto(info.l.ppr, P); labR = rprInto(info.l.rpr, Object.assign({}, R)); lab = numLabel(info, il); suff = info.l.suff; }
+        else { lab = '•'; labR = R; }
       }
-      if (left) el.style.marginLeft = (left / 20) + 'pt'; if (hang) el.style.textIndent = (-hang / 20) + 'pt'; else if (first) el.style.textIndent = (first / 20) + 'pt';
-      const sp = kid(ppr, 'spacing'); if (sp) { const a = xa(sp, 'after'), b = xa(sp, 'before'); if (a !== null) el.style.marginBottom = Math.min(Number(a) / 20, 24) + 'pt'; if (b !== null) el.style.marginTop = Math.min(Number(b) / 20, 24) + 'pt'; }
-      await inline(el, p, base);
-      if (!el.textContent.trim() && !el.querySelector('img,hr,.docbox')) el.append(mk('br'));
+      pprInto(ppr, P);
+      const el = mk('p'); el._sid = sid; el._ctx = !!P.ctx;
+      const s = el.style; styleOf(el, R, {}); if (R.sz === undefined) s.fontSize = '10pt';
+      const al = { center: 'center', right: 'right', end: 'right', both: 'justify', distribute: 'justify' }[P.jc]; if (al) s.textAlign = al;
+      if (P.left) s.marginLeft = P.left / 20 + 'pt'; if (P.right) s.marginRight = P.right / 20 + 'pt'; if (P.first) s.textIndent = P.first / 20 + 'pt';
+      s.marginTop = (P.before || 0) / 20 + 'pt'; s.marginBottom = (P.after || 0) / 20 + 'pt';
+      if (P.line) { if (P.rule === 'auto') s.lineHeight = P.line === 240 ? 'normal' : String((P.line / 240 * 1.15).toFixed(3)); else s.lineHeight = P.line / 20 + 'pt'; }
+      if (P.shd) s.background = P.shd;
+      if (P.bdr) for (const k in P.bdr) { const b = bcss(P.bdr[k]); if (b && b !== 'none') { s['border' + k[0].toUpperCase() + k.slice(1)] = b; s['padding' + k[0].toUpperCase() + k.slice(1)] = Math.max(1, Number(xa(P.bdr[k], 'space') || 1)) + 'pt'; } }
+      el._tabs = P.tabs || []; el._pbb = P.pbb;
+      if (lab !== null) {
+        const l = mk('span', 'dlab'); const hang = -(P.first || 0) / 20; l.textContent = lab; styleOf(l, labR, R);
+        if (suff === 'tab' && hang > 0) l.style.minWidth = hang + 'pt'; else if (suff === 'space') l.append(' ');
+        if (suff === 'tab' && !(hang > 0)) l.append(mk('span', 'dtab')); el.append(l);
+      }
+      await inline(el, p, R);
+      if (!el.textContent.trim() && !el.querySelector('img,hr,.docbox,.dtab')) el.append(mk('br'));
       return el;
     }
+    const tblChain = id => chain(id).filter(s => s.type === 'table' || true);
     async function table(t) {
-      const wrap = mk('div', 'doctblw'), tb = mk('table', 'doctbl'), bd = kid(kid(t, 'tblPr'), 'tblBorders');
-      if (bd && [...bd.children].every(b => /^(none|nil)$/.test(xa(b, 'val') || ''))) tb.classList.add('nob');
-      const open = [];
-      for (const tr of kids(t, 'tr')) {
-        const row = mk('tr'); let col = 0;
+      const wrap = mk('div', 'doctblw'), tb = mk('table', 'doctbl'), tp = kid(t, 'tblPr');
+      const sch = tblChain(xa(kid(tp, 'tblStyle'), 'val'));
+      const bd = {}, mar = { left: 108, right: 108, top: 0, bottom: 0 };
+      [...sch.map(s => s.tblPr), tp].forEach(pr => { if (!pr) return; const b = kid(pr, 'tblBorders'); if (b) kids(b, 'top', 'left', 'bottom', 'right', 'insideH', 'insideV', 'start', 'end').forEach(x => { bd[x.localName === 'start' ? 'left' : x.localName === 'end' ? 'right' : x.localName] = x; }); const m = kid(pr, 'tblCellMar'); if (m) kids(m, 'top', 'left', 'bottom', 'right', 'start', 'end').forEach(x => { mar[x.localName === 'start' ? 'left' : x.localName === 'end' ? 'right' : x.localName] = Number(xa(x, 'w') || 0); }); });
+      const grid = kids(kid(t, 'tblGrid'), 'gridCol').map(g => Number(xa(g, 'w') || 0)), total = grid.reduce((a, b) => a + b, 0);
+      const tw = kid(tp, 'tblW'), twv = Number(xa(tw, 'w') || 0), twt = xa(tw, 'type');
+      if (total > 0) { tb.style.tableLayout = 'fixed'; tb.style.width = (twt === 'pct' ? '100%' : (twt === 'dxa' && twv ? Math.max(twv, 0) / 20 : total / 20) + 'pt'); const cg = document.createElement('colgroup'); grid.forEach(w => { const c = document.createElement('col'); c.style.width = w / 20 + 'pt'; cg.append(c); }); tb.append(cg); }
+      else tb.style.width = twt === 'pct' ? '100%' : 'auto';
+      const ind = Number(xa(kid(tp, 'tblInd'), 'w') || 0), tj = xa(kid(tp, 'jc'), 'val');
+      if (tj === 'center') wrap.style.marginInline = 'auto'; else if (ind) wrap.style.marginLeft = ind / 20 + 'pt';
+      if (tj === 'center') { wrap.style.width = 'fit-content'; wrap.style.maxWidth = '100%'; }
+      const trs = kids(t, 'tr'), ncols = grid.length || Math.max(1, ...trs.map(tr => kids(tr, 'tc').length)), open = [];
+      const prev = cur.tbl; cur.tbl = sch;
+      for (let ri = 0; ri < trs.length; ri++) {
+        const tr = trs[ri], row = mk('tr'), trp = kid(tr, 'trPr'), h = kid(trp, 'trHeight'); let col = 0;
+        if (h && Number(xa(h, 'val'))) row.style.height = Number(xa(h, 'val')) / 20 + 'pt';
         for (const tc of kids(tr, 'tc')) {
-          const tp = kid(tc, 'tcPr'), span = Number(xa(kid(tp, 'gridSpan'), 'val') || 1), vm = kid(tp, 'vMerge');
+          const tcp = kid(tc, 'tcPr'), span = Number(xa(kid(tcp, 'gridSpan'), 'val') || 1), vm = kid(tcp, 'vMerge');
           if (vm && xa(vm, 'val') !== 'restart') { if (open[col]) open[col].rowSpan++; col += span; continue; }
           const td = mk('td'); if (span > 1) td.colSpan = span;
-          const fill = xa(kid(tp, 'shd'), 'fill'); if (fill && /^[0-9a-f]{6}$/i.test(fill)) td.style.background = '#' + fill;
-          await blocks(tc, td); if (!td.childNodes.length) td.append(' ');
+          const fill = xa(kid(tcp, 'shd'), 'fill'); if (fill && /^[0-9a-f]{6}$/i.test(fill)) td.style.background = '#' + fill;
+          const cb = {}; const tcb = kid(tcp, 'tcBorders'); if (tcb) kids(tcb, 'top', 'left', 'bottom', 'right', 'start', 'end').forEach(x => { cb[x.localName === 'start' ? 'left' : x.localName === 'end' ? 'right' : x.localName] = x; });
+          const last = col + span >= ncols;
+          const side = (name, outer, inner) => { const el = cb[name] || (outer ? bd[name] : (bd[inner] || null)); const v = bcss(el); return v; };
+          const bT = cb.top ? bcss(cb.top) : (ri === 0 ? bcss(bd.top) : bcss(bd.insideH)), bB = cb.bottom ? bcss(cb.bottom) : (ri === trs.length - 1 ? bcss(bd.bottom) : bcss(bd.insideH));
+          const bL = cb.left ? bcss(cb.left) : (col === 0 ? bcss(bd.left) : bcss(bd.insideV)), bR = cb.right ? bcss(cb.right) : (last ? bcss(bd.right) : bcss(bd.insideV));
+          td.style.borderTop = bT || 'none'; td.style.borderBottom = bB || 'none'; td.style.borderLeft = bL || 'none'; td.style.borderRight = bR || 'none';
+          const cm = kid(tcp, 'tcMar'); const m2 = Object.assign({}, mar); if (cm) kids(cm, 'top', 'left', 'bottom', 'right', 'start', 'end').forEach(x => { m2[x.localName === 'start' ? 'left' : x.localName === 'end' ? 'right' : x.localName] = Number(xa(x, 'w') || 0); });
+          td.style.padding = `${m2.top / 20}pt ${m2.right / 20}pt ${m2.bottom / 20}pt ${m2.left / 20}pt`;
+          const va = xa(kid(tcp, 'vAlign'), 'val'); td.style.verticalAlign = va === 'center' ? 'middle' : va === 'bottom' ? 'bottom' : 'top';
+          const inner = mk('div', 'dc'); await blocks(tc, inner); td.append(inner);
           row.append(td); open[col] = vm ? td : null; col += span;
         }
         tb.append(row);
       }
-      wrap.append(tb); return wrap;
+      cur.tbl = prev; wrap.append(tb); return wrap;
     }
     async function blocks(node, out) {
       for (const c of node.children) {
-        if (c.localName === 'p') out.append(await para(c));
-        else if (c.localName === 'tbl') out.append(await table(c));
+        if (c.localName === 'p') {
+          const el = await para(c);
+          if (el._pbb) out.append(mk('hr', 'docpb'));
+          const prev = out.lastElementChild;
+          if (el._ctx && prev && prev._ctx && prev._sid === el._sid) { el.style.marginTop = '0'; prev.style.marginBottom = '0'; }
+          out.append(el);
+        } else if (c.localName === 'tbl') out.append(await table(c));
         else if (c.localName === 'sdt') { const sc = kid(c, 'sdtContent'); if (sc) await blocks(sc, out); }
       }
     }
-    await blocks(body, host);
-    if (!host.textContent.trim() && !host.querySelector('img')) throw new Error('empty');
+    // ---- assemble the page ----
+    const bodySect = kid(body, 'sectPr');
+    let firstSect = null; for (const c of body.children) { if (c.localName === 'p') { const sp = kid(kid(c, 'pPr'), 'sectPr'); if (sp) { firstSect = sp; break; } } }
+    firstSect = firstSect || bodySect;
+    const sz = kid(firstSect, 'pgSz'), mg = kid(firstSect, 'pgMar');
+    const pgW = Number(xa(sz, 'w') || 12240), pad = k => Number(xa(mg, k) || 1440) / 20;
+    const page = mk('div', 'docpage');
+    page.style.width = pgW / 20 + 'pt'; page.style.padding = `${pad('top')}pt ${pad('right')}pt ${pad('bottom')}pt ${pad('left')}pt`;
+    const baseR = rprInto(dd.rpr, {}), defStyle = chain(defPara); defStyle.forEach(s => rprInto(s.rpr, baseR));
+    page.style.fontFamily = fontCss(baseR.font || 'Times New Roman'); page.style.fontSize = (baseR.sz || 10) + 'pt';
+    // header and footer of the first section
+    async function hf(kindName) {
+      const holder = [firstSect, bodySect].find(sp => kids(sp, kindName + 'Reference').length); if (!holder) return null;
+      const ref = kids(holder, kindName + 'Reference').find(r => xa(r, 'type') === 'default') || kids(holder, kindName + 'Reference')[0];
+      const rel = rels[xa(ref, 'id')]; if (!rel) return null;
+      const part = 'word/' + rel.t.replace(/^\/?(word\/)?/, ''), x = await text(part); if (!x) return null;
+      const saved = rels; rels = await relsOf(part);
+      const box = mk('div', 'dochf dc'); try { await blocks(parse(x).documentElement, box); } finally { rels = saved; }
+      return box.textContent.trim() || box.querySelector('img') ? box : null;
+    }
+    const hd = await hf('header'), ft = await hf('footer'); if (hd) page.append(hd);
+    const newSec = () => mk('div', 'dc sec');
+    const closeSec = (sec, sp) => {
+      const cols = kid(sp, 'cols'), n = Number(xa(cols, 'num') || 1);
+      if (n > 1) { sec.classList.remove('dc'); sec.style.columnCount = n; sec.style.columnGap = Number(xa(cols, 'space') || 720) / 20 + 'pt'; }
+      if (sec.childNodes.length) page.append(sec);
+    };
+    let sec = newSec();
+    for (const c of body.children) {
+      if (c.localName === 'sectPr') continue;
+      const tmp = document.createElement('div'); await blocks({ children: [c] }, tmp);
+      [...tmp.childNodes].forEach(n => sec.append(n));
+      if (c.localName === 'p') { const sp = kid(kid(c, 'pPr'), 'sectPr'); if (sp) { closeSec(sec, sp); sec = newSec(); } }
+    }
+    closeSec(sec, bodySect); if (ft) page.append(ft);
+    host.append(page);
+    if (!page.textContent.trim() && !page.querySelector('img')) throw new Error('empty');
+    return page;
   }
-  const docUi = { imgs: [], id: null, seq: 0 };
+  function layoutTabs(root) {
+    root.querySelectorAll('p').forEach(p => {
+      const tabs = [...p.querySelectorAll(':scope > .dtab, :scope > span > .dtab, :scope > .dlab > .dtab, :scope > a > .dtab')]; if (!tabs.length) return;
+      const stops = (p._tabs || []).slice().sort((a, b) => a.pos - b.pos), PX = 1 / 15;
+      const cont = p.parentElement, cs = getComputedStyle(cont), origin = cont.getBoundingClientRect().left + parseFloat(cs.paddingLeft || 0) + parseFloat(cs.borderLeftWidth || 0);
+      const scale = cont.getBoundingClientRect().width / (cont.offsetWidth || 1) || 1;
+      tabs.forEach(t => { t.style.width = '0px'; t.style.display = 'inline-block'; t.style.backgroundImage = 'none'; });
+      tabs.forEach((t, i) => {
+        const x = (t.getBoundingClientRect().left - origin) / scale;
+        let stop = stops.find(s => s.pos * PX > x + 1), kind = stop ? stop.val : 'left', leader = stop ? stop.leader : 'none', target = stop ? stop.pos * PX : (Math.floor(x / 48) + 1) * 48;
+        let w = target - x;
+        if (kind === 'right' || kind === 'center' || kind === 'end') {
+          const r = document.createRange(); r.setStartAfter(t); const nxt = tabs[i + 1]; if (nxt) r.setEndBefore(nxt); else r.setEndAfter(p.lastChild);
+          const cw = r.getBoundingClientRect().width / scale; w = target - x - (kind === 'center' ? cw / 2 : cw);
+        }
+        w = Math.max(w, 4); t.style.width = w + 'px'; t.style.height = '1em';
+        if (leader === 'dot' || leader === 'middleDot') t.style.backgroundImage = 'radial-gradient(circle, currentColor 0.7px, transparent 0.9px)', t.style.backgroundSize = '4px 4px', t.style.backgroundRepeat = 'repeat-x', t.style.backgroundPosition = '0 88%';
+        else if (leader === 'underscore') t.style.backgroundImage = 'linear-gradient(currentColor, currentColor)', t.style.backgroundSize = '100% 1px', t.style.backgroundRepeat = 'no-repeat', t.style.backgroundPosition = '0 92%';
+        else if (leader === 'hyphen') t.style.backgroundImage = 'linear-gradient(90deg, currentColor 4px, transparent 4px)', t.style.backgroundSize = '7px 1px', t.style.backgroundRepeat = 'repeat-x', t.style.backgroundPosition = '0 80%';
+      });
+    });
+  }
+  const docUi = { imgs: [], id: null, seq: 0, zoom: 1, page: null, fitW: 1 };
+  function docFit() {
+    const sc = document.getElementById('docbody'), pg = docUi.page, fit = document.getElementById('docfit'); if (!pg || !fit) return;
+    const avail = sc.clientWidth - 24, pw = pg.offsetWidth || 1; docUi.fitW = Math.min(1, avail / pw);
+    const k = docUi.fitW * docUi.zoom; pg.style.transform = 'scale(' + k + ')';
+    fit.style.width = pw * k + 'px'; fit.style.height = pg.offsetHeight * k + 'px';
+    const z = document.getElementById('dzlabel'); if (z) z.textContent = Math.round(k * 100) + '%';
+  }
   async function viewDoc(id) {
     const meta = data.files.get(id); if (!meta) return;
     const box = document.getElementById('docview'), scroll = document.getElementById('docbody'), mySeq = ++docUi.seq;
-    document.getElementById('doctitle').textContent = meta.title || meta.name; docUi.id = id;
+    document.getElementById('doctitle').textContent = meta.title || meta.name; docUi.id = id; docUi.zoom = 1; docUi.page = null;
     scroll.textContent = ''; const msg = mk0('p', 'dvmsg', 'Opening your file…'); scroll.append(msg);
     box.hidden = false; document.body.classList.add('noscroll');
     try {
-      const url = await getUrl(id), buf = await (await fetch(url)).arrayBuffer(), page = mk0('div', 'docpage');
-      const imgs = []; await renderDocx(buf, page, imgs);
+      const url = await getUrl(id), buf = await (await fetch(url)).arrayBuffer(), fit = mk0('div', 'docfit'); fit.id = 'docfit';
+      const imgs = []; scroll.textContent = ''; scroll.append(fit);
+      const page = await renderDocx(buf, fit, imgs);
       if (mySeq !== docUi.seq) { imgs.forEach(u => URL.revokeObjectURL(u)); return; }
-      docUi.imgs = imgs; scroll.textContent = ''; scroll.append(page); scroll.scrollTop = 0;
+      docUi.imgs = imgs; docUi.page = page;
+      try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch (e) {}
+      layoutTabs(page); docFit(); scroll.scrollTop = 0;
     } catch (e) {
       if (mySeq !== docUi.seq) return;
-      msg.textContent = 'This file could not be shown here. Use Download to open it in Word.';
+      scroll.textContent = ''; scroll.append(mk0('p', 'dvmsg', 'This file could not be shown here. Use Download to open it in Word.'));
     }
   }
   function mk0(tag, cls, txt) { const e = document.createElement(tag); e.className = cls; if (txt) e.textContent = txt; return e; }
   function closeDoc() {
-    docUi.seq++; docUi.imgs.forEach(u => URL.revokeObjectURL(u)); docUi.imgs = []; docUi.id = null;
+    docUi.seq++; docUi.imgs.forEach(u => URL.revokeObjectURL(u)); docUi.imgs = []; docUi.id = null; docUi.page = null;
     const box = document.getElementById('docview'); if (box) box.hidden = true;
     const b = document.getElementById('docbody'); if (b) b.textContent = '';
     document.body.classList.remove('noscroll');
   }
-  function fileRow(f) {
+  /* ---------- work hours and salary ---------- */
+  const fmtRp = n => 'Rp ' + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  const fmtH = h => String(Math.round(h * 100) / 100).replace('.', ',');
+  const numIn = v => { const n = Number(String(v).replace(/[^\d]/g, '')); return Number.isFinite(n) ? n : 0; };
+  const hoursIn = v => parseFloat(String(v).trim().replace(',', '.'));
+  const HOUR_CHOICES = [1, 1.5, 2];
+  function workRates() {
+    const s = data.settings.get('work') || {};
+    const rate = Number.isFinite(s.rate) ? s.rate : 25000;
+    return { rate, priv: Number.isFinite(s.privateRate) ? s.privateRate : rate, ownPriv: Number.isFinite(s.privateRate) };
+  }
+  const entryPay = (w, R) => (Number(w.hours) || 0) * (Number.isFinite(w.rate) ? w.rate : R.rate);
+  const workOf = ym => [...data.work.values()].filter(w => w.ym === ymKey(ym));
+  const lessonHours = c => (c && Number(c.hours) > 0) ? Number(c.hours) : 1;
+  const dayLabel = s => fmt(s, { weekday: 'long', day: 'numeric', month: 'long' });
+  function gotoWorkDate(key) {
+    const d = dateParts(key); if (isNaN(d)) return;
+    setYm({ y: d.getFullYear(), m: d.getMonth() }); ui.workDate = key; ui.anim = false; render();
+  }
+  function shiftDay(n) { const d = dateParts(ui.workDate); d.setDate(d.getDate() + n); gotoWorkDate(d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate())); }
+  function addWork(o) { const id = o.id || uid('w-'); write('work', id, Object.assign({ ym: o.date.slice(0, 7), created: Date.now() }, o)); }
+  function saveRates(rate, priv) { const o = { rate }; if (priv !== null) o.privateRate = priv; write('settings', 'work', o); }
+  function workSummaryText(all, R) {
+    const byDay = {}; all.forEach(w => { (byDay[w.date] = byDay[w.date] || []).push(w); });
+    const lines = Object.keys(byDay).sort().map(d => {
+      const it = byDay[d], h = it.reduce((a, w) => a + w.hours, 0), pay = it.reduce((a, w) => a + entryPay(w, R), 0);
+      return `${fmt(d, { weekday: 'short', day: 'numeric', month: 'short' })}: ${it.map(w => `${w.label} ${fmtH(w.hours)} h`).join(', ')} = ${fmtH(h)} h, ${fmtRp(pay)}`;
+    });
+    const th = all.reduce((a, w) => a + w.hours, 0), tp = all.reduce((a, w) => a + entryPay(w, R), 0);
+    return `Work summary ${monthLabel(ui.ym)}\n` + lines.join('\n') + `\nTotal: ${fmtH(th)} h, ${fmtRp(tp)}`;
+  }
+  function workHTML() {
+    const R = workRates(), ymk = ymKey(ui.ym), all = workOf(ui.ym);
+    if (!ui.workDate || !ui.workDate.startsWith(ymk)) ui.workDate = todayKey().startsWith(ymk) ? todayKey() : ymk + '-01';
+    const day = ui.workDate, items = all.filter(w => w.date === day).sort((a, b) => (a.created || 0) - (b.created || 0));
+    const totH = all.reduce((a, w) => a + w.hours, 0), totPay = all.reduce((a, w) => a + entryPay(w, R), 0);
+    const privH = all.filter(w => w.kind === 'private').reduce((a, w) => a + w.hours, 0), nDays = new Set(all.map(w => w.date)).size;
+    let h = `<div class="bar"><div class="field"><span>Month</span><div class="stepper"><button type="button" data-act="prev" aria-label="Previous month">‹</button><b>${esc(monthLabel(ui.ym))}</b><button type="button" data-act="next" aria-label="Next month">›</button></div></div></div>`;
+    h += `<div class="wsum"><div class="wcard big"><span>Salary this month</span><b>${fmtRp(totPay)}</b></div><div class="wcard"><span>Hours</span><b>${fmtH(totH)}</b></div><div class="wcard"><span>Days worked</span><b>${nDays}</b></div><div class="wcard"><span>Private</span><b>${fmtH(privH)} h</b></div></div>`;
+    // day picker
+    h += `<div class="section"><h2>Add your teaching</h2><div class="wdate"><button type="button" class="btn ghost small" data-act="wprev" aria-label="Previous day">‹</button>
+      <input type="date" id="wDate" value="${esc(day)}" aria-label="Day"><button type="button" class="btn ghost small" data-act="wnext" aria-label="Next day">›</button>
+      <button type="button" class="btn ghost small" data-act="wtoday">Today</button></div>
+      <p class="wday-title">${esc(dayLabel(day))}</p>`;
+    const cls = classesSorted();
+    if (cls.length) h += `<p class="muted wlab">Tap the classes you taught. Tap again to take it off.</p><div class="chips">${cls.map(c => {
+      const on = data.work.has('w_' + day + '_' + c.id);
+      return `<button type="button" class="chip${on ? ' on' : ''}" style="--k:var(--cc${classColor(c)})" data-act="wclass" data-c="${esc(c.id)}" aria-pressed="${on}"><span class="chk">${on ? '✓' : '+'}</span>${esc(c.name)} <small>${fmtH(lessonHours(c))} h</small></button>`;
+    }).join('')}</div>`;
+    h += `<p class="muted wlab">Private class${R.ownPriv ? '' : ' (same hourly rate)'}. Choose the hours:</p><div class="privrow"><input type="text" id="privName" data-keep placeholder="Student name (optional)" autocomplete="off">
+      ${[0.5, 1, 1.5, 2, 3].map(x => `<button type="button" class="chip priv" data-act="wpriv" data-h="${x}">+ ${fmtH(x)} h</button>`).join('')}</div>
+      <p class="muted wlab">Something else (meeting, substitute class):</p><div class="otherrow"><input type="text" id="wOtherLabel" data-keep placeholder="What was it?" autocomplete="off"><input type="text" id="wOtherHours" data-keep inputmode="decimal" placeholder="Hours, e.g. 1,5" autocomplete="off"><button type="button" class="btn small" data-act="wother">Add</button></div></div>`;
+    // the day's list
+    h += `<div class="section"><h2>${esc(fmt(day, { weekday: 'short', day: 'numeric', month: 'short' }))}</h2>`;
+    if (!items.length) h += `<p class="muted">Nothing added for this day yet.</p>`;
+    else {
+      h += `<div class="list">${items.map(w => `<div class="lrow wrow"><div class="finfo"><div class="ftitle">${esc(w.label)}</div><div class="fmeta">${fmtRp(Number.isFinite(w.rate) ? w.rate : R.rate)} per hour</div></div>
+        <div class="wstep"><button type="button" data-act="wstep" data-w="${esc(w.id)}" data-d="-0.5" aria-label="Half an hour less">−</button><b>${fmtH(w.hours)} h</b><button type="button" data-act="wstep" data-w="${esc(w.id)}" data-d="0.5" aria-label="Half an hour more">+</button></div>
+        <b class="wamt">${fmtRp(entryPay(w, R))}</b><button type="button" class="btn ghost small danger" data-act="wdel" data-w="${esc(w.id)}">${armed === 'we:' + w.id ? 'Sure?' : 'Remove'}</button></div>`).join('')}</div>
+        <p class="wtotal">This day: <b>${fmtH(items.reduce((a, w) => a + w.hours, 0))} h</b> · <b>${fmtRp(items.reduce((a, w) => a + entryPay(w, R), 0))}</b></p>`;
+    }
+    h += '</div>';
+    // month overview
+    const byDay = {}; all.forEach(w => { (byDay[w.date] = byDay[w.date] || []).push(w); });
+    h += `<div class="section"><h2>${esc(monthLabel(ui.ym))}</h2>`;
+    if (!all.length) h += `<p class="muted">No work days recorded in this month yet.</p>`;
+    else {
+      h += `<div class="list">${Object.keys(byDay).sort().map(d => {
+        const it = byDay[d]; return `<button type="button" class="lrow wmonth${d === day ? ' sel' : ''}" data-act="wday" data-d="${d}"><span class="wd">${esc(fmt(d, { weekday: 'short', day: 'numeric', month: 'short' }))}</span><span class="wl">${esc(it.map(w => w.label).join(', '))}</span><span class="wh">${fmtH(it.reduce((a, w) => a + w.hours, 0))} h</span><b class="wamt">${fmtRp(it.reduce((a, w) => a + entryPay(w, R), 0))}</b></button>`;
+      }).join('')}</div><p class="wtotal">Total: <b>${fmtH(totH)} h</b> · <b>${fmtRp(totPay)}</b></p><button type="button" class="btn ghost small" data-act="wcopy">Copy this month's summary</button>`;
+    }
+    h += '</div>';
+    // settings
+    h += `<div class="section"><h2>Rates and lesson length</h2><div class="adder">
+      <label class="field"><span>Pay per hour (Rp)</span><input type="text" id="wRate" data-keep inputmode="numeric" value="${esc(String(R.rate).replace(/\B(?=(\d{3})+(?!\d))/g, '.'))}" autocomplete="off"></label>
+      <label class="field"><span>Private class per hour (Rp)</span><input type="text" id="wPrivRate" data-keep inputmode="numeric" placeholder="same as regular" value="${R.ownPriv ? esc(String(R.priv).replace(/\B(?=(\d{3})+(?!\d))/g, '.')) : ''}" autocomplete="off"></label></div>
+      <p class="hint">A new rate is used for days you add from now on. Days already recorded keep the rate they were saved with.</p>`;
+    if (cls.length) h += `<div class="list">${cls.map(c => `<div class="lrow"><div class="finfo"><div class="ftitle">${esc(c.name)}</div><div class="fmeta">${Number(c.hours) > 0 ? 'Each lesson' : 'Not set yet, counts as 1 h'}</div></div><div class="seg" role="group" aria-label="Lesson length for ${esc(c.name)}">${HOUR_CHOICES.map(x => `<button type="button" class="${lessonHours(c) === x ? 'on' : ''}" data-act="clhours" data-c="${esc(c.id)}" data-h="${x}" aria-pressed="${lessonHours(c) === x}">${fmtH(x)} h</button>`).join('')}</div></div>`).join('')}</div>`;
+    return h + '</div>';
+  }
+  function primaryOf(f) {
+    const kind = f.kind || kindOf(f.name, f.mime);
+    if (kind === 'audio') return ['libplay', 'Play'];
+    if (kind === 'doc' && extOf(f.name) === 'docx') return ['libview', 'View'];
+    if (['pdf', 'image', 'video', 'text'].includes(kind)) return ['libopen', 'Open'];
+    return ['libdl', 'Download'];
+  }
+  function bookHTML(f) {
+    const id = esc(f.id), kind = f.kind || kindOf(f.name, f.mime), ld = lib.loading[f.id], playing = lib.playing === f.id, sel = lib.sel === f.id;
+    const [act, label] = primaryOf(f), hh = hash(f.id), h = [126, 136, 146][hh % 3], w = [112, 120, 128][(hh >> 3) % 3];
+    const cat = f.cat === 'Mid test' ? 'mid' : f.cat === 'Final test' ? 'final' : 'none';
+    return `<div class="slot"><div class="book cat-${cat}${sel ? ' sel' : ''}${playing ? ' playing' : ''}" style="height:${h}px;width:${w}px" role="group" aria-label="${esc(f.title || f.name)}">
+      <span class="bk kind-${esc(kind)}">${esc(KIND_LABEL[kind] || 'File')}</span>${playing ? '<span class="bnote" aria-label="Playing">♪</span>' : ''}
+      <button type="button" class="bt" data-act="libsel" data-f="${id}" aria-expanded="${sel}">${esc(f.title || f.name)}</button>
+      <button type="button" class="bgo" data-act="${act}" data-f="${id}"${ld ? ' disabled' : ''}>${ld ? ld.done + '/' + ld.total : playing && act === 'libplay' ? 'Again' : label}</button></div></div>`;
+  }
+  function trayHTML(f) {
     const id = esc(f.id), kind = f.kind || kindOf(f.name, f.mime);
     if (lib.edit === f.id) {
-      return `<div class="lrow file edit"><label class="field"><span>Title</span><input type="text" id="edTitle" data-keep value="${esc(f.title || f.name)}" autocomplete="off"></label>
+      return `<div class="tray edit"><label class="field"><span>Title</span><input type="text" id="edTitle" data-keep value="${esc(f.title || f.name)}" autocomplete="off"></label>
         <label class="field"><span>Level</span><input type="text" id="edLevel" data-keep list="levelList" value="${esc(f.level || '')}" autocomplete="off"></label>
         <label class="field"><span>Category</span><select id="edCat" data-keep>${CATS.map(x => `<option ${f.cat === x ? 'selected' : ''}>${x}</option>`).join('')}<option value="" ${f.cat ? '' : 'selected'}>Not sorted</option></select></label>
         <button type="button" class="btn small" data-act="libsave" data-f="${id}">Save</button><button type="button" class="btn ghost small" data-act="libcancel">Cancel</button></div>`;
     }
-    const ld = lib.loading[f.id], playing = lib.playing === f.id;
-    let a = '';
-    if (kind === 'audio') a += `<button type="button" class="btn small" data-act="libplay" data-f="${id}"${ld ? ' disabled' : ''}>${ld ? 'Loading ' + ld.done + ' / ' + ld.total : playing ? 'Play again' : 'Play'}</button>`;
-    else if (kind === 'doc' && extOf(f.name) === 'docx') a += `<button type="button" class="btn small" data-act="libview" data-f="${id}"${ld ? ' disabled' : ''}>${ld ? 'Loading ' + ld.done + ' / ' + ld.total : 'View'}</button>`;
-    else if (['pdf', 'image', 'video', 'text'].includes(kind)) a += `<button type="button" class="btn small" data-act="libopen" data-f="${id}"${ld ? ' disabled' : ''}>${ld ? 'Loading ' + ld.done + ' / ' + ld.total : 'Open'}</button>`;
-    a += `<button type="button" class="btn ghost small" data-act="libdl" data-f="${id}"${ld ? ' disabled' : ''}>Download</button>`;
+    const ld = lib.loading[f.id], [act, label] = primaryOf(f);
+    let a = `<button type="button" class="btn small" data-act="${act}" data-f="${id}"${ld ? ' disabled' : ''}>${ld ? 'Loading ' + ld.done + ' / ' + ld.total : label}</button>`;
+    if (act !== 'libdl') a += `<button type="button" class="btn ghost small" data-act="libdl" data-f="${id}"${ld ? ' disabled' : ''}>Download</button>`;
     if (lib.links[f.id]) a += `<a class="btn ghost small" href="${esc(lib.links[f.id])}" target="_blank" rel="noopener">Open file</a>`;
     a += `<button type="button" class="btn ghost small" data-act="libedit" data-f="${id}">Edit</button><button type="button" class="btn ghost small danger" data-act="libdel" data-f="${id}">${armed === 'lf:' + f.id ? 'Tap again to delete' : 'Delete'}</button>`;
     const when = f.addedAt ? ' · ' + fmt(String(f.addedAt).slice(0, 10), { day: 'numeric', month: 'short', year: 'numeric' }) : '';
-    return `<article class="lrow file"><span class="kind kind-${esc(kind)}">${KIND_LABEL[kind] || 'File'}</span>
-      <div class="finfo"><div class="ftitle">${esc(f.title || f.name)}${playing ? ' <span class="now">Now playing</span>' : ''}</div><div class="fmeta">${esc(f.name)} · ${fmtSize(f.size || 0)}${esc(when)}${extOf(f.name) === 'doc' ? ' · Old .doc format: save it as .docx in Word and upload again to view it here' : ''}</div></div>
-      <div class="factions">${a}</div></article>`;
+    return `<div class="tray"><div class="finfo"><div class="ftitle">${esc(f.title || f.name)}</div><div class="fmeta">${esc(f.name)} · ${fmtSize(f.size || 0)}${esc(when)}${extOf(f.name) === 'doc' ? ' · Old .doc format: save it as .docx in Word and upload again to view it here' : ''}</div></div><div class="factions">${a}</div></div>`;
   }
   function libraryHTML() {
     const files = [...data.files.values()];
@@ -1102,18 +1432,21 @@ function exportLines(rows) {
     if (files.length) h += `<div class="bar"><label class="field"><span>Level</span><select id="libLevel"><option value="">All levels</option>${levels.map(l => `<option value="${esc(l)}" ${lib.level === l ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>
       <label class="field"><span>Category</span><select id="libCat"><option value="">All categories</option>${CATS.map(x => `<option ${lib.cat === x ? 'selected' : ''}>${x}</option>`).join('')}${files.some(f => !f.cat) ? `<option value="_" ${lib.cat === '_' ? 'selected' : ''}>Not sorted</option>` : ''}</select></label>
       <label class="field grow"><span>Search</span><input type="text" id="libQ" value="${esc(lib.q)}" placeholder="Type a title or file name" autocomplete="off"></label></div>`;
-    if (!files.length) return h + empty('No files yet', 'Choose your exam papers and audio above. They are saved online, so you can open or play them from any device without uploading again.');
+    if (!files.length) return h + `<section class="case emptycase"><div class="sign">Your library</div><div class="shelf"><div class="books"></div></div><p class="emptynote"><strong>The shelves are empty</strong><br>Choose your exam papers and audio above. They are saved online, so you can open or play them from any device without uploading again.</p></section>`;
     if (!shown.length) return h + empty('Nothing matches', 'Try another level or clear the search.');
     const groups = {}; shown.forEach(f => { const l = f.level || 'Other'; (groups[l] = groups[l] || []).push(f); });
+    h += '<div class="shelves">';
     Object.keys(groups).sort(levelSort).forEach(l => {
       groups[l].sort((a, b) => String(a.title || a.name).localeCompare(String(b.title || b.name)));
-      h += `<div class="section lib-group"><h2>${esc(l)} <span class="muted cnt">${groups[l].length}</span></h2>`;
+      h += `<section class="case" aria-label="${esc(l)} shelf"><div class="sign">${esc(l)} <small>${groups[l].length}</small></div>`;
       [...CATS, ''].forEach(cat => {
         const part = groups[l].filter(f => (f.cat || '') === cat); if (!part.length) return;
-        h += `<h3 class="cat">${esc(cat || 'Not sorted yet')} <span class="muted cnt">${part.length}</span></h3><div class="list">${part.map(fileRow).join('')}</div>`;
+        const picked = part.find(f => f.id === lib.sel);
+        h += `<div class="shelf"><span class="shelf-tag cat-${cat === 'Mid test' ? 'mid' : cat ? 'final' : 'none'}">${esc(cat || 'Not sorted yet')} · ${part.length}</span><div class="books">${part.map(bookHTML).join('')}</div>${picked ? trayHTML(picked) : ''}</div>`;
       });
-      h += '</div>';
+      h += '</section>';
     });
+    h += '</div>';
     const bytes = files.reduce((a, f) => a + (f.size || 0), 0);
     return h + `<p class="hint">${files.length} file${files.length === 1 ? '' : 's'}, about ${fmtSize(Math.round(bytes * 1.34))} of your free 1 GB online storage.</p>`;
   }
@@ -1155,6 +1488,7 @@ function exportLines(rows) {
     else if (kind === 'firebase' && authState === 'unknown') body = loading;
     else if (kind === 'firebase' && authState === 'out') body = loginHTML();
     else if (!ready || !kind) body = loading;
+    else if (ui.tab === 'work') body = navHTML() + `<div class="view${rise}">` + workHTML() + '</div>';
     else if (ui.tab === 'library' && kind === 'firebase') body = navHTML() + `<div class="view${rise}">` + libraryHTML() + '</div>';
     else if (!c) {
       body = navHTML() + `<div class="view${rise}">` + (ui.tab === 'setup' ? setupFirstClass() : empty('Welcome. Start with your first class', 'Add a class, its two weekly days and your students. Attendance, scores and notes follow from there.', 'Add my first class', 'gotosetup')) + '</div>';
@@ -1254,6 +1588,32 @@ function exportLines(rows) {
   function act(name, t) {
     const c = ensureClass();
     switch (name) {
+      case 'wprev': shiftDay(-1); break;
+      case 'wnext': shiftDay(1); break;
+      case 'wtoday': gotoWorkDate(todayKey()); break;
+      case 'wday': ui.workDate = t.dataset.d; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); break;
+      case 'wclass': {
+        const cl = data.classes.get(t.dataset.c); if (!cl) break; const R = workRates(), id = 'w_' + ui.workDate + '_' + cl.id;
+        if (data.work.has(id)) write('work', id, null);
+        else addWork({ id, date: ui.workDate, kind: 'class', classId: cl.id, label: cl.name, hours: lessonHours(cl), rate: R.rate });
+        break;
+      }
+      case 'wpriv': {
+        const nm = (document.getElementById('privName').value || '').trim(), R = workRates();
+        addWork({ date: ui.workDate, kind: 'private', label: nm ? 'Private · ' + nm : 'Private class', hours: Number(t.dataset.h), rate: R.priv });
+        break;
+      }
+      case 'wother': {
+        const lb = (document.getElementById('wOtherLabel').value || '').trim() || 'Other work', hrs = hoursIn(document.getElementById('wOtherHours').value);
+        if (!(hrs > 0 && hrs <= 24)) { toast('Type the hours, for example 1,5.'); break; }
+        addWork({ date: ui.workDate, kind: 'other', label: lb, hours: Math.round(hrs * 100) / 100, rate: workRates().rate });
+        document.getElementById('wOtherLabel').value = ''; document.getElementById('wOtherHours').value = ''; break;
+      }
+      case 'wstep': { const w = data.work.get(t.dataset.w); if (!w) break; const hrs = Math.min(24, Math.max(0.5, Math.round((w.hours + Number(t.dataset.d)) * 2) / 2)); write('work', w.id, Object.assign({}, w, { hours: hrs })); break; }
+      case 'wdel': confirmTwice('we:' + t.dataset.w, () => write('work', t.dataset.w, null)); break;
+      case 'clhours': { const cl = data.classes.get(t.dataset.c); if (cl) write('classes', cl.id, Object.assign({}, cl, { hours: Number(t.dataset.h) })); break; }
+      case 'wcopy': copyText(workSummaryText(workOf(ui.ym), workRates()), 'Summary'); break;
+      case 'libsel': lib.sel = lib.sel === t.dataset.f ? null : t.dataset.f; lib.edit = null; render(); break;
       case 'libplay': playFile(t.dataset.f); break;
       case 'libview': viewDoc(t.dataset.f); break;
       case 'libopen': openFile(t.dataset.f, false); break;
@@ -1389,6 +1749,12 @@ function exportLines(rows) {
       });
       render(); return;
     }
+    if (t.id === 'wDate') { if (t.value) gotoWorkDate(t.value); return; }
+    if (t.id === 'wRate' || t.id === 'wPrivRate') {
+      const R = workRates(), rate = numIn(document.getElementById('wRate').value), pv = numIn(document.getElementById('wPrivRate').value);
+      if (!rate) { toast('Type the pay per hour, for example 25.000.'); render(); return; }
+      saveRates(rate, pv ? pv : null); return;
+    }
     if (t.id === 'libLevel') { lib.level = t.value; render(); return; }
     if (t.id === 'libCat') { lib.cat = t.value; render(); return; }
     if (t.id === 'importFile') { if (t.files && t.files[0]) importBackup(t.files[0]); t.value = ''; return; }
@@ -1400,6 +1766,10 @@ function exportLines(rows) {
 
   document.getElementById('pclose').addEventListener('click', closePlayer);
   document.getElementById('docclose').addEventListener('click', closeDoc);
+  document.getElementById('dzin').addEventListener('click', () => { docUi.zoom = Math.min(3, docUi.zoom * 1.25); docFit(); });
+  document.getElementById('dzout').addEventListener('click', () => { docUi.zoom = Math.max(0.5, docUi.zoom / 1.25); docFit(); });
+  document.getElementById('dzfit').addEventListener('click', () => { docUi.zoom = 1; docFit(); });
+  window.addEventListener('resize', () => { if (docUi.page) docFit(); });
   document.getElementById('docdl').addEventListener('click', () => { if (docUi.id) openFile(docUi.id, true); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !document.getElementById('docview').hidden) closeDoc(); });
   connect();

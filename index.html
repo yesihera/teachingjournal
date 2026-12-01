@@ -270,6 +270,8 @@ textarea.note { width: 100%; resize: vertical; line-height: 1.55; font-size: 15p
 .wstep b { min-width: 52px; text-align: center; font-family: var(--font-display); }
 .wamt { font-family: var(--font-display); min-width: 100px; text-align: right; }
 .wtotal { margin: 10px 2px; font-weight: 700; }
+.transrow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 2px 0 8px; }
+.transrow .wlab { margin: 0; }
 .wmonth { width: 100%; text-align: left; cursor: pointer; font: inherit; color: var(--ink); display: grid; grid-template-columns: 92px 1fr auto auto; gap: 4px 12px; align-items: center; }
 .wmonth.sel { background: #FFE8F4; border-color: var(--btn-edge); }
 .wmonth .wl { min-width: 0; color: var(--muted); font-weight: 600; overflow-wrap: anywhere; }
@@ -1310,9 +1312,20 @@ function exportLines(rows) {
   function workRates() {
     const s = data.settings.get('work') || {};
     const rate = Number.isFinite(s.rate) ? s.rate : 25000;
-    return { rate, priv: Number.isFinite(s.privateRate) ? s.privateRate : rate, ownPriv: Number.isFinite(s.privateRate) };
+    return { rate, priv: Number.isFinite(s.privateRate) ? s.privateRate : rate, ownPriv: Number.isFinite(s.privateRate), transport: Number(s.transport) > 0 ? Number(s.transport) : 0, spoken: Number(s.spoken) > 0 ? Number(s.spoken) : 0 };
   }
-  const entryPay = (w, R) => (Number(w.hours) || 0) * (Number.isFinite(w.rate) ? w.rate : R.rate);
+  const hoursOf = w => (w.kind === 'transport' || w.kind === 'spoken') ? 0 : (Number(w.hours) || 0);
+  const entryPay = (w, R) => w.kind === 'transport' ? (Number(w.amount) || 0) : w.kind === 'spoken' ? (Number(w.count) || 0) * (Number.isFinite(w.rate) ? w.rate : R.spoken) : (Number(w.hours) || 0) * (Number.isFinite(w.rate) ? w.rate : R.rate);
+  const entryText = w => w.kind === 'transport' ? (w.mult === 2 ? 'Double transport' : 'Transport') : w.kind === 'spoken' ? `${w.label} (${w.count} student${w.count === 1 ? '' : 's'})` : `${w.label} ${fmtH(w.hours)} h`;
+  function setTransport(date, m) {
+    const R = workRates();
+    write('work', 't_' + date, { date, ym: date.slice(0, 7), kind: 'transport', mult: m, amount: m * R.transport, label: m === 2 ? 'Double transport' : 'Transport', created: Date.now() });
+  }
+  function syncTransport(date) {
+    const R = workRates(), tid = 't_' + date, work = [...data.work.values()].filter(w => w.date === date && w.kind !== 'transport');
+    if (!work.length) { if (data.work.has(tid)) write('work', tid, null); return; }
+    if (!data.work.has(tid) && R.transport > 0) setTransport(date, 1);
+  }
   const workOf = ym => [...data.work.values()].filter(w => w.ym === ymKey(ym));
   const lessonHours = c => (c && Number(c.hours) > 0) ? Number(c.hours) : 1;
   const dayLabel = s => fmt(s, { weekday: 'long', day: 'numeric', month: 'long' });
@@ -1322,24 +1335,24 @@ function exportLines(rows) {
   }
   function shiftDay(n) { const d = dateParts(ui.workDate); d.setDate(d.getDate() + n); gotoWorkDate(d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate())); }
   function addWork(o) { const id = o.id || uid('w-'); write('work', id, Object.assign({ ym: o.date.slice(0, 7), created: Date.now() }, o)); }
-  function saveRates(rate, priv) { const o = { rate }; if (priv !== null) o.privateRate = priv; write('settings', 'work', o); }
+  function saveRates(o) { const body = { rate: o.rate }; if (o.priv) body.privateRate = o.priv; if (o.transport) body.transport = o.transport; if (o.spoken) body.spoken = o.spoken; write('settings', 'work', body); }
   function workSummaryText(all, R) {
     const byDay = {}; all.forEach(w => { (byDay[w.date] = byDay[w.date] || []).push(w); });
     const lines = Object.keys(byDay).sort().map(d => {
-      const it = byDay[d], h = it.reduce((a, w) => a + w.hours, 0), pay = it.reduce((a, w) => a + entryPay(w, R), 0);
-      return `${fmt(d, { weekday: 'short', day: 'numeric', month: 'short' })}: ${it.map(w => `${w.label} ${fmtH(w.hours)} h`).join(', ')} = ${fmtH(h)} h, ${fmtRp(pay)}`;
+      const it = byDay[d], h = it.reduce((a, w) => a + hoursOf(w), 0), pay = it.reduce((a, w) => a + entryPay(w, R), 0);
+      return `${fmt(d, { weekday: 'short', day: 'numeric', month: 'short' })}: ${it.map(entryText).join(', ')} = ${fmtH(h)} h, ${fmtRp(pay)}`;
     });
-    const th = all.reduce((a, w) => a + w.hours, 0), tp = all.reduce((a, w) => a + entryPay(w, R), 0);
-    return `Work summary ${monthLabel(ui.ym)}\n` + lines.join('\n') + `\nTotal: ${fmtH(th)} h, ${fmtRp(tp)}`;
+    const th = all.reduce((a, w) => a + hoursOf(w), 0), tp = all.reduce((a, w) => a + entryPay(w, R), 0), sum = k => all.filter(w => w.kind === k).reduce((a, w) => a + entryPay(w, R), 0);
+    return `Work summary ${monthLabel(ui.ym)}\n` + lines.join('\n') + `\nLessons: ${fmtRp(tp - sum('transport') - sum('spoken'))}\nTransport: ${fmtRp(sum('transport'))}\nSpoken tests: ${fmtRp(sum('spoken'))}\nTotal: ${fmtH(th)} h, ${fmtRp(tp)}`;
   }
   function workHTML() {
     const R = workRates(), ymk = ymKey(ui.ym), all = workOf(ui.ym);
     if (!ui.workDate || !ui.workDate.startsWith(ymk)) ui.workDate = todayKey().startsWith(ymk) ? todayKey() : ymk + '-01';
-    const day = ui.workDate, items = all.filter(w => w.date === day).sort((a, b) => (a.created || 0) - (b.created || 0));
-    const totH = all.reduce((a, w) => a + w.hours, 0), totPay = all.reduce((a, w) => a + entryPay(w, R), 0);
-    const privH = all.filter(w => w.kind === 'private').reduce((a, w) => a + w.hours, 0), nDays = new Set(all.map(w => w.date)).size;
+    const day = ui.workDate, items = all.filter(w => w.date === day).sort((a, b) => (a.kind === 'transport') - (b.kind === 'transport') || (a.created || 0) - (b.created || 0));
+    const totH = all.reduce((a, w) => a + hoursOf(w), 0), totPay = all.reduce((a, w) => a + entryPay(w, R), 0), sumK = k => all.filter(w => w.kind === k).reduce((a, w) => a + entryPay(w, R), 0);
+    const privH = all.filter(w => w.kind === 'private').reduce((a, w) => a + w.hours, 0), nDays = new Set(all.map(w => w.date)).size, trPay = sumK('transport'), spPay = sumK('spoken');
     let h = `<div class="bar"><div class="field"><span>Month</span><div class="stepper"><button type="button" data-act="prev" aria-label="Previous month">‹</button><b>${esc(monthLabel(ui.ym))}</b><button type="button" data-act="next" aria-label="Next month">›</button></div></div></div>`;
-    h += `<div class="wsum"><div class="wcard big"><span>Salary this month</span><b>${fmtRp(totPay)}</b></div><div class="wcard"><span>Hours</span><b>${fmtH(totH)}</b></div><div class="wcard"><span>Days worked</span><b>${nDays}</b></div><div class="wcard"><span>Private</span><b>${fmtH(privH)} h</b></div></div>`;
+    h += `<div class="wsum"><div class="wcard big"><span>Salary this month</span><b>${fmtRp(totPay)}</b></div><div class="wcard"><span>Hours</span><b>${fmtH(totH)}</b></div><div class="wcard"><span>Days worked</span><b>${nDays}</b></div><div class="wcard"><span>Private</span><b>${fmtH(privH)} h</b></div><div class="wcard"><span>Transport</span><b>${fmtRp(trPay)}</b></div><div class="wcard"><span>Spoken tests</span><b>${fmtRp(spPay)}</b></div></div>`;
     // day picker
     h += `<div class="section"><h2>Add your teaching</h2><div class="wdate"><button type="button" class="btn ghost small" data-act="wprev" aria-label="Previous day">‹</button>
       <input type="date" id="wDate" value="${esc(day)}" aria-label="Day"><button type="button" class="btn ghost small" data-act="wnext" aria-label="Next day">›</button>
@@ -1352,15 +1365,26 @@ function exportLines(rows) {
     }).join('')}</div>`;
     h += `<p class="muted wlab">Private class${R.ownPriv ? '' : ' (same hourly rate)'}. Choose the hours:</p><div class="privrow"><input type="text" id="privName" data-keep placeholder="Student name (optional)" autocomplete="off">
       ${[0.5, 1, 1.5, 2, 3].map(x => `<button type="button" class="chip priv" data-act="wpriv" data-h="${x}">+ ${fmtH(x)} h</button>`).join('')}</div>
+      <p class="muted wlab">Spoken test (paid per student):</p><div class="otherrow"><select id="wSpClass" data-keep>${cls.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}</select><input type="text" id="wSpCount" data-keep inputmode="numeric" placeholder="Students (blank = whole class)" autocomplete="off"><button type="button" class="btn small" data-act="wspoken">Add</button></div>
+      ${R.spoken ? '' : '<p class="hint">Set the spoken test pay per student under Rates first.</p>'}
       <p class="muted wlab">Something else (meeting, substitute class):</p><div class="otherrow"><input type="text" id="wOtherLabel" data-keep placeholder="What was it?" autocomplete="off"><input type="text" id="wOtherHours" data-keep inputmode="decimal" placeholder="Hours, e.g. 1,5" autocomplete="off"><button type="button" class="btn small" data-act="wother">Add</button></div></div>`;
     // the day's list
     h += `<div class="section"><h2>${esc(fmt(day, { weekday: 'short', day: 'numeric', month: 'short' }))}</h2>`;
+    if (items.some(w => w.kind !== 'transport')) {
+      const tm = data.work.has('t_' + day) ? data.work.get('t_' + day).mult : 0;
+      h += `<div class="transrow"><span class="wlab">Transport pay today</span><div class="seg" role="group" aria-label="Transport pay for this day">${[[0, 'None'], [1, 'Transport'], [2, 'Double']].map(([m, l]) => `<button type="button" class="${tm === m ? 'on' : ''}" data-act="wtrans" data-m="${m}" aria-pressed="${tm === m}">${l}</button>`).join('')}</div></div>`
+        + (R.transport ? (dateParts(day).getDay() === 6 ? '<p class="hint">Saturday: choose Double if you were paid double transport today.</p>' : '') : '<p class="hint">Set your transport pay per day under Rates first.</p>');
+    }
     if (!items.length) h += `<p class="muted">Nothing added for this day yet.</p>`;
     else {
-      h += `<div class="list">${items.map(w => `<div class="lrow wrow"><div class="finfo"><div class="ftitle">${esc(w.label)}</div><div class="fmeta">${fmtRp(Number.isFinite(w.rate) ? w.rate : R.rate)} per hour</div></div>
+      h += `<div class="list">${items.map(w => w.kind === 'transport' ? (w.mult > 0 ? `<div class="lrow wrow"><div class="finfo"><div class="ftitle">${esc(w.label)}</div><div class="fmeta">${w.mult === 2 ? 'Two times the daily transport pay' : 'Daily transport pay'}</div></div><b class="wamt">${fmtRp(entryPay(w, R))}</b></div>` : '')
+        : w.kind === 'spoken' ? `<div class="lrow wrow"><div class="finfo"><div class="ftitle">${esc(w.label)}</div><div class="fmeta">${fmtRp(Number.isFinite(w.rate) ? w.rate : R.spoken)} per student</div></div>
+        <div class="wstep"><button type="button" data-act="wscount" data-w="${esc(w.id)}" data-d="-1" aria-label="One student less">−</button><b>${w.count} st.</b><button type="button" data-act="wscount" data-w="${esc(w.id)}" data-d="1" aria-label="One student more">+</button></div>
+        <b class="wamt">${fmtRp(entryPay(w, R))}</b><button type="button" class="btn ghost small danger" data-act="wdel" data-w="${esc(w.id)}">${armed === 'we:' + w.id ? 'Sure?' : 'Remove'}</button></div>`
+        : `<div class="lrow wrow"><div class="finfo"><div class="ftitle">${esc(w.label)}</div><div class="fmeta">${fmtRp(Number.isFinite(w.rate) ? w.rate : R.rate)} per hour</div></div>
         <div class="wstep"><button type="button" data-act="wstep" data-w="${esc(w.id)}" data-d="-0.5" aria-label="Half an hour less">−</button><b>${fmtH(w.hours)} h</b><button type="button" data-act="wstep" data-w="${esc(w.id)}" data-d="0.5" aria-label="Half an hour more">+</button></div>
         <b class="wamt">${fmtRp(entryPay(w, R))}</b><button type="button" class="btn ghost small danger" data-act="wdel" data-w="${esc(w.id)}">${armed === 'we:' + w.id ? 'Sure?' : 'Remove'}</button></div>`).join('')}</div>
-        <p class="wtotal">This day: <b>${fmtH(items.reduce((a, w) => a + w.hours, 0))} h</b> · <b>${fmtRp(items.reduce((a, w) => a + entryPay(w, R), 0))}</b></p>`;
+        <p class="wtotal">This day: <b>${fmtH(items.reduce((a, w) => a + hoursOf(w), 0))} h</b> · <b>${fmtRp(items.reduce((a, w) => a + entryPay(w, R), 0))}</b></p>`;
     }
     h += '</div>';
     // month overview
@@ -1369,14 +1393,16 @@ function exportLines(rows) {
     if (!all.length) h += `<p class="muted">No work days recorded in this month yet.</p>`;
     else {
       h += `<div class="list">${Object.keys(byDay).sort().map(d => {
-        const it = byDay[d]; return `<button type="button" class="lrow wmonth${d === day ? ' sel' : ''}" data-act="wday" data-d="${d}"><span class="wd">${esc(fmt(d, { weekday: 'short', day: 'numeric', month: 'short' }))}</span><span class="wl">${esc(it.map(w => w.label).join(', '))}</span><span class="wh">${fmtH(it.reduce((a, w) => a + w.hours, 0))} h</span><b class="wamt">${fmtRp(it.reduce((a, w) => a + entryPay(w, R), 0))}</b></button>`;
+        const it = byDay[d]; return `<button type="button" class="lrow wmonth${d === day ? ' sel' : ''}" data-act="wday" data-d="${d}"><span class="wd">${esc(fmt(d, { weekday: 'short', day: 'numeric', month: 'short' }))}</span><span class="wl">${esc(it.map(w => w.label).join(', '))}</span><span class="wh">${fmtH(it.reduce((a, w) => a + hoursOf(w), 0))} h</span><b class="wamt">${fmtRp(it.reduce((a, w) => a + entryPay(w, R), 0))}</b></button>`;
       }).join('')}</div><p class="wtotal">Total: <b>${fmtH(totH)} h</b> · <b>${fmtRp(totPay)}</b></p><button type="button" class="btn ghost small" data-act="wcopy">Copy this month's summary</button>`;
     }
     h += '</div>';
     // settings
     h += `<div class="section"><h2>Rates and lesson length</h2><div class="adder">
       <label class="field"><span>Pay per hour (Rp)</span><input type="text" id="wRate" data-keep inputmode="numeric" value="${esc(String(R.rate).replace(/\B(?=(\d{3})+(?!\d))/g, '.'))}" autocomplete="off"></label>
-      <label class="field"><span>Private class per hour (Rp)</span><input type="text" id="wPrivRate" data-keep inputmode="numeric" placeholder="same as regular" value="${R.ownPriv ? esc(String(R.priv).replace(/\B(?=(\d{3})+(?!\d))/g, '.')) : ''}" autocomplete="off"></label></div>
+      <label class="field"><span>Private class per hour (Rp)</span><input type="text" id="wPrivRate" data-keep inputmode="numeric" placeholder="same as regular" value="${R.ownPriv ? esc(String(R.priv).replace(/\B(?=(\d{3})+(?!\d))/g, '.')) : ''}" autocomplete="off"></label>
+      <label class="field"><span>Transport per day (Rp)</span><input type="text" id="wTransport" data-keep inputmode="numeric" placeholder="e.g. 20.000" value="${R.transport ? esc(String(R.transport).replace(/\B(?=(\d{3})+(?!\d))/g, '.')) : ''}" autocomplete="off"></label>
+      <label class="field"><span>Spoken test per student (Rp)</span><input type="text" id="wSpoken" data-keep inputmode="numeric" placeholder="e.g. 5.000" value="${R.spoken ? esc(String(R.spoken).replace(/\B(?=(\d{3})+(?!\d))/g, '.')) : ''}" autocomplete="off"></label></div>
       <p class="hint">A new rate is used for days you add from now on. Days already recorded keep the rate they were saved with.</p>`;
     if (cls.length) h += `<div class="list">${cls.map(c => `<div class="lrow"><div class="finfo"><div class="ftitle">${esc(c.name)}</div><div class="fmeta">${Number(c.hours) > 0 ? 'Each lesson' : 'Not set yet, counts as 1 h'}</div></div><div class="seg" role="group" aria-label="Lesson length for ${esc(c.name)}">${HOUR_CHOICES.map(x => `<button type="button" class="${lessonHours(c) === x ? 'on' : ''}" data-act="clhours" data-c="${esc(c.id)}" data-h="${x}" aria-pressed="${lessonHours(c) === x}">${fmtH(x)} h</button>`).join('')}</div></div>`).join('')}</div>`;
     return h + '</div>';
@@ -1596,21 +1622,31 @@ function exportLines(rows) {
         const cl = data.classes.get(t.dataset.c); if (!cl) break; const R = workRates(), id = 'w_' + ui.workDate + '_' + cl.id;
         if (data.work.has(id)) write('work', id, null);
         else addWork({ id, date: ui.workDate, kind: 'class', classId: cl.id, label: cl.name, hours: lessonHours(cl), rate: R.rate });
-        break;
+        syncTransport(ui.workDate); break;
       }
       case 'wpriv': {
         const nm = (document.getElementById('privName').value || '').trim(), R = workRates();
         addWork({ date: ui.workDate, kind: 'private', label: nm ? 'Private · ' + nm : 'Private class', hours: Number(t.dataset.h), rate: R.priv });
-        break;
+        syncTransport(ui.workDate); break;
       }
       case 'wother': {
         const lb = (document.getElementById('wOtherLabel').value || '').trim() || 'Other work', hrs = hoursIn(document.getElementById('wOtherHours').value);
         if (!(hrs > 0 && hrs <= 24)) { toast('Type the hours, for example 1,5.'); break; }
         addWork({ date: ui.workDate, kind: 'other', label: lb, hours: Math.round(hrs * 100) / 100, rate: workRates().rate });
-        document.getElementById('wOtherLabel').value = ''; document.getElementById('wOtherHours').value = ''; break;
+        syncTransport(ui.workDate); document.getElementById('wOtherLabel').value = ''; document.getElementById('wOtherHours').value = ''; break;
       }
       case 'wstep': { const w = data.work.get(t.dataset.w); if (!w) break; const hrs = Math.min(24, Math.max(0.5, Math.round((w.hours + Number(t.dataset.d)) * 2) / 2)); write('work', w.id, Object.assign({}, w, { hours: hrs })); break; }
-      case 'wdel': confirmTwice('we:' + t.dataset.w, () => write('work', t.dataset.w, null)); break;
+      case 'wdel': confirmTwice('we:' + t.dataset.w, () => { const w = data.work.get(t.dataset.w); write('work', t.dataset.w, null); if (w) syncTransport(w.date); }); break;
+      case 'wtrans': { const m = Number(t.dataset.m); if (m > 0 && !workRates().transport) { toast('Set your transport pay per day under Rates first.'); break; } setTransport(ui.workDate, m); break; }
+      case 'wspoken': {
+        const R = workRates(), cl = data.classes.get(document.getElementById('wSpClass').value); if (!cl) { toast('Add a class first.'); break; }
+        if (!R.spoken) { toast('Set the spoken test pay per student under Rates first.'); break; }
+        const typed = numIn(document.getElementById('wSpCount').value), n = typed || studentsOf(cl.id).length;
+        if (!(n > 0 && n <= 200)) { toast('Type how many students took the spoken test.'); break; }
+        addWork({ id: 's_' + ui.workDate + '_' + cl.id, date: ui.workDate, kind: 'spoken', classId: cl.id, label: 'Spoken test · ' + cl.name, count: n, rate: R.spoken });
+        document.getElementById('wSpCount').value = ''; syncTransport(ui.workDate); break;
+      }
+      case 'wscount': { const w = data.work.get(t.dataset.w); if (!w) break; write('work', w.id, Object.assign({}, w, { count: Math.min(200, Math.max(1, (Number(w.count) || 1) + Number(t.dataset.d))) })); break; }
       case 'clhours': { const cl = data.classes.get(t.dataset.c); if (cl) write('classes', cl.id, Object.assign({}, cl, { hours: Number(t.dataset.h) })); break; }
       case 'wcopy': copyText(workSummaryText(workOf(ui.ym), workRates()), 'Summary'); break;
       case 'libsel': lib.sel = lib.sel === t.dataset.f ? null : t.dataset.f; lib.edit = null; render(); break;
@@ -1750,10 +1786,10 @@ function exportLines(rows) {
       render(); return;
     }
     if (t.id === 'wDate') { if (t.value) gotoWorkDate(t.value); return; }
-    if (t.id === 'wRate' || t.id === 'wPrivRate') {
-      const R = workRates(), rate = numIn(document.getElementById('wRate').value), pv = numIn(document.getElementById('wPrivRate').value);
+    if (['wRate', 'wPrivRate', 'wTransport', 'wSpoken'].includes(t.id)) {
+      const g = id => numIn(document.getElementById(id).value), rate = g('wRate');
       if (!rate) { toast('Type the pay per hour, for example 25.000.'); render(); return; }
-      saveRates(rate, pv ? pv : null); return;
+      saveRates({ rate, priv: g('wPrivRate'), transport: g('wTransport'), spoken: g('wSpoken') }); return;
     }
     if (t.id === 'libLevel') { lib.level = t.value; render(); return; }
     if (t.id === 'libCat') { lib.cat = t.value; render(); return; }

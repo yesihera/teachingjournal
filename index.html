@@ -322,8 +322,10 @@ textarea.note { width: 100%; resize: vertical; line-height: 1.55; font-size: 15p
 .wtag { display: inline-block; margin: 1px 4px 1px 0; padding: 1px 9px; border-radius: 999px; background: #E7D8FF; border: 1.5px solid var(--edge); font-weight: 700; font-size: 12px; }
 .wtag small { display: inline; }
 .wtag.sp { background: #FFD3E8; } .wtag.tr { background: #FFE3D6; display: none; }
-@media (max-width: 640px) { .c-les, .c-sp, .c-tr { display: none; } .wtag.tr { display: inline-block; } .wtable th, .wtable td { padding: 8px 7px; } }
+@media (max-width: 640px) { .c-les, .c-sp, .c-tr, .c-ph, .c-pp { display: none; } .wtag.tr { display: inline-block; } .wtable th, .wtable td { padding: 8px 7px; } }
 .wtag { border-radius: 10px; line-height: 1.25; }
+.wtable .mpriv { display: none; color: var(--muted); font-weight: 700; white-space: nowrap; }
+@media (max-width: 640px) { .wtable .mpriv { display: block; } }
 @media (max-width: 640px) {
   .wbreak td small { display: block; } .wbreak th { white-space: nowrap; }
   .wdaytbl thead { display: none; }
@@ -1409,13 +1411,13 @@ function exportLines(rows) {
       return `${fmt(d, { weekday: 'short', day: 'numeric', month: 'short' })}: ${it.map(entryText).join(', ')} = ${fmtH(h)} h, ${fmtRp(pay)}`;
     });
     const th = all.reduce((a, w) => a + hoursOf(w), 0), tp = all.reduce((a, w) => a + entryPay(w, R), 0), sum = k => all.filter(w => w.kind === k).reduce((a, w) => a + entryPay(w, R), 0);
-    return `Work summary ${monthLabel(ui.ym)}\n` + lines.join('\n') + `\nLessons: ${fmtRp(tp - sum('transport') - sum('spoken'))}\nTransport: ${fmtRp(sum('transport'))}\nSpoken tests: ${fmtRp(sum('spoken'))}\nTotal: ${fmtH(th)} h, ${fmtRp(tp)}`;
+    return `Work summary ${monthLabel(ui.ym)}\n` + lines.join('\n') + `\nRegular classes: ${fmtH(all.filter(w => w.kind !== 'private').reduce((a, w) => a + hoursOf(w), 0))} h, ${fmtRp(tp - sum('transport') - sum('spoken') - sum('private'))}\nPrivate classes: ${fmtH(all.filter(w => w.kind === 'private').reduce((a, w) => a + hoursOf(w), 0))} h, ${fmtRp(sum('private'))}\nTransport: ${fmtRp(sum('transport'))}\nSpoken tests: ${fmtRp(sum('spoken'))}\nTotal: ${fmtH(th)} h, ${fmtRp(tp)}`;
   }
   function dayStats(items, R) {
-    const s = { hours: 0, lessons: 0, transport: 0, spoken: 0, students: 0 };
+    const s = { hours: 0, lessons: 0, transport: 0, spoken: 0, students: 0, regH: 0, privH: 0, reg: 0, priv: 0 };
     items.forEach(w => {
       const p = entryPay(w, R);
-      if (w.kind === 'transport') s.transport += p; else if (w.kind === 'spoken') { s.spoken += p; s.students += Number(w.count) || 0; } else { s.lessons += p; s.hours += hoursOf(w); }
+      if (w.kind === 'transport') s.transport += p; else if (w.kind === 'spoken') { s.spoken += p; s.students += Number(w.count) || 0; } else { s.lessons += p; s.hours += hoursOf(w); if (w.kind === 'private') { s.privH += hoursOf(w); s.priv += p; } else { s.regH += hoursOf(w); s.reg += p; } }
     });
     s.total = s.lessons + s.transport + s.spoken; return s;
   }
@@ -1431,9 +1433,10 @@ function exportLines(rows) {
     const needHint = msg => `<p class="hint">${msg} <button type="button" class="linkbtn" data-act="wsettings">${ui.wSet ? 'Rates are open below' : 'Open rates'}</button></p>`;
     let h = `<div class="bar"><div class="field"><span>Month</span><div class="stepper"><button type="button" data-act="prev" aria-label="Previous month">‹</button><b>${esc(monthLabel(ui.ym))}</b><button type="button" data-act="next" aria-label="Next month">›</button></div></div></div>`;
     // month summary
-    h += `<div class="wsumcard"><div class="wtot"><span>Salary this month</span><b>${fmtRp(M.total)}</b><small>${nDays} day${nDays === 1 ? '' : 's'} worked · ${fmtH(M.hours)} h</small></div>
+    h += `<div class="wsumcard"><div class="wtot"><span>Salary this month</span><b>${fmtRp(M.total)}</b><small>${nDays} day${nDays === 1 ? '' : 's'} worked · ${fmtH(M.hours)} h in class</small></div>
       <table class="wbreak"><tbody>
-        <tr><th>Lessons</th><td>${fmtH(M.hours)} h${privH ? ` <small>(private ${fmtH(privH)} h)</small>` : ''}</td><td class="r">${fmtRp(M.lessons)}</td></tr>
+        <tr><th>Regular classes</th><td>${fmtH(M.regH)} h</td><td class="r">${fmtRp(M.reg)}</td></tr>
+        <tr><th>Private classes</th><td>${fmtH(M.privH)} h</td><td class="r">${fmtRp(M.priv)}</td></tr>
         <tr><th>Transport</th><td>${trs.length} day${trs.length === 1 ? '' : 's'}${dbl ? ` <small>(${dbl} double)</small>` : ''}</td><td class="r">${fmtRp(M.transport)}</td></tr>
         <tr><th>Spoken tests</th><td>${M.students} student${M.students === 1 ? '' : 's'}</td><td class="r">${fmtRp(M.spoken)}</td></tr>
       </tbody></table></div>`;
@@ -1463,7 +1466,7 @@ function exportLines(rows) {
       const tw = data.work.get('t_' + day), tm = tw ? tw.mult : 0;
       const trRow = hasWork ? `<tr class="trrow"><td><b>Transport</b><small>${R.transport ? fmtRp(R.transport) + ' per day' : 'amount not set yet'}</small></td><td><div class="seg" role="group" aria-label="Transport pay for this day">${[[0, 'None'], [1, 'Normal'], [2, 'Double']].map(([m, l]) => `<button type="button" class="${tm === m ? 'on' : ''}" data-act="wtrans" data-m="${m}" aria-pressed="${tm === m}">${l}</button>`).join('')}</div></td><td class="r">${fmtRp(tw ? entryPay(tw, R) : 0)}</td><td></td></tr>` : '';
       h += `<div class="wscroll"><table class="wtable wdaytbl"><thead><tr><th>Item</th><th>Hours / students</th><th class="r">Pay</th><th class="x"></th></tr></thead><tbody>${rows}${trRow}</tbody>
-        <tfoot><tr><th colspan="2">Day total · ${fmtH(D.hours)} h</th><td class="r">${fmtRp(D.total)}</td><td></td></tr></tfoot></table></div>`;
+        <tfoot><tr><th colspan="2">Day total · ${fmtH(D.regH)} h regular${D.privH ? ' + ' + fmtH(D.privH) + ' h private' : ''}</th><td class="r">${fmtRp(D.total)}</td><td></td></tr></tfoot></table></div>`;
       if (hasWork && !R.transport) h += needHint('Set your transport pay per day under Rates first.');
       else if (hasWork && dateParts(day).getDay() === 6) h += '<p class="hint">Saturday: choose Double if you were paid double transport today.</p>';
     }
@@ -1473,11 +1476,11 @@ function exportLines(rows) {
     const keys = ui.wAll ? Array.from({ length: total }, (_, i) => ymk + '-' + pad(i + 1)) : [...new Set([...Object.keys(byDay), day])].sort();
     h += `<section class="wmon"><div class="wmh"><h2>${esc(monthLabel(ui.ym))} table</h2><button type="button" class="btn ghost small" data-act="wall">${ui.wAll ? 'Worked days only' : 'Show all days'}</button></div>`;
     if (!all.length) h += `<p class="muted wempty">No work days recorded in this month yet.</p>`;
-    h += `<div class="wscroll"><table class="wtable wmonthtbl"><thead><tr><th>Date</th><th>Classes</th><th class="r">Hrs</th><th class="r c-les">Lessons</th><th class="r c-tr">Transport</th><th class="r c-sp">Spoken</th><th class="r">Total</th></tr></thead><tbody>${keys.map(d => {
+    h += `<div class="wscroll"><table class="wtable wmonthtbl"><thead><tr><th>Date</th><th>Classes</th><th class="r">Reg. hrs</th><th class="r c-ph">Priv. hrs</th><th class="r c-les">Regular pay</th><th class="r c-pp">Private pay</th><th class="r c-tr">Transport</th><th class="r c-sp">Spoken</th><th class="r">Total</th></tr></thead><tbody>${keys.map(d => {
       const it = order(byDay[d] || []), S = dayStats(it, R), wk = dateParts(d).getDay(), has = it.length > 0;
       const tags = it.map(w => w.kind === 'transport' ? (w.mult > 0 ? `<span class="wtag tr">${w.mult === 2 ? '2× transport' : 'transport'}</span>` : '') : w.kind === 'spoken' ? `<span class="wtag sp">${esc(w.label.replace('Spoken test · ', 'Spoken: '))} ×${w.count}</span>` : `<span class="wtag">${esc(w.label)} <small>${fmtH(w.hours)} h</small></span>`).join('');
-      return `<tr class="wrowd${d === day ? ' sel' : ''}${wk === 0 || wk === 6 ? ' wkend' : ''}${has ? '' : ' off'}" data-act="wday" data-d="${d}"><td class="wd"><button type="button" class="wdbtn" data-act="wday" data-d="${d}">${esc(fmt(d, { weekday: 'short', day: 'numeric', month: 'short' }))}${d === todayKey() ? ' <i class="tdot" title="Today"></i>' : ''}</button></td><td class="wtags">${tags || '<span class="dash">–</span>'}</td><td class="r">${has && S.hours ? fmtH(S.hours) : '<span class="dash">–</span>'}</td><td class="r c-les">${cell(S.lessons)}</td><td class="r c-tr">${cell(S.transport)}</td><td class="r c-sp">${cell(S.spoken)}</td><td class="r"><b>${has ? fmtRp(S.total) : '<span class="dash">–</span>'}</b></td></tr>`;
-    }).join('')}</tbody><tfoot><tr><th colspan="2">Total</th><td class="r">${fmtH(M.hours)}</td><td class="r c-les">${fmtRp(M.lessons)}</td><td class="r c-tr">${fmtRp(M.transport)}</td><td class="r c-sp">${fmtRp(M.spoken)}</td><td class="r"><b>${fmtRp(M.total)}</b></td></tr></tfoot></table></div>`;
+      return `<tr class="wrowd${d === day ? ' sel' : ''}${wk === 0 || wk === 6 ? ' wkend' : ''}${has ? '' : ' off'}" data-act="wday" data-d="${d}"><td class="wd"><button type="button" class="wdbtn" data-act="wday" data-d="${d}">${esc(fmt(d, { weekday: 'short', day: 'numeric', month: 'short' }))}${d === todayKey() ? ' <i class="tdot" title="Today"></i>' : ''}</button></td><td class="wtags">${tags || '<span class="dash">–</span>'}</td><td class="r">${S.regH ? fmtH(S.regH) : '<span class="dash">–</span>'}${S.privH ? `<small class="mpriv">+${fmtH(S.privH)} private</small>` : ''}</td><td class="r c-ph">${S.privH ? fmtH(S.privH) : '<span class="dash">–</span>'}</td><td class="r c-les">${cell(S.reg)}</td><td class="r c-pp">${cell(S.priv)}</td><td class="r c-tr">${cell(S.transport)}</td><td class="r c-sp">${cell(S.spoken)}</td><td class="r"><b>${has ? fmtRp(S.total) : '<span class="dash">–</span>'}</b></td></tr>`;
+    }).join('')}</tbody><tfoot><tr><th colspan="2">Total</th><td class="r">${fmtH(M.regH)}</td><td class="r c-ph">${fmtH(M.privH)}</td><td class="r c-les">${fmtRp(M.reg)}</td><td class="r c-pp">${fmtRp(M.priv)}</td><td class="r c-tr">${fmtRp(M.transport)}</td><td class="r c-sp">${fmtRp(M.spoken)}</td><td class="r"><b>${fmtRp(M.total)}</b></td></tr></tfoot></table></div>`;
     if (all.length) h += `<button type="button" class="btn ghost small" data-act="wcopy">Copy this month's summary</button>`;
     h += '</section>';
     // rates

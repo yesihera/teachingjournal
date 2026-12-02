@@ -270,6 +270,72 @@ textarea.note { width: 100%; resize: vertical; line-height: 1.55; font-size: 15p
 .wstep b { min-width: 52px; text-align: center; font-family: var(--font-display); }
 .wamt { font-family: var(--font-display); min-width: 100px; text-align: right; }
 .wtotal { margin: 10px 2px; font-weight: 700; }
+
+.wsumcard { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 4px 0 18px; padding: 14px; background: var(--surface); border: 2px solid var(--edge); border-radius: 20px; box-shadow: 4px 4px 0 var(--shadow); }
+@media (min-width: 640px) { .wsumcard { grid-template-columns: 1fr 1.2fr; align-items: center; } }
+.wtot { display: flex; flex-direction: column; gap: 2px; padding: 12px 16px; background: #BDEBD2; border: 2px solid var(--edge); border-radius: 16px; }
+.wtot span { font-weight: 700; color: var(--muted); }
+.wtot b { font: 600 clamp(28px, 7vw, 38px) var(--font-display); }
+.wtot small { font-weight: 700; color: var(--muted); }
+.wbreak { width: 100%; border-collapse: collapse; }
+.wbreak th, .wbreak td { padding: 7px 6px; border-bottom: 1px solid var(--line); text-align: left; font-weight: 700; }
+.wbreak tr:last-child th, .wbreak tr:last-child td { border-bottom: 0; }
+.wbreak th { color: var(--muted); }
+.wbreak td.r, .wtable .r { text-align: right; white-space: nowrap; }
+.wbreak small, .wtable small { display: block; font-weight: 600; color: var(--muted); font-size: 12px; }
+.wbreak td small { display: inline; }
+.wed, .wmon, .wrates { margin: 0 0 22px; }
+.wed { padding: 14px; background: var(--surface); border: 2px solid var(--edge); border-radius: 20px; box-shadow: 4px 4px 0 var(--shadow); }
+.wed .wlab { margin: 12px 0 6px; }
+.wform-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.wform-tabs button { appearance: none; padding: 7px 16px; border: 2px solid var(--edge); border-radius: 999px; background: var(--bg); color: var(--ink); font: 700 14px var(--font-body); cursor: pointer; min-height: 38px; }
+.wform-tabs button.on { background: var(--main); border-color: var(--btn-edge); }
+.wform { margin: 10px 0 2px; padding: 10px; background: var(--bg); border: 2px dashed var(--edge); border-radius: 14px; display: flex; flex-direction: column; gap: 8px; }
+.wform > input { min-width: 0; }
+.wempty { margin: 12px 2px 0; }
+.wmh { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.wmh h2 { margin: 0; }
+.wscroll { overflow-x: auto; margin: 12px 0 8px; border: 2px solid var(--edge); border-radius: 14px; background: var(--surface); }
+.wmon .wscroll { margin-top: 0; }
+.wtable { width: 100%; border-collapse: collapse; font-size: 14px; }
+.wtable th, .wtable td { padding: 8px 10px; text-align: left; vertical-align: middle; border-bottom: 1px solid var(--line); }
+.wtable thead th { background: #FFE3F1; font: 700 12px var(--font-body); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); border-bottom: 2px solid var(--edge); white-space: nowrap; }
+.wtable tbody tr:last-child td { border-bottom: 0; }
+.wtable tfoot th, .wtable tfoot td { background: #BDEBD2; border-top: 2px solid var(--edge); border-bottom: 0; font-weight: 800; }
+.wtable td b { font-weight: 800; }
+.wtable .x { width: 44px; text-align: center; padding-inline: 4px; }
+.wdaytbl td:first-child { min-width: 130px; }
+.trrow, .trrow td { background: #F5F0FF; }
+.xbtn { appearance: none; min-width: 34px; height: 34px; padding: 0 8px; border: 2px solid var(--edge); border-radius: 999px; background: var(--surface); color: var(--ink); font: 800 13px var(--font-body); cursor: pointer; }
+.xbtn.armed { background: #FFB3C7; border-color: var(--st-warn); }
+.linkbtn { appearance: none; border: 0; background: none; padding: 0; font: 800 inherit var(--font-body); color: var(--focus); text-decoration: underline; cursor: pointer; }
+.wmonthtbl tbody tr { cursor: pointer; }
+.wmonthtbl tr.sel td { background: #FFE8F4; }
+.wmonthtbl tr.sel td:first-child { box-shadow: inset 4px 0 0 var(--btn-edge); }
+.wmonthtbl tr.wkend td { background-image: linear-gradient(rgba(157, 176, 255, .12), rgba(157, 176, 255, .12)); }
+.wmonthtbl tr.off td { color: var(--muted); }
+.wmonthtbl .wd { white-space: nowrap; }
+.wdbtn { appearance: none; border: 0; background: none; padding: 0; font: 800 14px var(--font-body); color: var(--ink); cursor: pointer; text-align: left; }
+.tdot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--btn-edge); margin-left: 4px; }
+.dash { color: var(--line2); font-weight: 700; }
+.wmonthtbl .wtags { min-width: 120px; }
+.wtag { display: inline-block; margin: 1px 4px 1px 0; padding: 1px 9px; border-radius: 999px; background: #E7D8FF; border: 1.5px solid var(--edge); font-weight: 700; font-size: 12px; }
+.wtag small { display: inline; }
+.wtag.sp { background: #FFD3E8; } .wtag.tr { background: #FFE3D6; display: none; }
+@media (max-width: 640px) { .c-les, .c-sp, .c-tr { display: none; } .wtag.tr { display: inline-block; } .wtable th, .wtable td { padding: 8px 7px; } }
+.wtag { border-radius: 10px; line-height: 1.25; }
+@media (max-width: 640px) {
+  .wbreak td small { display: block; } .wbreak th { white-space: nowrap; }
+  .wdaytbl thead { display: none; }
+  .wdaytbl tbody tr { display: grid; grid-template-columns: 1fr auto auto; grid-template-areas: "item pay x" "ctl ctl ctl"; align-items: center; padding: 6px 8px 8px; border-bottom: 1px solid var(--line); }
+  .wdaytbl tbody tr:last-child { border-bottom: 0; }
+  .wdaytbl tbody td { border: 0; padding: 2px 4px; }
+  .wdaytbl tbody td:nth-child(1) { grid-area: item; min-width: 0; } .wdaytbl tbody td:nth-child(2) { grid-area: ctl; } .wdaytbl tbody td:nth-child(3) { grid-area: pay; } .wdaytbl tbody td:nth-child(4) { grid-area: x; }
+  .wdaytbl tfoot tr { display: flex; justify-content: space-between; align-items: center; }
+  .wdaytbl tfoot th, .wdaytbl tfoot td { background: none; border: 0; }
+  .wdaytbl tfoot tr { background: #BDEBD2; border-top: 2px solid var(--edge); }
+  .wdaytbl td:empty { display: none; }
+}
 .transrow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 2px 0 8px; }
 .transrow .wlab { margin: 0; }
 .wmonth { width: 100%; text-align: left; cursor: pointer; font: inherit; color: var(--ink); display: grid; grid-template-columns: 92px 1fr auto auto; gap: 4px 12px; align-items: center; }
@@ -1345,67 +1411,87 @@ function exportLines(rows) {
     const th = all.reduce((a, w) => a + hoursOf(w), 0), tp = all.reduce((a, w) => a + entryPay(w, R), 0), sum = k => all.filter(w => w.kind === k).reduce((a, w) => a + entryPay(w, R), 0);
     return `Work summary ${monthLabel(ui.ym)}\n` + lines.join('\n') + `\nLessons: ${fmtRp(tp - sum('transport') - sum('spoken'))}\nTransport: ${fmtRp(sum('transport'))}\nSpoken tests: ${fmtRp(sum('spoken'))}\nTotal: ${fmtH(th)} h, ${fmtRp(tp)}`;
   }
+  function dayStats(items, R) {
+    const s = { hours: 0, lessons: 0, transport: 0, spoken: 0, students: 0 };
+    items.forEach(w => {
+      const p = entryPay(w, R);
+      if (w.kind === 'transport') s.transport += p; else if (w.kind === 'spoken') { s.spoken += p; s.students += Number(w.count) || 0; } else { s.lessons += p; s.hours += hoursOf(w); }
+    });
+    s.total = s.lessons + s.transport + s.spoken; return s;
+  }
+  const cell = v => v ? fmtRp(v) : '<span class="dash">–</span>';
+  const delBtn = w => `<button type="button" class="xbtn${armed === 'we:' + w.id ? ' armed' : ''}" data-act="wdel" data-w="${esc(w.id)}" aria-label="Remove ${esc(w.label)}">${armed === 'we:' + w.id ? 'Sure?' : '✕'}</button>`;
   function workHTML() {
-    const R = workRates(), ymk = ymKey(ui.ym), all = workOf(ui.ym);
+    const R = workRates(), ymk = ymKey(ui.ym), all = workOf(ui.ym), cls = classesSorted();
     if (!ui.workDate || !ui.workDate.startsWith(ymk)) ui.workDate = todayKey().startsWith(ymk) ? todayKey() : ymk + '-01';
-    const day = ui.workDate, items = all.filter(w => w.date === day).sort((a, b) => (a.kind === 'transport') - (b.kind === 'transport') || (a.created || 0) - (b.created || 0));
-    const totH = all.reduce((a, w) => a + hoursOf(w), 0), totPay = all.reduce((a, w) => a + entryPay(w, R), 0), sumK = k => all.filter(w => w.kind === k).reduce((a, w) => a + entryPay(w, R), 0);
-    const privH = all.filter(w => w.kind === 'private').reduce((a, w) => a + w.hours, 0), nDays = new Set(all.map(w => w.date)).size, trPay = sumK('transport'), spPay = sumK('spoken');
+    const day = ui.workDate, byDay = {}; all.forEach(w => { (byDay[w.date] = byDay[w.date] || []).push(w); });
+    const order = it => it.slice().sort((a, b) => (a.kind === 'transport') - (b.kind === 'transport') || (a.created || 0) - (b.created || 0));
+    const M = dayStats(all, R), nDays = Object.keys(byDay).length, privH = all.filter(w => w.kind === 'private').reduce((a, w) => a + w.hours, 0);
+    const trs = all.filter(w => w.kind === 'transport' && w.mult > 0), dbl = trs.filter(w => w.mult === 2).length;
+    const needHint = msg => `<p class="hint">${msg} <button type="button" class="linkbtn" data-act="wsettings">${ui.wSet ? 'Rates are open below' : 'Open rates'}</button></p>`;
     let h = `<div class="bar"><div class="field"><span>Month</span><div class="stepper"><button type="button" data-act="prev" aria-label="Previous month">‹</button><b>${esc(monthLabel(ui.ym))}</b><button type="button" data-act="next" aria-label="Next month">›</button></div></div></div>`;
-    h += `<div class="wsum"><div class="wcard big"><span>Salary this month</span><b>${fmtRp(totPay)}</b></div><div class="wcard"><span>Hours</span><b>${fmtH(totH)}</b></div><div class="wcard"><span>Days worked</span><b>${nDays}</b></div><div class="wcard"><span>Private</span><b>${fmtH(privH)} h</b></div><div class="wcard"><span>Transport</span><b>${fmtRp(trPay)}</b></div><div class="wcard"><span>Spoken tests</span><b>${fmtRp(spPay)}</b></div></div>`;
-    // day picker
-    h += `<div class="section"><h2>Add your teaching</h2><div class="wdate"><button type="button" class="btn ghost small" data-act="wprev" aria-label="Previous day">‹</button>
+    // month summary
+    h += `<div class="wsumcard"><div class="wtot"><span>Salary this month</span><b>${fmtRp(M.total)}</b><small>${nDays} day${nDays === 1 ? '' : 's'} worked · ${fmtH(M.hours)} h</small></div>
+      <table class="wbreak"><tbody>
+        <tr><th>Lessons</th><td>${fmtH(M.hours)} h${privH ? ` <small>(private ${fmtH(privH)} h)</small>` : ''}</td><td class="r">${fmtRp(M.lessons)}</td></tr>
+        <tr><th>Transport</th><td>${trs.length} day${trs.length === 1 ? '' : 's'}${dbl ? ` <small>(${dbl} double)</small>` : ''}</td><td class="r">${fmtRp(M.transport)}</td></tr>
+        <tr><th>Spoken tests</th><td>${M.students} student${M.students === 1 ? '' : 's'}</td><td class="r">${fmtRp(M.spoken)}</td></tr>
+      </tbody></table></div>`;
+    // day editor
+    const items = order(byDay[day] || []), hasWork = items.some(w => w.kind !== 'transport'), D = dayStats(items, R);
+    h += `<section class="wed"><div class="wdate"><button type="button" class="btn ghost small" data-act="wprev" aria-label="Previous day">‹</button>
       <input type="date" id="wDate" value="${esc(day)}" aria-label="Day"><button type="button" class="btn ghost small" data-act="wnext" aria-label="Next day">›</button>
       <button type="button" class="btn ghost small" data-act="wtoday">Today</button></div>
-      <p class="wday-title">${esc(dayLabel(day))}</p>`;
-    const cls = classesSorted();
-    if (cls.length) h += `<p class="muted wlab">Tap the classes you taught. Tap again to take it off.</p><div class="chips">${cls.map(c => {
+      <h2 class="wday-title">${esc(dayLabel(day))}</h2>`;
+    if (cls.length) h += `<p class="wlab">Tick the classes you taught</p><div class="chips">${cls.map(c => {
       const on = data.work.has('w_' + day + '_' + c.id);
       return `<button type="button" class="chip${on ? ' on' : ''}" style="--k:var(--cc${classColor(c)})" data-act="wclass" data-c="${esc(c.id)}" aria-pressed="${on}"><span class="chk">${on ? '✓' : '+'}</span>${esc(c.name)} <small>${fmtH(lessonHours(c))} h</small></button>`;
     }).join('')}</div>`;
-    h += `<p class="muted wlab">Private class${R.ownPriv ? '' : ' (same hourly rate)'}. Choose the hours:</p><div class="privrow"><input type="text" id="privName" data-keep placeholder="Student name (optional)" autocomplete="off">
-      ${[0.5, 1, 1.5, 2, 3].map(x => `<button type="button" class="chip priv" data-act="wpriv" data-h="${x}">+ ${fmtH(x)} h</button>`).join('')}</div>
-      <p class="muted wlab">Spoken test (paid per student):</p><div class="otherrow"><select id="wSpClass" data-keep>${cls.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}</select><input type="text" id="wSpCount" data-keep inputmode="numeric" placeholder="Students (blank = whole class)" autocomplete="off"><button type="button" class="btn small" data-act="wspoken">Add</button></div>
-      ${R.spoken ? '' : '<p class="hint">Set the spoken test pay per student under Rates first.</p>'}
-      <p class="muted wlab">Something else (meeting, substitute class):</p><div class="otherrow"><input type="text" id="wOtherLabel" data-keep placeholder="What was it?" autocomplete="off"><input type="text" id="wOtherHours" data-keep inputmode="decimal" placeholder="Hours, e.g. 1,5" autocomplete="off"><button type="button" class="btn small" data-act="wother">Add</button></div></div>`;
-    // the day's list
-    h += `<div class="section"><h2>${esc(fmt(day, { weekday: 'short', day: 'numeric', month: 'short' }))}</h2>`;
-    if (items.some(w => w.kind !== 'transport')) {
-      const tm = data.work.has('t_' + day) ? data.work.get('t_' + day).mult : 0;
-      h += `<div class="transrow"><span class="wlab">Transport pay today</span><div class="seg" role="group" aria-label="Transport pay for this day">${[[0, 'None'], [1, 'Transport'], [2, 'Double']].map(([m, l]) => `<button type="button" class="${tm === m ? 'on' : ''}" data-act="wtrans" data-m="${m}" aria-pressed="${tm === m}">${l}</button>`).join('')}</div></div>`
-        + (R.transport ? (dateParts(day).getDay() === 6 ? '<p class="hint">Saturday: choose Double if you were paid double transport today.</p>' : '') : '<p class="hint">Set your transport pay per day under Rates first.</p>');
-    }
-    if (!items.length) h += `<p class="muted">Nothing added for this day yet.</p>`;
+    else h += `<p class="hint">Add your classes in the "Classes and students" tab to tick them here.</p>`;
+    h += `<p class="wlab">Or add</p><div class="wform-tabs" role="group" aria-label="Add something else">${[['private', 'Private class'], ['spoken', 'Spoken test'], ['other', 'Other']].map(([k, l]) => `<button type="button" class="${ui.wForm === k ? 'on' : ''}" data-act="wform" data-k="${k}" aria-pressed="${ui.wForm === k}">${l}</button>`).join('')}</div>`;
+    if (ui.wForm === 'private') h += `<div class="wform"><input type="text" id="privName" data-keep placeholder="Student name (optional)" autocomplete="off"><div class="chips">${[0.5, 1, 1.5, 2, 3].map(x => `<button type="button" class="chip priv" data-act="wpriv" data-h="${x}">+ ${fmtH(x)} h</button>`).join('')}</div>${R.ownPriv ? '' : '<p class="hint">Uses the same pay per hour as your classes.</p>'}</div>`;
+    if (ui.wForm === 'spoken') h += `<div class="wform"><div class="otherrow"><select id="wSpClass" data-keep>${cls.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}</select><input type="text" id="wSpCount" data-keep inputmode="numeric" placeholder="Students (blank = whole class)" autocomplete="off"><button type="button" class="btn small" data-act="wspoken">Add</button></div>${R.spoken ? '' : needHint('Set the spoken test pay per student first.')}</div>`;
+    if (ui.wForm === 'other') h += `<div class="wform"><div class="otherrow"><input type="text" id="wOtherLabel" data-keep placeholder="What was it?" autocomplete="off"><input type="text" id="wOtherHours" data-keep inputmode="decimal" placeholder="Hours, e.g. 1,5" autocomplete="off"><button type="button" class="btn small" data-act="wother">Add</button></div></div>`;
+    // the day as a table
+    if (!items.length) h += `<p class="muted wempty">Nothing for this day yet. Tick a class above.</p>`;
     else {
-      h += `<div class="list">${items.map(w => w.kind === 'transport' ? (w.mult > 0 ? `<div class="lrow wrow"><div class="finfo"><div class="ftitle">${esc(w.label)}</div><div class="fmeta">${w.mult === 2 ? 'Two times the daily transport pay' : 'Daily transport pay'}</div></div><b class="wamt">${fmtRp(entryPay(w, R))}</b></div>` : '')
-        : w.kind === 'spoken' ? `<div class="lrow wrow"><div class="finfo"><div class="ftitle">${esc(w.label)}</div><div class="fmeta">${fmtRp(Number.isFinite(w.rate) ? w.rate : R.spoken)} per student</div></div>
-        <div class="wstep"><button type="button" data-act="wscount" data-w="${esc(w.id)}" data-d="-1" aria-label="One student less">−</button><b>${w.count} st.</b><button type="button" data-act="wscount" data-w="${esc(w.id)}" data-d="1" aria-label="One student more">+</button></div>
-        <b class="wamt">${fmtRp(entryPay(w, R))}</b><button type="button" class="btn ghost small danger" data-act="wdel" data-w="${esc(w.id)}">${armed === 'we:' + w.id ? 'Sure?' : 'Remove'}</button></div>`
-        : `<div class="lrow wrow"><div class="finfo"><div class="ftitle">${esc(w.label)}</div><div class="fmeta">${fmtRp(Number.isFinite(w.rate) ? w.rate : R.rate)} per hour</div></div>
-        <div class="wstep"><button type="button" data-act="wstep" data-w="${esc(w.id)}" data-d="-0.5" aria-label="Half an hour less">−</button><b>${fmtH(w.hours)} h</b><button type="button" data-act="wstep" data-w="${esc(w.id)}" data-d="0.5" aria-label="Half an hour more">+</button></div>
-        <b class="wamt">${fmtRp(entryPay(w, R))}</b><button type="button" class="btn ghost small danger" data-act="wdel" data-w="${esc(w.id)}">${armed === 'we:' + w.id ? 'Sure?' : 'Remove'}</button></div>`).join('')}</div>
-        <p class="wtotal">This day: <b>${fmtH(items.reduce((a, w) => a + hoursOf(w), 0))} h</b> · <b>${fmtRp(items.reduce((a, w) => a + entryPay(w, R), 0))}</b></p>`;
+      const rows = items.map(w => {
+        if (w.kind === 'transport') return '';
+        if (w.kind === 'spoken') return `<tr><td><b>${esc(w.label)}</b><small>${fmtRp(Number.isFinite(w.rate) ? w.rate : R.spoken)} per student</small></td><td><div class="wstep"><button type="button" data-act="wscount" data-w="${esc(w.id)}" data-d="-1" aria-label="One student less">−</button><b>${w.count} st.</b><button type="button" data-act="wscount" data-w="${esc(w.id)}" data-d="1" aria-label="One student more">+</button></div></td><td class="r">${fmtRp(entryPay(w, R))}</td><td class="x">${delBtn(w)}</td></tr>`;
+        return `<tr><td><b>${esc(w.label)}</b><small>${fmtRp(Number.isFinite(w.rate) ? w.rate : R.rate)} per hour</small></td><td><div class="wstep"><button type="button" data-act="wstep" data-w="${esc(w.id)}" data-d="-0.5" aria-label="Half an hour less">−</button><b>${fmtH(w.hours)} h</b><button type="button" data-act="wstep" data-w="${esc(w.id)}" data-d="0.5" aria-label="Half an hour more">+</button></div></td><td class="r">${fmtRp(entryPay(w, R))}</td><td class="x">${delBtn(w)}</td></tr>`;
+      }).join('');
+      const tw = data.work.get('t_' + day), tm = tw ? tw.mult : 0;
+      const trRow = hasWork ? `<tr class="trrow"><td><b>Transport</b><small>${R.transport ? fmtRp(R.transport) + ' per day' : 'amount not set yet'}</small></td><td><div class="seg" role="group" aria-label="Transport pay for this day">${[[0, 'None'], [1, 'Normal'], [2, 'Double']].map(([m, l]) => `<button type="button" class="${tm === m ? 'on' : ''}" data-act="wtrans" data-m="${m}" aria-pressed="${tm === m}">${l}</button>`).join('')}</div></td><td class="r">${fmtRp(tw ? entryPay(tw, R) : 0)}</td><td></td></tr>` : '';
+      h += `<div class="wscroll"><table class="wtable wdaytbl"><thead><tr><th>Item</th><th>Hours / students</th><th class="r">Pay</th><th class="x"></th></tr></thead><tbody>${rows}${trRow}</tbody>
+        <tfoot><tr><th colspan="2">Day total · ${fmtH(D.hours)} h</th><td class="r">${fmtRp(D.total)}</td><td></td></tr></tfoot></table></div>`;
+      if (hasWork && !R.transport) h += needHint('Set your transport pay per day under Rates first.');
+      else if (hasWork && dateParts(day).getDay() === 6) h += '<p class="hint">Saturday: choose Double if you were paid double transport today.</p>';
     }
-    h += '</div>';
-    // month overview
-    const byDay = {}; all.forEach(w => { (byDay[w.date] = byDay[w.date] || []).push(w); });
-    h += `<div class="section"><h2>${esc(monthLabel(ui.ym))}</h2>`;
-    if (!all.length) h += `<p class="muted">No work days recorded in this month yet.</p>`;
-    else {
-      h += `<div class="list">${Object.keys(byDay).sort().map(d => {
-        const it = byDay[d]; return `<button type="button" class="lrow wmonth${d === day ? ' sel' : ''}" data-act="wday" data-d="${d}"><span class="wd">${esc(fmt(d, { weekday: 'short', day: 'numeric', month: 'short' }))}</span><span class="wl">${esc(it.map(w => w.label).join(', '))}</span><span class="wh">${fmtH(it.reduce((a, w) => a + hoursOf(w), 0))} h</span><b class="wamt">${fmtRp(it.reduce((a, w) => a + entryPay(w, R), 0))}</b></button>`;
-      }).join('')}</div><p class="wtotal">Total: <b>${fmtH(totH)} h</b> · <b>${fmtRp(totPay)}</b></p><button type="button" class="btn ghost small" data-act="wcopy">Copy this month's summary</button>`;
+    h += '</section>';
+    // the month as a table
+    const total = new Date(ui.ym.y, ui.ym.m + 1, 0).getDate();
+    const keys = ui.wAll ? Array.from({ length: total }, (_, i) => ymk + '-' + pad(i + 1)) : [...new Set([...Object.keys(byDay), day])].sort();
+    h += `<section class="wmon"><div class="wmh"><h2>${esc(monthLabel(ui.ym))} table</h2><button type="button" class="btn ghost small" data-act="wall">${ui.wAll ? 'Worked days only' : 'Show all days'}</button></div>`;
+    if (!all.length) h += `<p class="muted wempty">No work days recorded in this month yet.</p>`;
+    h += `<div class="wscroll"><table class="wtable wmonthtbl"><thead><tr><th>Date</th><th>Classes</th><th class="r">Hrs</th><th class="r c-les">Lessons</th><th class="r c-tr">Transport</th><th class="r c-sp">Spoken</th><th class="r">Total</th></tr></thead><tbody>${keys.map(d => {
+      const it = order(byDay[d] || []), S = dayStats(it, R), wk = dateParts(d).getDay(), has = it.length > 0;
+      const tags = it.map(w => w.kind === 'transport' ? (w.mult > 0 ? `<span class="wtag tr">${w.mult === 2 ? '2× transport' : 'transport'}</span>` : '') : w.kind === 'spoken' ? `<span class="wtag sp">${esc(w.label.replace('Spoken test · ', 'Spoken: '))} ×${w.count}</span>` : `<span class="wtag">${esc(w.label)} <small>${fmtH(w.hours)} h</small></span>`).join('');
+      return `<tr class="wrowd${d === day ? ' sel' : ''}${wk === 0 || wk === 6 ? ' wkend' : ''}${has ? '' : ' off'}" data-act="wday" data-d="${d}"><td class="wd"><button type="button" class="wdbtn" data-act="wday" data-d="${d}">${esc(fmt(d, { weekday: 'short', day: 'numeric', month: 'short' }))}${d === todayKey() ? ' <i class="tdot" title="Today"></i>' : ''}</button></td><td class="wtags">${tags || '<span class="dash">–</span>'}</td><td class="r">${has && S.hours ? fmtH(S.hours) : '<span class="dash">–</span>'}</td><td class="r c-les">${cell(S.lessons)}</td><td class="r c-tr">${cell(S.transport)}</td><td class="r c-sp">${cell(S.spoken)}</td><td class="r"><b>${has ? fmtRp(S.total) : '<span class="dash">–</span>'}</b></td></tr>`;
+    }).join('')}</tbody><tfoot><tr><th colspan="2">Total</th><td class="r">${fmtH(M.hours)}</td><td class="r c-les">${fmtRp(M.lessons)}</td><td class="r c-tr">${fmtRp(M.transport)}</td><td class="r c-sp">${fmtRp(M.spoken)}</td><td class="r"><b>${fmtRp(M.total)}</b></td></tr></tfoot></table></div>`;
+    if (all.length) h += `<button type="button" class="btn ghost small" data-act="wcopy">Copy this month's summary</button>`;
+    h += '</section>';
+    // rates
+    h += `<section class="wrates"><button type="button" class="btn ghost small" data-act="wsettings" aria-expanded="${!!ui.wSet}">${ui.wSet ? 'Hide rates and lesson length' : 'Rates and lesson length'}</button>`;
+    if (ui.wSet) {
+      const dots = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      h += `<div class="adder"><label class="field"><span>Pay per hour (Rp)</span><input type="text" id="wRate" data-keep inputmode="numeric" value="${esc(dots(R.rate))}" autocomplete="off"></label>
+        <label class="field"><span>Private class per hour (Rp)</span><input type="text" id="wPrivRate" data-keep inputmode="numeric" placeholder="same as regular" value="${R.ownPriv ? esc(dots(R.priv)) : ''}" autocomplete="off"></label>
+        <label class="field"><span>Transport per day (Rp)</span><input type="text" id="wTransport" data-keep inputmode="numeric" placeholder="e.g. 20.000" value="${R.transport ? esc(dots(R.transport)) : ''}" autocomplete="off"></label>
+        <label class="field"><span>Spoken test per student (Rp)</span><input type="text" id="wSpoken" data-keep inputmode="numeric" placeholder="e.g. 5.000" value="${R.spoken ? esc(dots(R.spoken)) : ''}" autocomplete="off"></label></div>
+        <p class="hint">A new rate is used for days you add from now on. Days already recorded keep the rate they were saved with.</p>`;
+      if (cls.length) h += `<div class="wscroll"><table class="wtable"><thead><tr><th>Class</th><th>Length of each lesson</th></tr></thead><tbody>${cls.map(c => `<tr><td><b>${esc(c.name)}</b>${Number(c.hours) > 0 ? '' : '<small>not set yet, counts as 1 h</small>'}</td><td><div class="seg" role="group" aria-label="Lesson length for ${esc(c.name)}">${HOUR_CHOICES.map(x => `<button type="button" class="${lessonHours(c) === x ? 'on' : ''}" data-act="clhours" data-c="${esc(c.id)}" data-h="${x}" aria-pressed="${lessonHours(c) === x}">${fmtH(x)} h</button>`).join('')}</div></td></tr>`).join('')}</tbody></table></div>`;
     }
-    h += '</div>';
-    // settings
-    h += `<div class="section"><h2>Rates and lesson length</h2><div class="adder">
-      <label class="field"><span>Pay per hour (Rp)</span><input type="text" id="wRate" data-keep inputmode="numeric" value="${esc(String(R.rate).replace(/\B(?=(\d{3})+(?!\d))/g, '.'))}" autocomplete="off"></label>
-      <label class="field"><span>Private class per hour (Rp)</span><input type="text" id="wPrivRate" data-keep inputmode="numeric" placeholder="same as regular" value="${R.ownPriv ? esc(String(R.priv).replace(/\B(?=(\d{3})+(?!\d))/g, '.')) : ''}" autocomplete="off"></label>
-      <label class="field"><span>Transport per day (Rp)</span><input type="text" id="wTransport" data-keep inputmode="numeric" placeholder="e.g. 20.000" value="${R.transport ? esc(String(R.transport).replace(/\B(?=(\d{3})+(?!\d))/g, '.')) : ''}" autocomplete="off"></label>
-      <label class="field"><span>Spoken test per student (Rp)</span><input type="text" id="wSpoken" data-keep inputmode="numeric" placeholder="e.g. 5.000" value="${R.spoken ? esc(String(R.spoken).replace(/\B(?=(\d{3})+(?!\d))/g, '.')) : ''}" autocomplete="off"></label></div>
-      <p class="hint">A new rate is used for days you add from now on. Days already recorded keep the rate they were saved with.</p>`;
-    if (cls.length) h += `<div class="list">${cls.map(c => `<div class="lrow"><div class="finfo"><div class="ftitle">${esc(c.name)}</div><div class="fmeta">${Number(c.hours) > 0 ? 'Each lesson' : 'Not set yet, counts as 1 h'}</div></div><div class="seg" role="group" aria-label="Lesson length for ${esc(c.name)}">${HOUR_CHOICES.map(x => `<button type="button" class="${lessonHours(c) === x ? 'on' : ''}" data-act="clhours" data-c="${esc(c.id)}" data-h="${x}" aria-pressed="${lessonHours(c) === x}">${fmtH(x)} h</button>`).join('')}</div></div>`).join('')}</div>`;
-    return h + '</div>';
+    return h + '</section>';
   }
   function primaryOf(f) {
     const kind = f.kind || kindOf(f.name, f.mime);
@@ -1614,6 +1700,9 @@ function exportLines(rows) {
   function act(name, t) {
     const c = ensureClass();
     switch (name) {
+      case 'wform': ui.wForm = ui.wForm === t.dataset.k ? null : t.dataset.k; render(); break;
+      case 'wsettings': ui.wSet = !ui.wSet; render(); break;
+      case 'wall': ui.wAll = !ui.wAll; render(); break;
       case 'wprev': shiftDay(-1); break;
       case 'wnext': shiftDay(1); break;
       case 'wtoday': gotoWorkDate(todayKey()); break;
@@ -1637,10 +1726,10 @@ function exportLines(rows) {
       }
       case 'wstep': { const w = data.work.get(t.dataset.w); if (!w) break; const hrs = Math.min(24, Math.max(0.5, Math.round((w.hours + Number(t.dataset.d)) * 2) / 2)); write('work', w.id, Object.assign({}, w, { hours: hrs })); break; }
       case 'wdel': confirmTwice('we:' + t.dataset.w, () => { const w = data.work.get(t.dataset.w); write('work', t.dataset.w, null); if (w) syncTransport(w.date); }); break;
-      case 'wtrans': { const m = Number(t.dataset.m); if (m > 0 && !workRates().transport) { toast('Set your transport pay per day under Rates first.'); break; } setTransport(ui.workDate, m); break; }
+      case 'wtrans': { const m = Number(t.dataset.m); if (m > 0 && !workRates().transport) { toast('Set your transport pay per day under Rates first.'); ui.wSet = true; render(); break; } setTransport(ui.workDate, m); break; }
       case 'wspoken': {
         const R = workRates(), cl = data.classes.get(document.getElementById('wSpClass').value); if (!cl) { toast('Add a class first.'); break; }
-        if (!R.spoken) { toast('Set the spoken test pay per student under Rates first.'); break; }
+        if (!R.spoken) { toast('Set the spoken test pay per student under Rates first.'); ui.wSet = true; render(); break; }
         const typed = numIn(document.getElementById('wSpCount').value), n = typed || studentsOf(cl.id).length;
         if (!(n > 0 && n <= 200)) { toast('Type how many students took the spoken test.'); break; }
         addWork({ id: 's_' + ui.workDate + '_' + cl.id, date: ui.workDate, kind: 'spoken', classId: cl.id, label: 'Spoken test · ' + cl.name, count: n, rate: R.spoken });

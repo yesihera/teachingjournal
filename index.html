@@ -5,8 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ms Yesi's Teaching Journal</title>
 <meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23FF9FD1'/%3E%3Cpath d='M16 25s-8-4.8-8-10.4C8 11.600 10 10 12.200 10c1.600 0 2.900.9 3.800 2.200C16.900 10.900 18.200 10 19.800 10 22 10 24 11.600 24 14.600 24 20.200 16 25 16 25z' fill='%234B2A5C'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Arimo:ital,wght@0,400;0,700;1,400;1,700&family=Tinos:ital,wght@0,400;0,700;1,400;1,700&family=Cousine:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Nunito:wght@300;400;500;600;700&family=Comfortaa:wght@400;500;600&family=Great+Vibes&family=Arimo:ital,wght@0,400;0,700;1,400;1,700&family=Tinos:ital,wght@0,400;0,700;1,400;1,700&family=Cousine:wght@400;700&display=swap">
 <style>
 /* Layout: soft pink-and-lilac school register. Pastel fills with thin orchid outlines and gentle pink offset shadows;
    each class has its own pastel color (grid header, labels); scores sit on mint, butter, peach or rose by band.
@@ -43,7 +48,9 @@
   --cc1: #FFB5DA;
   --cc2: #EFAAEA;
   --cc3: #FFCDBB;
-  --font-display: 'Fredoka', 'Nunito', system-ui, sans-serif;
+  --font-title: 'Great Vibes', 'Brush Script MT', cursive;
+  --font-display: 'Quicksand', 'Nunito', system-ui, sans-serif;
+  --font-sub: 'Comfortaa', 'Quicksand', system-ui, sans-serif;
   --font-body: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 * { box-sizing: border-box; }
@@ -63,17 +70,17 @@ body {
 button, input, select, textarea { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 h1, h2 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
-h1 { font-size: 38px; line-height: 1.15; font-weight: 700; }
-h2 { font-size: 23px; font-weight: 600; }
+h1 { font-size: 38px; line-height: 1.15; font-weight: 600; }
+h2 { font-size: 23px; font-weight: 500; }
 p { margin: 0; }
 .muted { color: var(--muted); }
 
 .top { position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 16px; }
 .hl { display: inline-block; background: var(--main); color: var(--on-main); border: 2px solid var(--btn-edge); border-radius: 14px;
   padding: 0 12px 2px; box-shadow: 3px 3px 0 var(--shadow); transform: rotate(-2deg); }
-.lede { color: var(--muted); margin-top: 10px; font-weight: 600; }
+.lede { color: var(--muted); margin-top: 10px; font-weight: 500; }
 .topright { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; position: relative; z-index: 1; }
-.sync { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--ink); background: var(--surface);
+.sync { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--ink); background: var(--surface);
   border: 2px solid var(--edge); border-radius: 999px; padding: 3px 12px; box-shadow: 2px 2px 0 var(--shadow); }
 .sync .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--st-wait); }
 .sync[data-s="ok"] .dot { background: var(--st-ok); }
@@ -89,34 +96,34 @@ p { margin: 0; }
 @keyframes float { from { transform: translateY(0) rotate(0deg); } to { transform: translateY(-8px) rotate(10deg); } }
 
 .banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-top: 18px; padding: 12px 16px;
-  background: var(--fill-yellow); color: var(--on); font-weight: 700; border: 2px solid var(--edge); border-radius: 18px; box-shadow: 4px 4px 0 var(--shadow); }
+  background: var(--fill-yellow); color: var(--on); font-weight: 600; border: 2px solid var(--edge); border-radius: 18px; box-shadow: 4px 4px 0 var(--shadow); }
 
 .tabs { display: flex; align-items: flex-end; gap: 6px; margin-top: 22px; overflow-x: auto; overflow-y: hidden; padding: 10px 8px 0; border-bottom: 3px solid var(--btn-edge); }
 .tab { position: relative; flex: none; background: var(--surface); color: var(--muted); border: 2px solid var(--edge); border-top: 7px solid var(--tabc, var(--edge)); border-bottom: 0;
-  border-radius: 5px 5px 0 0; padding: 7px 20px 8px; margin-bottom: 0; font: 600 16px var(--font-display); cursor: pointer; white-space: nowrap;
+  border-radius: 5px 5px 0 0; padding: 7px 20px 8px; margin-bottom: 0; font: 500 16px var(--font-display); cursor: pointer; white-space: nowrap;
   box-shadow: 3px 0 0 var(--shadow); transition: transform .15s, background-color .15s, color .15s; }
 .tab:hover { transform: translateY(-3px); color: var(--ink); background: var(--row-hover); }
-.tab[aria-selected="true"] { background: var(--tabc); color: var(--on); border-color: var(--btn-edge); border-top-color: var(--btn-edge); padding-bottom: 12px; margin-bottom: -3px; transform: none; font-weight: 700; z-index: 1; }
+.tab[aria-selected="true"] { background: var(--tabc); color: var(--on); border-color: var(--btn-edge); border-top-color: var(--btn-edge); padding-bottom: 12px; margin-bottom: -3px; transform: none; font-weight: 600; z-index: 1; }
 .tab[aria-selected="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 3px; background: var(--tabc); }
-.tab[data-t="attendance"] { --tabc: var(--cc1); }
-.tab[data-t="scores"] { --tabc: var(--cc0); }
-.tab[data-t="setup"] { --tabc: var(--cc3); }
-.tab[data-t="library"] { --tabc: var(--cc2); }
-.tab[data-t="work"] { --tabc: var(--fill-green); }
+.tab[data-t="attendance"], .ditem[data-t="attendance"] { --tabc: var(--cc1); }
+.tab[data-t="scores"], .ditem[data-t="scores"] { --tabc: var(--cc0); }
+.tab[data-t="setup"], .ditem[data-t="setup"] { --tabc: var(--cc3); }
+.tab[data-t="library"], .ditem[data-t="library"] { --tabc: var(--cc2); }
+.tab[data-t="work"], .ditem[data-t="work"] { --tabc: var(--fill-green); }
 
 .bar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; padding: 8px 0 14px; }
 .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.field > span { font-size: 13px; font-weight: 700; color: var(--muted); }
+.field > span { font-size: 13px; font-weight: 600; color: var(--muted); }
 .grow { flex: 1 1 200px; }
 select, input[type="text"], input[type="date"], input[type="email"], input[type="password"], textarea, input:not([type]) {
-  background: var(--surface); border: 2px solid var(--line2); border-radius: 14px; padding: 8px 12px; min-height: 42px; max-width: 100%; font-weight: 600;
+  background: var(--surface); border: 2px solid var(--line2); border-radius: 14px; padding: 8px 12px; min-height: 42px; max-width: 100%; font-weight: 500;
   transition: border-color .15s, box-shadow .15s;
 }
 select:hover, input:hover, textarea:hover { border-color: var(--muted); }
 select:focus, input:focus, textarea:focus { border-color: var(--btn-edge); box-shadow: 3px 3px 0 var(--k, var(--cc1)); outline: none; }
 select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .btn { background: var(--main); color: var(--on-main); border: 2px solid var(--btn-edge); border-radius: 14px; padding: 8px 18px; min-height: 42px;
-  font: 700 15px var(--font-body); box-shadow: 3px 3px 0 var(--shadow); cursor: pointer; transition: transform .12s, box-shadow .12s; display: inline-flex; align-items: center; justify-content: center; }
+  font: 600 15px var(--font-body); box-shadow: 3px 3px 0 var(--shadow); cursor: pointer; transition: transform .12s, box-shadow .12s; display: inline-flex; align-items: center; justify-content: center; }
 .btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--shadow); }
 .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--shadow); }
 .btn.ghost { background: var(--surface); color: var(--ink); border-color: var(--edge); }
@@ -124,17 +131,17 @@ select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px
 .btn.danger { color: var(--danger-ink); }
 .btn[disabled] { opacity: .5; cursor: default; transform: none; box-shadow: 3px 3px 0 var(--shadow); }
 .stepper { display: inline-flex; align-items: center; background: var(--surface); border: 2px solid var(--edge); border-radius: 14px; box-shadow: 3px 3px 0 var(--shadow); }
-.stepper button { background: none; border: 0; width: 40px; height: 38px; cursor: pointer; font-size: 22px; font-weight: 700; color: var(--ink); border-radius: 12px; transition: background-color .15s; }
+.stepper button { background: none; border: 0; width: 40px; height: 38px; cursor: pointer; font-size: 22px; font-weight: 600; color: var(--ink); border-radius: 12px; transition: background-color .15s; }
 .stepper button:hover { background: var(--k, var(--cc1)); color: var(--on); }
-.stepper b { font-family: var(--font-display); font-weight: 600; min-width: 156px; text-align: center; font-size: 17px; }
+.stepper b { font-family: var(--font-display); font-weight: 500; min-width: 156px; text-align: center; font-size: 17px; }
 
 .view.rise { animation: rise .28s ease-out; }
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
 .adder { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 12px; padding: 14px 16px; margin-bottom: 16px;
   background: var(--surface); border: 2px dashed var(--line2); border-radius: 20px; }
-.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-bottom: 12px; font-size: 14px; font-weight: 600; color: var(--muted); align-items: center; }
-.legend i { font-style: normal; display: inline-block; min-width: 26px; text-align: center; font: 700 13px var(--font-display); border: 2px solid var(--edge); border-radius: 9px; padding: 0 5px; margin-right: 6px; color: var(--on); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-bottom: 12px; font-size: 14px; font-weight: 500; color: var(--muted); align-items: center; }
+.legend i { font-style: normal; display: inline-block; min-width: 26px; text-align: center; font: 600 13px var(--font-display); border: 2px solid var(--edge); border-radius: 9px; padding: 0 5px; margin-right: 6px; color: var(--on); }
 .st-P { background: var(--fill-green); color: var(--on); }
 .st-A { background: var(--fill-red); color: var(--on); }
 .st-S { background: var(--fill-yellow); color: var(--on); }
@@ -150,65 +157,65 @@ table.grid { border-collapse: separate; border-spacing: 0; width: 100%; }
 .grid tbody tr:last-child th, .grid tbody tr:last-child td { border-bottom: 0; }
 .grid tbody tr:hover td, .grid tbody tr:hover th.name { background: var(--row-hover); }
 .grid th.name { position: sticky; left: 0; z-index: 2; background: var(--surface); text-align: left; padding-left: 16px; min-width: 156px; max-width: 220px;
-  font-weight: 700; border-right: 2px solid var(--line); }
-.grid thead th { background: var(--k); color: var(--on); border-bottom: 2px solid var(--edge); vertical-align: bottom; padding-top: 12px; padding-bottom: 12px; font-weight: 700; }
+  font-weight: 600; border-right: 2px solid var(--line); }
+.grid thead th { background: var(--k); color: var(--on); border-bottom: 2px solid var(--edge); vertical-align: bottom; padding-top: 12px; padding-bottom: 12px; font-weight: 600; }
 .grid thead th.name { background: var(--k); border-right: 2px solid var(--edge); font-family: var(--font-display); font-size: 17px; }
 .grid th.mh { min-width: 88px; }
-.dow { display: block; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
-.dom { display: block; font-family: var(--font-display); font-weight: 700; font-size: 26px; line-height: 1.1; font-variant-numeric: tabular-nums; }
-.tag { display: inline-block; margin-top: 2px; padding: 1px 8px; border-radius: 999px; font-size: 11px; letter-spacing: .05em; text-transform: uppercase; font-weight: 800; border: 2px solid var(--on); }
+.dow { display: block; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.dom { display: block; font-family: var(--font-display); font-weight: 600; font-size: 26px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; margin-top: 2px; padding: 1px 8px; border-radius: 999px; font-size: 11px; letter-spacing: .05em; text-transform: uppercase; font-weight: 700; border: 2px solid var(--on); }
 .tag.exam { background: var(--on-main); color: var(--white); }
 .tag.fun { background: var(--fill-yellow); color: var(--on); }
 .mh-actions { display: flex; gap: 4px; justify-content: center; margin-top: 8px; }
-.mini { font: 700 11px var(--font-body); line-height: 1.2; padding: 3px 7px; border: 2px solid var(--on-main); background: var(--white); color: var(--on-main); border-radius: 8px; cursor: pointer; transition: transform .1s; }
+.mini { font: 600 11px var(--font-body); line-height: 1.2; padding: 3px 7px; border: 2px solid var(--on-main); background: var(--white); color: var(--on-main); border-radius: 8px; cursor: pointer; transition: transform .1s; }
 .mini:hover { transform: translateY(-1px); }
-.cell { width: 48px; height: 40px; border-radius: 13px; border: 2px dashed var(--line2); background: transparent; color: var(--muted); font: 700 15px var(--font-display); cursor: pointer; transition: transform .1s, border-color .15s; }
+.cell { width: 48px; height: 40px; border-radius: 13px; border: 2px dashed var(--line2); background: transparent; color: var(--muted); font: 600 15px var(--font-display); cursor: pointer; transition: transform .1s, border-color .15s; }
 .cell:hover { transform: scale(1.1); border-color: var(--muted); }
 .cell:active { transform: scale(.9); }
 .cell[class*="st-"] { border: 2px solid var(--edge); color: var(--on); }
-.grid td.sum { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; padding: 6px 10px; }
-.rate { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 104px; font-weight: 800; }
+.grid td.sum { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; padding: 6px 10px; }
+.rate { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 104px; font-weight: 700; }
 .track { width: 48px; height: 12px; border-radius: 999px; background: var(--surface); border: 2px solid var(--edge); overflow: hidden; }
 .track > span { display: block; height: 100%; background: var(--fill-green); }
 .rate.low { color: var(--danger-ink); }
 .rate.low .track > span { background: var(--fill-red); }
-.hint { font-size: 14px; font-weight: 600; color: var(--muted); margin-top: 12px; }
+.hint { font-size: 14px; font-weight: 500; color: var(--muted); margin-top: 12px; }
 
-.sumline { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin: 4px 0 16px; font-weight: 700; }
+.sumline { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin: 4px 0 16px; font-weight: 600; }
 .cards { display: flex; flex-direction: column; gap: 18px; }
 .stu { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); gap: 16px 28px; padding: 18px 20px; background: var(--surface);
   border: 2px solid var(--edge); border-radius: 22px; box-shadow: 5px 5px 0 var(--shadow); }
 .stu .left, .stu .right { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
 .head { display: flex; align-items: center; gap: 14px; }
 .avg { flex: none; width: 64px; height: 64px; border-radius: 50%; border: 2px solid var(--edge); display: grid; place-items: center;
-  font: 700 25px var(--font-display); font-variant-numeric: tabular-nums; box-shadow: 2px 2px 0 var(--shadow); }
+  font: 600 25px var(--font-display); font-variant-numeric: tabular-nums; box-shadow: 2px 2px 0 var(--shadow); }
 .avg.none { border: 2px dashed var(--line2); color: var(--muted); background: transparent; box-shadow: none; }
-.sname { font-family: var(--font-display); font-weight: 600; font-size: 21px; line-height: 1.2; }
+.sname { font-family: var(--font-display); font-weight: 500; font-size: 21px; line-height: 1.2; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-.chip { display: inline-flex; font-size: 12px; font-weight: 800; padding: 2px 10px; border-radius: 999px; color: var(--on); border: 2px solid var(--edge); }
+.chip { display: inline-flex; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; color: var(--on); border: 2px solid var(--edge); }
 .chip.none { background: transparent; color: var(--muted); border: 2px dashed var(--line2); }
-.sc { width: 100%; text-align: center; font: 700 24px var(--font-display); padding: 8px 2px; font-variant-numeric: tabular-nums; }
+.sc { width: 100%; text-align: center; font: 600 24px var(--font-display); padding: 8px 2px; font-variant-numeric: tabular-nums; }
 .sc[class*="b-"] { border: 2px solid var(--edge); color: var(--on); }
 input.sc.b-high { background: var(--fill-green); }
 input.sc.b-good { background: var(--fill-yellow); }
 input.sc.b-fair { background: var(--fill-orange); }
 input.sc.b-low { background: var(--fill-red); }
-.notehead { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.notehead { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--muted); }
 .notehead span:first-child { background: var(--k); color: var(--on); border: 2px solid var(--edge); border-radius: 999px; padding: 1px 12px; }
-textarea.note { width: 100%; resize: vertical; line-height: 1.55; font-size: 15px; min-height: 150px; font-weight: 600; }
+textarea.note { width: 100%; resize: vertical; line-height: 1.55; font-size: 15px; min-height: 150px; font-weight: 500; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
-.empty { border: 2px dashed var(--line2); border-radius: 22px; padding: 32px 20px; text-align: center; color: var(--muted); font-weight: 600;
+.empty { border: 2px dashed var(--line2); border-radius: 22px; padding: 32px 20px; text-align: center; color: var(--muted); font-weight: 500;
   display: flex; flex-direction: column; align-items: center; gap: 14px; background: var(--surface); }
-.empty strong { color: var(--ink); font-family: var(--font-display); font-size: 21px; font-weight: 600; }
-.loading { padding: 40px 0; color: var(--muted); font-weight: 700; }
-.fallback { margin-top: 18px; padding: 16px; background: var(--surface); border: 2px solid var(--edge); border-radius: 20px; box-shadow: 4px 4px 0 var(--shadow); display: flex; flex-direction: column; gap: 10px; font-weight: 600; }
+.empty strong { color: var(--ink); font-family: var(--font-display); font-size: 21px; font-weight: 500; }
+.loading { padding: 40px 0; color: var(--muted); font-weight: 600; }
+.fallback { margin-top: 18px; padding: 16px; background: var(--surface); border: 2px solid var(--edge); border-radius: 20px; box-shadow: 4px 4px 0 var(--shadow); display: flex; flex-direction: column; gap: 10px; font-weight: 500; }
 .fallback textarea { width: 100%; min-height: 170px; }
 
 .login { max-width: 420px; margin: 40px auto 0; padding: 24px; background: var(--surface); border: 2px solid var(--edge); border-radius: 24px; box-shadow: 6px 6px 0 var(--shadow);
   display: flex; flex-direction: column; gap: 14px; }
 .login form { display: flex; flex-direction: column; gap: 12px; }
-.login .err { color: var(--danger-ink); font-weight: 700; font-size: 14px; }
+.login .err { color: var(--danger-ink); font-weight: 600; font-size: 14px; }
 
 .section { margin-top: 28px; display: flex; flex-direction: column; gap: 12px; }
 .lrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 10px 14px; background: var(--surface); border: 2px solid var(--edge); border-radius: 18px; box-shadow: 3px 3px 0 var(--shadow); }
@@ -220,12 +227,12 @@ textarea.note { width: 100%; resize: vertical; line-height: 1.55; font-size: 15p
 .sw[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--ink); }
 
 .case { position: relative; margin: 44px 0 26px; padding: 34px 14px 8px; background: linear-gradient(180deg, #FFF7F0 0%, #FDEFFA 100%); border: 11px solid #F2C3A7; border-radius: 20px; box-shadow: 0 0 0 2px #D99A78, 5px 6px 0 var(--shadow), inset 0 8px 0 rgba(160, 100, 70, .10), inset 6px 0 0 rgba(160, 100, 70, .06); }
-.case .sign { position: absolute; left: 50%; top: -34px; transform: translateX(-50%); max-width: calc(100% - 60px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: #F9D5BE; border: 2px solid #D99A78; border-radius: 12px; padding: 4px 20px; font: 600 18px var(--font-display); color: var(--ink); box-shadow: 0 3px 0 #D99A78; }
-.case .sign small { font-size: 13px; font-weight: 700; color: var(--muted); margin-left: 4px; }
+.case .sign { position: absolute; left: 50%; top: -34px; transform: translateX(-50%); max-width: calc(100% - 60px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: #F9D5BE; border: 2px solid #D99A78; border-radius: 12px; padding: 4px 20px; font: 500 18px var(--font-display); color: var(--ink); box-shadow: 0 3px 0 #D99A78; }
+.case .sign small { font-size: 13px; font-weight: 600; color: var(--muted); margin-left: 4px; }
 .case .sign::before, .case .sign::after { content: ""; position: absolute; top: -10px; width: 2px; height: 10px; background: #D99A78; }
 .case .sign::before { left: 16px; } .case .sign::after { right: 16px; }
 .shelf { margin-bottom: 4px; }
-.shelf-tag { display: inline-block; margin: 0 0 8px 2px; padding: 1px 12px; font: 800 12px var(--font-body, inherit); letter-spacing: .04em; text-transform: uppercase; border: 2px solid var(--edge); border-radius: 999px; color: var(--ink); background: var(--surface); }
+.shelf-tag { display: inline-block; margin: 0 0 8px 2px; padding: 1px 12px; font: 700 12px var(--font-body, inherit); letter-spacing: .04em; text-transform: uppercase; border: 2px solid var(--edge); border-radius: 999px; color: var(--ink); background: var(--surface); }
 .shelf-tag.cat-mid { background: var(--lav); } .shelf-tag.cat-final { background: var(--rose); } .shelf-tag.cat-none { background: var(--peach); }
 .books { display: flex; flex-wrap: wrap; gap: 0 10px; background-image: linear-gradient(to bottom, transparent 0 148px, #FCE3D2 148px 150px, #F0BA9A 150px 160px, #D99A78 160px 162px, rgba(150, 90, 130, .16) 162px 168px, transparent 168px); background-size: 100% 170px; background-repeat: repeat-y; padding-inline: 4px; min-height: 170px; }
 .slot { height: 148px; margin-bottom: 22px; display: flex; align-items: flex-end; }
@@ -236,32 +243,32 @@ textarea.note { width: 100%; resize: vertical; line-height: 1.55; font-size: 15p
 .book:hover, .book.sel { transform: translateY(-9px); }
 .book.sel { box-shadow: 0 0 0 3px var(--focus), 3px 0 0 rgba(75, 42, 92, .08); }
 .book.playing { box-shadow: 0 0 0 3px #4FCB8F, 3px 0 0 rgba(75, 42, 92, .08); }
-.bk { align-self: flex-start; font: 800 10px var(--font-display); letter-spacing: .06em; text-transform: uppercase; padding: 1px 6px; background: rgba(255, 255, 255, .75); border: 1.5px solid var(--edge); border-radius: 6px; }
+.bk { align-self: flex-start; font: 700 10px var(--font-display); letter-spacing: .06em; text-transform: uppercase; padding: 1px 6px; background: rgba(255, 255, 255, .75); border: 1.5px solid var(--edge); border-radius: 6px; }
 .bnote { position: absolute; top: -12px; right: -6px; background: var(--fill-green); border: 2px solid var(--edge); border-radius: 999px; width: 24px; height: 24px; display: grid; place-items: center; font-size: 14px; }
-.bt { all: unset; box-sizing: border-box; cursor: pointer; flex: 1; min-height: 0; font: 600 12.5px/1.2 var(--font-display); color: var(--ink); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+.bt { all: unset; box-sizing: border-box; cursor: pointer; flex: 1; min-height: 0; font: 500 12.5px/1.2 var(--font-display); color: var(--ink); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
 .bt:focus-visible, .bgo:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
-.bgo { appearance: none; font: 800 12px var(--font-display); padding: 3px 0; border: 2px solid var(--btn-edge); background: var(--main); color: var(--ink); border-radius: 999px; cursor: pointer; }
+.bgo { appearance: none; font: 700 12px var(--font-display); padding: 3px 0; border: 2px solid var(--btn-edge); background: var(--main); color: var(--ink); border-radius: 999px; cursor: pointer; }
 .bgo:disabled { opacity: .6; cursor: default; }
 .tray { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 2px 0 12px; padding: 10px 14px; background: var(--surface); border: 2px solid var(--edge); border-radius: 14px; box-shadow: 3px 3px 0 var(--shadow); }
 .tray.edit .field { flex: 1 1 180px; }
 .emptycase .books { min-height: 170px; }
-.emptynote { text-align: center; margin: -120px 0 100px; padding: 0 14px; color: var(--muted); font-weight: 600; position: relative; }
+.emptynote { text-align: center; margin: -120px 0 100px; padding: 0 14px; color: var(--muted); font-weight: 500; position: relative; }
 .emptynote strong { color: var(--ink); font-family: var(--font-display); font-size: 18px; }
 .shelves { padding-top: 6px; }
 .wsum { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin: 4px 0 16px; }
 .wcard { background: var(--surface); border: 2px solid var(--edge); border-radius: 18px; padding: 10px 14px; box-shadow: 3px 3px 0 var(--shadow); display: flex; flex-direction: column; }
-.wcard span { font-size: 13px; font-weight: 700; color: var(--muted); }
-.wcard b { font: 600 22px var(--font-display); }
+.wcard span { font-size: 13px; font-weight: 600; color: var(--muted); }
+.wcard b { font: 500 22px var(--font-display); }
 .wcard.big { grid-column: 1 / -1; background: var(--fill-green); }
 .wcard.big b { font-size: clamp(28px, 7vw, 40px); }
 .wdate { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
 .wdate input[type="date"] { min-width: 0; }
-.wday-title { font: 600 20px var(--font-display); margin: 6px 0 2px; }
-.wlab { margin: 12px 0 6px; font-weight: 700; }
+.wday-title { font: 500 20px var(--font-display); margin: 6px 0 2px; }
+.wlab { margin: 12px 0 6px; font-weight: 600; }
 .chips, .privrow, .otherrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.chip { appearance: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 16px; font: 700 15px var(--font-body); color: var(--ink); background: var(--surface); border: 2px solid var(--edge); border-radius: 999px; box-shadow: 3px 3px 0 var(--shadow); cursor: pointer; }
-.chip small { font-weight: 700; color: var(--muted); }
-.chip .chk { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--edge); background: var(--surface); font-weight: 800; }
+.chip { appearance: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 16px; font: 600 15px var(--font-body); color: var(--ink); background: var(--surface); border: 2px solid var(--edge); border-radius: 999px; box-shadow: 3px 3px 0 var(--shadow); cursor: pointer; }
+.chip small { font-weight: 600; color: var(--muted); }
+.chip .chk { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--edge); background: var(--surface); font-weight: 700; }
 .chip.on { background: var(--k, var(--cc1)); border-color: var(--btn-edge); }
 .chip.on .chk { background: #4FCB8F; border-color: #2E9C69; color: #fff; }
 .chip.priv { background: var(--lav); }
@@ -269,29 +276,29 @@ textarea.note { width: 100%; resize: vertical; line-height: 1.55; font-size: 15p
 .otherrow input:nth-child(2) { flex: 0 1 140px; }
 .wrow { gap: 8px 14px; }
 .wstep { display: inline-flex; align-items: center; gap: 8px; }
-.wstep button { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--btn-edge); background: var(--main); font: 800 18px var(--font-display); color: var(--ink); cursor: pointer; }
+.wstep button { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--btn-edge); background: var(--main); font: 700 18px var(--font-display); color: var(--ink); cursor: pointer; }
 .wstep b { min-width: 52px; text-align: center; font-family: var(--font-display); }
 .wamt { font-family: var(--font-display); min-width: 100px; text-align: right; }
-.wtotal { margin: 10px 2px; font-weight: 700; }
+.wtotal { margin: 10px 2px; font-weight: 600; }
 
 .wsumcard { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 4px 0 18px; padding: 14px; background: var(--surface); border: 2px solid var(--edge); border-radius: 20px; box-shadow: 4px 4px 0 var(--shadow); }
 @media (min-width: 640px) { .wsumcard { grid-template-columns: 1fr 1.2fr; align-items: center; } }
 .wtot { display: flex; flex-direction: column; gap: 2px; padding: 12px 16px; background: var(--fill-green); border: 2px solid var(--edge); border-radius: 16px; }
-.wtot span { font-weight: 700; color: var(--muted); }
-.wtot b { font: 600 clamp(28px, 7vw, 38px) var(--font-display); }
-.wtot small { font-weight: 700; color: var(--muted); }
+.wtot span { font-weight: 600; color: var(--muted); }
+.wtot b { font: 500 clamp(28px, 7vw, 38px) var(--font-display); }
+.wtot small { font-weight: 600; color: var(--muted); }
 .wbreak { width: 100%; border-collapse: collapse; }
-.wbreak th, .wbreak td { padding: 7px 6px; border-bottom: 1px solid var(--line); text-align: left; font-weight: 700; }
+.wbreak th, .wbreak td { padding: 7px 6px; border-bottom: 1px solid var(--line); text-align: left; font-weight: 600; }
 .wbreak tr:last-child th, .wbreak tr:last-child td { border-bottom: 0; }
 .wbreak th { color: var(--muted); }
 .wbreak td.r, .wtable .r { text-align: right; white-space: nowrap; }
-.wbreak small, .wtable small { display: block; font-weight: 600; color: var(--muted); font-size: 12px; }
+.wbreak small, .wtable small { display: block; font-weight: 500; color: var(--muted); font-size: 12px; }
 .wbreak td small { display: inline; }
 .wed, .wmon, .wrates { margin: 0 0 22px; }
 .wed { padding: 14px; background: var(--surface); border: 2px solid var(--edge); border-radius: 20px; box-shadow: 4px 4px 0 var(--shadow); }
 .wed .wlab { margin: 12px 0 6px; }
 .wform-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-.wform-tabs button { appearance: none; padding: 7px 16px; border: 2px solid var(--edge); border-radius: 999px; background: var(--bg); color: var(--ink); font: 700 14px var(--font-body); cursor: pointer; min-height: 38px; }
+.wform-tabs button { appearance: none; padding: 7px 16px; border: 2px solid var(--edge); border-radius: 999px; background: var(--bg); color: var(--ink); font: 600 14px var(--font-body); cursor: pointer; min-height: 38px; }
 .wform-tabs button.on { background: var(--main); border-color: var(--btn-edge); }
 .wform { margin: 10px 0 2px; padding: 10px; background: var(--bg); border: 2px dashed var(--edge); border-radius: 14px; display: flex; flex-direction: column; gap: 8px; }
 .wform > input { min-width: 0; }
@@ -302,32 +309,32 @@ textarea.note { width: 100%; resize: vertical; line-height: 1.55; font-size: 15p
 .wmon .wscroll { margin-top: 0; }
 .wtable { width: 100%; border-collapse: collapse; font-size: 14px; }
 .wtable th, .wtable td { padding: 8px 10px; text-align: left; vertical-align: middle; border-bottom: 1px solid var(--line); }
-.wtable thead th { background: var(--thead); font: 700 12px var(--font-body); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); border-bottom: 2px solid var(--edge); white-space: nowrap; }
+.wtable thead th { background: var(--thead); font: 600 12px var(--font-body); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); border-bottom: 2px solid var(--edge); white-space: nowrap; }
 .wtable tbody tr:last-child td { border-bottom: 0; }
-.wtable tfoot th, .wtable tfoot td { background: var(--fill-green); border-top: 2px solid var(--edge); border-bottom: 0; font-weight: 800; }
-.wtable td b { font-weight: 800; }
+.wtable tfoot th, .wtable tfoot td { background: var(--fill-green); border-top: 2px solid var(--edge); border-bottom: 0; font-weight: 700; }
+.wtable td b { font-weight: 700; }
 .wtable .x { width: 44px; text-align: center; padding-inline: 4px; }
 .wdaytbl td:first-child { min-width: 130px; }
 .trrow, .trrow td { background: var(--trbg); }
-.xbtn { appearance: none; min-width: 34px; height: 34px; padding: 0 8px; border: 2px solid var(--edge); border-radius: 999px; background: var(--surface); color: var(--ink); font: 800 13px var(--font-body); cursor: pointer; }
+.xbtn { appearance: none; min-width: 34px; height: 34px; padding: 0 8px; border: 2px solid var(--edge); border-radius: 999px; background: var(--surface); color: var(--ink); font: 700 13px var(--font-body); cursor: pointer; }
 .xbtn.armed { background: var(--fill-red); border-color: var(--st-warn); }
-.linkbtn { appearance: none; border: 0; background: none; padding: 0; font: 800 inherit var(--font-body); color: var(--focus); text-decoration: underline; cursor: pointer; }
+.linkbtn { appearance: none; border: 0; background: none; padding: 0; font: 700 inherit var(--font-body); color: var(--focus); text-decoration: underline; cursor: pointer; }
 .wmonthtbl tbody tr { cursor: pointer; }
 .wmonthtbl tr.sel td { background: var(--sel); }
 .wmonthtbl tr.sel td:first-child { box-shadow: inset 4px 0 0 var(--btn-edge); }
 .wmonthtbl tr.wkend td { background-image: linear-gradient(rgba(157, 176, 255, .12), rgba(157, 176, 255, .12)); }
 .wmonthtbl tr.off td { color: var(--muted); }
 .wmonthtbl .wd { white-space: nowrap; }
-.wdbtn { appearance: none; border: 0; background: none; padding: 0; font: 800 14px var(--font-body); color: var(--ink); cursor: pointer; text-align: left; }
+.wdbtn { appearance: none; border: 0; background: none; padding: 0; font: 700 14px var(--font-body); color: var(--ink); cursor: pointer; text-align: left; }
 .tdot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--btn-edge); margin-left: 4px; }
-.dash { color: var(--line2); font-weight: 700; }
+.dash { color: var(--line2); font-weight: 600; }
 .wmonthtbl .wtags { min-width: 120px; }
-.wtag { display: inline-block; margin: 1px 4px 1px 0; padding: 1px 9px; border-radius: 999px; background: var(--lav); border: 1.5px solid var(--edge); font-weight: 700; font-size: 12px; }
+.wtag { display: inline-block; margin: 1px 4px 1px 0; padding: 1px 9px; border-radius: 999px; background: var(--lav); border: 1.5px solid var(--edge); font-weight: 600; font-size: 12px; }
 .wtag small { display: inline; }
 .wtag.sp { background: var(--rose); } .wtag.tr { background: var(--peach); display: none; }
 @media (max-width: 640px) { .c-les, .c-sp, .c-tr, .c-ph, .c-pp { display: none; } .wtag.tr { display: inline-block; } .wtable th, .wtable td { padding: 8px 7px; } }
 .wtag { border-radius: 10px; line-height: 1.25; }
-.wtable .mpriv { display: none; color: var(--muted); font-weight: 700; white-space: nowrap; }
+.wtable .mpriv { display: none; color: var(--muted); font-weight: 600; white-space: nowrap; }
 @media (max-width: 640px) { .wtable .mpriv { display: block; } }
 @media (max-width: 640px) {
   .wbreak td small { display: block; } .wbreak th { white-space: nowrap; }
@@ -345,19 +352,19 @@ textarea.note { width: 100%; resize: vertical; line-height: 1.55; font-size: 15p
 .transrow .wlab { margin: 0; }
 .wmonth { width: 100%; text-align: left; cursor: pointer; font: inherit; color: var(--ink); display: grid; grid-template-columns: 92px 1fr auto auto; gap: 4px 12px; align-items: center; }
 .wmonth.sel { background: var(--sel); border-color: var(--btn-edge); }
-.wmonth .wl { min-width: 0; color: var(--muted); font-weight: 600; overflow-wrap: anywhere; }
-.wmonth .wd { font-weight: 800; }
+.wmonth .wl { min-width: 0; color: var(--muted); font-weight: 500; overflow-wrap: anywhere; }
+.wmonth .wd { font-weight: 700; }
 @media (max-width: 560px) { .wmonth { grid-template-columns: 1fr auto auto; } .wmonth .wl { grid-column: 1 / -1; order: 3; } }
 .seg { display: inline-flex; border: 2px solid var(--edge); border-radius: 999px; overflow: hidden; background: var(--surface); }
-.seg button { appearance: none; border: 0; background: transparent; padding: 7px 14px; font: 700 14px var(--font-body); color: var(--ink); cursor: pointer; min-height: 36px; }
+.seg button { appearance: none; border: 0; background: transparent; padding: 7px 14px; font: 600 14px var(--font-body); color: var(--ink); cursor: pointer; min-height: 36px; }
 .seg button + button { border-left: 2px solid var(--edge); }
 .seg button.on { background: var(--main); }
-.lib-group h3.cat { font: 600 16px var(--font-display); color: var(--muted); margin: 16px 0 8px; }
+.lib-group h3.cat { font: 500 16px var(--font-display); color: var(--muted); margin: 16px 0 8px; }
 .docview { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: var(--bg); }
 .dvbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding-block: calc(10px + env(safe-area-inset-top, 0px)) 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); background: var(--surface); border-bottom: 2px solid var(--edge); }
-.dvbar b { flex: 1 1 180px; min-width: 0; font-family: var(--font-display); font-weight: 600; overflow-wrap: anywhere; }
+.dvbar b { flex: 1 1 180px; min-width: 0; font-family: var(--font-display); font-weight: 500; overflow-wrap: anywhere; }
 .dvscroll { flex: 1; min-height: 0; overflow: auto; padding-block: 16px calc(24px + env(safe-area-inset-bottom, 0px)); padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px)); }
-.dvmsg { text-align: center; font-weight: 700; color: var(--muted); padding: 40px 0; }
+.dvmsg { text-align: center; font-weight: 600; color: var(--muted); padding: 40px 0; }
 .docfit { margin: 0 auto; }
 .docpage { background: #fff; color: #000; transform-origin: 0 0; box-sizing: border-box; border: 0; box-shadow: 0 0 0 2px var(--edge), 6px 6px 0 var(--shadow); font-family: "Times New Roman", "Tinos", "Liberation Serif", serif; overflow-wrap: break-word; line-height: normal; }
 .docpage p { margin: 0; white-space: pre-wrap; }
@@ -375,41 +382,41 @@ textarea.note { width: 100%; resize: vertical; line-height: 1.55; font-size: 15p
 .doctblw { max-width: 100%; }
 .doctbl { border-collapse: collapse; }
 .doctbl td { overflow-wrap: anywhere; }
-.dvzoom { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; }
+.dvzoom { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 14px; }
 .dvzoom .btn { min-width: 34px; padding-inline: 10px; }
 body.noscroll { overflow: hidden; }
 .vh { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
 .btn:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
 .pend { display: flex; flex-wrap: wrap; gap: 8px; margin: -4px 0 14px; }
-.pitem { display: inline-flex; align-items: center; gap: 8px; background: var(--surface); border: 2px solid var(--edge); border-radius: 999px; padding: 2px 6px 2px 12px; font-weight: 700; font-size: 14px; }
-.pitem small { color: var(--muted); font-weight: 600; }
-.upl { margin: 0 0 14px; display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 14px; }
+.pitem { display: inline-flex; align-items: center; gap: 8px; background: var(--surface); border: 2px solid var(--edge); border-radius: 999px; padding: 2px 6px 2px 12px; font-weight: 600; font-size: 14px; }
+.pitem small { color: var(--muted); font-weight: 500; }
+.upl { margin: 0 0 14px; display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 14px; }
 .track.wide { width: 100%; max-width: 420px; }
-.lib-group h2 .cnt { font-size: 15px; font-weight: 600; }
+.lib-group h2 .cnt { font-size: 15px; font-weight: 500; }
 .lrow.file { align-items: center; gap: 10px 14px; }
-.kind { flex: none; min-width: 66px; text-align: center; font: 700 12px var(--font-display); letter-spacing: .06em; text-transform: uppercase; padding: 5px 8px; border-radius: 10px; border: 2px solid var(--edge); color: var(--on); background: var(--fill-blue); }
+.kind { flex: none; min-width: 66px; text-align: center; font: 600 12px var(--font-display); letter-spacing: .06em; text-transform: uppercase; padding: 5px 8px; border-radius: 10px; border: 2px solid var(--edge); color: var(--on); background: var(--fill-blue); }
 .kind-audio { background: var(--cc0); }
 .kind-pdf { background: var(--cc1); }
 .kind-image { background: var(--cc3); }
 .kind-video { background: var(--cc2); }
 .finfo { flex: 1 1 220px; min-width: 0; }
-.ftitle { font-weight: 800; overflow-wrap: anywhere; }
-.fmeta { font-size: 13px; color: var(--muted); font-weight: 600; overflow-wrap: anywhere; }
-.now { display: inline-block; margin-left: 6px; font-size: 11px; font-weight: 800; background: var(--fill-green); color: var(--on); border: 2px solid var(--edge); border-radius: 999px; padding: 0 8px; }
+.ftitle { font-weight: 700; overflow-wrap: anywhere; }
+.fmeta { font-size: 13px; color: var(--muted); font-weight: 500; overflow-wrap: anywhere; }
+.now { display: inline-block; margin-left: 6px; font-size: 11px; font-weight: 700; background: var(--fill-green); color: var(--on); border: 2px solid var(--edge); border-radius: 999px; padding: 0 8px; }
 .factions { display: flex; flex-wrap: wrap; gap: 8px; }
 .lrow.file.edit .field { flex: 1 1 200px; }
 .player { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
   padding-block: 12px calc(12px + env(safe-area-inset-bottom, 0px)); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
   background: var(--surface); border-top: 2px solid var(--edge); box-shadow: 0 -4px 0 var(--shadow); }
 .pinfo { display: flex; flex-direction: column; min-width: 0; flex: 0 1 260px; }
-.plabel { font-size: 12px; font-weight: 800; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
-.pinfo b { font-family: var(--font-display); font-weight: 600; overflow-wrap: anywhere; }
+.plabel { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+.pinfo b { font-family: var(--font-display); font-weight: 500; overflow-wrap: anywhere; }
 .player audio { flex: 1 1 280px; min-width: 0; height: 40px; max-width: 100%; }
 body.has-player { padding-bottom: 150px; }
 body.has-player .toastwrap { bottom: calc(120px + env(safe-area-inset-bottom, 0px)); }
 .toastwrap { position: fixed; left: 0; right: 0; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); display: flex; justify-content: center;
   pointer-events: none; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-.toast { background: var(--main); color: var(--on-main); border: 2px solid var(--btn-edge); padding: 10px 16px; border-radius: 16px; font-size: 15px; font-weight: 700; box-shadow: 4px 4px 0 var(--shadow); max-width: 480px; }
+.toast { background: var(--main); color: var(--on-main); border: 2px solid var(--btn-edge); padding: 10px 16px; border-radius: 16px; font-size: 15px; font-weight: 600; box-shadow: 4px 4px 0 var(--shadow); max-width: 480px; }
 
 @media (max-width: 760px) {
   .stu { grid-template-columns: minmax(0, 1fr); }
@@ -436,7 +443,155 @@ body.has-player .toastwrap { bottom: calc(120px + env(safe-area-inset-bottom, 0p
 :root[data-mode="dark"] .book::after { border-block-color: rgba(255,255,255,.45); }
 :root[data-mode="dark"] .wmonthtbl tr.wkend td { background-image: linear-gradient(rgba(157,176,255,.1), rgba(157,176,255,.1)); }
 :root[data-mode="dark"] .mini { background: var(--surface); color: var(--ink); border-color: var(--ink); }
-.themebtn { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; font-size: 13px; color: var(--ink); background: var(--surface); border: 2px solid var(--edge);
+
+/* ---- Phone / Android app layout: slide-out menu instead of the top tabs ---- */
+.appbar, .drawer, .scrim { display: none; }
+@media (max-width: 760px) {
+  .tabs, .top.top-nav { display: none; }
+  body { padding-block: 0 72px; background-image: none; }
+  .wrap { padding-top: 0; }
+  .appbar { display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 30;
+    margin: 0 calc(-1 * max(16px, env(safe-area-inset-left, 0px))) 14px calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+    padding: calc(8px + env(safe-area-inset-top, 0px)) max(14px, env(safe-area-inset-right, 0px)) 8px max(14px, env(safe-area-inset-left, 0px));
+    background: var(--surface); border-bottom: 2px solid var(--edge); box-shadow: 0 3px 0 var(--shadow); }
+  .burger { flex: none; width: 46px; height: 46px; display: grid; place-content: center; gap: 5px; background: var(--main); border: 2px solid var(--btn-edge);
+    border-radius: 14px; box-shadow: 2px 2px 0 var(--shadow); cursor: pointer; padding: 0; }
+  .burger i { display: block; width: 22px; height: 3px; border-radius: 3px; background: var(--on-main); }
+  .abtitle { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.15; }
+  .abtitle small { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .abtitle b { font: 500 20px var(--font-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .abdot { flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--st-wait); border: 2px solid var(--surface); box-shadow: 0 0 0 2px var(--edge); }
+  .abdot[data-s="ok"] { background: var(--st-ok); }
+  .abdot[data-s="slow"], .abdot[data-s="error"], .abdot[data-s="denied"] { background: var(--st-warn); }
+  .abdot[data-s="local"] { background: var(--st-local); }
+  .scrim { display: block; position: fixed; inset: 0; z-index: 40; background: rgba(40, 16, 50, .55); opacity: 0; pointer-events: none; transition: opacity .25s; }
+  .scrim.open { opacity: 1; pointer-events: auto; }
+  .drawer { display: flex; flex-direction: column; gap: 6px; position: fixed; top: 0; bottom: 0; left: 0; z-index: 41; width: min(84vw, 330px);
+    padding: calc(20px + env(safe-area-inset-top, 0px)) 14px calc(18px + env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px));
+    background: var(--surface); border-right: 3px solid var(--btn-edge); box-shadow: 8px 0 0 var(--shadow); overflow-y: auto;
+    transform: translateX(-104%); visibility: hidden; transition: transform .26s ease, visibility 0s .26s; }
+  .drawer.open { transform: none; visibility: visible; transition: transform .26s ease, visibility 0s; }
+  .dhead { padding: 0 6px 14px; margin-bottom: 8px; border-bottom: 2px dashed var(--line2); display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+  .dhead .hl { font: 600 22px var(--font-display); }
+  .dlabel { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 8px 8px 2px; }
+  .ditem { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 54px; padding: 8px 14px; text-align: left; cursor: pointer;
+    background: transparent; color: var(--ink); border: 2px solid transparent; border-radius: 16px; font: 500 17px var(--font-display); }
+  .ditem .ic { flex: none; width: 36px; height: 36px; display: grid; place-items: center; font-size: 19px; border-radius: 12px; background: var(--tabc, var(--line)); }
+  .ditem[aria-current="page"] { background: var(--tabc); color: var(--on); border-color: var(--btn-edge); box-shadow: 3px 3px 0 var(--shadow); font-weight: 600; }
+  .ditem[aria-current="page"] .ic { background: var(--surface); }
+  .ditem.plain { --tabc: var(--line); }
+  .dfoot { margin-top: auto; padding-top: 12px; border-top: 2px dashed var(--line2); display: flex; flex-direction: column; gap: 4px; }
+  .dstat { display: flex; align-items: center; gap: 8px; padding: 6px 10px; font-size: 13px; font-weight: 600; color: var(--muted); }
+  .dstat .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--st-wait); }
+  .dstat[data-s="ok"] .dot { background: var(--st-ok); }
+  .dstat[data-s="slow"] .dot, .dstat[data-s="error"] .dot, .dstat[data-s="denied"] .dot { background: var(--st-warn); }
+  .dstat[data-s="local"] .dot { background: var(--st-local); }
+  .btn, .btn.ghost, select, input[type="text"], input[type="date"], input[type="email"], input[type="password"], input[type="number"] { min-height: 46px; font-size: 16px; }
+  h2 { font-size: 21px; }
+  .bar { display: grid; grid-template-columns: 1fr; gap: 10px; padding: 4px 0 12px; }
+  .bar .field > select { width: 100%; }
+  .stepper { display: flex; width: 100%; }
+  .stepper b { flex: 1; min-width: 0; }
+  .stepper button { width: 52px; height: 44px; }
+  .adder { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 10px; padding: 12px; }
+  .adder > .grow, .adder > .btn, .adder > button, .adder > p, .adder > .field:only-of-type { grid-column: 1 / -1; }
+  .adder input, .adder select { width: 100%; }
+}
+
+/* ---- Library: folders, cards with thumbnails, bottom sheet, PDF reader, printing ---- */
+.libtools { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; padding: 4px 0 14px; }
+.libtools .lsearch { flex: 1 1 240px; }
+.libbtns { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn.disabled { opacity: .5; pointer-events: none; }
+.lh { font: 500 21px var(--font-display); margin: 22px 0 12px; display: flex; align-items: baseline; gap: 8px; }
+.lh small { font: 600 14px var(--font-body); color: var(--muted); }
+.fgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 22px 18px; padding-top: 14px; }
+.fold { --fc: var(--lav); position: relative; display: block; height: 150px; padding: 0; border: 0; background: none; cursor: pointer; text-align: left; color: var(--on); font: inherit; transition: transform .15s; }
+.fold:hover, .fold:focus-visible { transform: translateY(-4px); outline: none; }
+.fold:focus-visible .ffront { outline: 3px solid var(--focus); outline-offset: 2px; }
+.fback { position: absolute; left: 0; right: 0; top: 14px; bottom: 0; background: var(--fc); filter: brightness(.94); border: 2px solid var(--edge); border-radius: 6px 16px 16px 16px; }
+.fback::before { content: ""; position: absolute; left: -2px; top: -15px; width: 46%; height: 17px; background: var(--fc); border: 2px solid var(--edge); border-bottom: 0; border-radius: 10px 14px 0 0; }
+.fpeek { position: absolute; left: 14px; right: 14px; top: 20px; height: 84px; display: flex; gap: 8px; overflow: hidden; }
+.fpeek i { flex: none; width: 62px; height: 84px; border-radius: 4px; border: 2px solid var(--edge); background: #fff center top / cover no-repeat; box-shadow: 0 2px 0 var(--shadow); }
+.fpeek .pk0 { transform: rotate(-4deg); } .fpeek .pk1 { transform: rotate(2deg) translateY(4px); } .fpeek .pk2 { transform: rotate(-2deg) translateY(1px); }
+.ffront { position: absolute; left: 0; right: 0; bottom: 0; height: 78px; padding: 10px 14px; display: flex; flex-direction: column; justify-content: center; gap: 2px;
+  background: var(--fc); border: 2px solid var(--edge); border-radius: 6px 6px 16px 16px; box-shadow: 4px 4px 0 var(--shadow); }
+.ffront b { font: 600 18px var(--font-display); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ffront small { font-weight: 600; opacity: .75; }
+.lgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 18px 16px; }
+.lcard { display: flex; flex-direction: column; min-width: 0; background: var(--surface); border: 2px solid var(--edge); border-radius: 16px; box-shadow: 3px 3px 0 var(--shadow); overflow: hidden; }
+.lcard.sel { outline: 3px solid var(--focus); outline-offset: 2px; }
+.lcard.playing { box-shadow: 0 0 0 3px var(--st-ok), 3px 3px 0 var(--shadow); }
+.lthumbbtn { all: unset; box-sizing: border-box; position: relative; display: block; cursor: pointer; border-bottom: 2px solid var(--line2); }
+.lthumbbtn:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+.lmore { position: absolute; right: 8px; top: 8px; width: 28px; height: 28px; display: grid; place-items: center; font-weight: 700; border-radius: 50%; background: var(--surface); border: 2px solid var(--edge); line-height: 1; padding-bottom: 5px; }
+.lthumb { position: relative; height: 128px; overflow: hidden; display: grid; place-items: center; background: var(--trbg); }
+.lthumb .pic { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.lthumb.tile { background: var(--lav); color: var(--on); align-content: center; gap: 4px; }
+.lthumb.k-pdf { background: var(--rose); } .lthumb.k-audio { background: var(--fill-blue); } .lthumb.k-video { background: var(--peach); } .lthumb.k-doc { background: var(--fill-blue); }
+.lthumb.k-sheet { background: var(--fill-green); } .lthumb.k-slides { background: var(--peach); } .lthumb.k-book { background: var(--fill-yellow); } .lthumb.k-link { background: var(--fill-green); }
+.lico { font-size: 44px; line-height: 1; } .lext { font: 700 12px var(--font-display); letter-spacing: .08em; opacity: .75; }
+.lthumb.k-link { align-content: center; } .lfav0 { position: absolute; font: 600 56px var(--font-display); opacity: .35; }
+.lthumb .fav { position: relative; width: 52px; height: 52px; border-radius: 12px; background: #fff; padding: 6px; border: 2px solid var(--edge); box-sizing: border-box; }
+.lhost { position: relative; font: 700 12px var(--font-display); max-width: 90%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 4px; }
+.lthumb.paper { background: #fff; align-items: start; justify-items: stretch; }
+.lsnip { padding: 12px 12px; font: 400 9px/1.35 'Arimo', Arial, sans-serif; color: #222; white-space: pre-line; overflow: hidden; height: 100%; }
+.lbadge { position: absolute; left: 8px; bottom: 8px; background: #2B5797; color: #fff; font: 700 10px var(--font-display); letter-spacing: .06em; padding: 2px 7px; border-radius: 6px; }
+.lbody { display: flex; flex-direction: column; gap: 2px; padding: 10px 10px 12px; flex: 1; }
+.ltitle { font: 600 15px/1.25 var(--font-display); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.lmeta { color: var(--muted); font-weight: 600; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lgo { margin-top: auto; align-self: stretch; }
+.lbody .lgo { margin-top: 8px; }
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0 0 16px; }
+.cname { display: inline-flex; align-items: center; gap: 8px; flex: 1 1 140px; min-width: 0; }
+.cname b { font: 600 22px var(--font-display); overflow-wrap: anywhere; } .cname small { color: var(--muted); font-weight: 600; }
+.cico { flex: none; width: 26px; height: 20px; border-radius: 3px 7px 7px 7px; background: var(--fc); border: 2px solid var(--edge); }
+.swatches { display: flex; gap: 10px; flex-wrap: wrap; padding: 4px 0; }
+.sw { width: 36px; height: 36px; border-radius: 10px; border: 2px solid var(--edge); background: var(--fc); cursor: pointer; padding: 0; }
+.sw.on { outline: 3px solid var(--focus); outline-offset: 2px; border-color: var(--ink); }
+.libempty { text-align: center; padding: 34px 16px 26px; display: flex; flex-direction: column; align-items: center; gap: 8px; border: 2px dashed var(--line2); border-radius: 24px; margin-top: 10px; }
+.libempty > span { font-size: 54px; line-height: 1; } .libempty strong { font: 500 20px var(--font-display); } .libempty p { margin: 0; max-width: 46ch; color: var(--muted); }
+.lhints { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 8px; }
+.lhints i { font-style: normal; font-weight: 600; padding: 6px 14px; border-radius: 999px; background: var(--lav); color: var(--on); border: 2px solid var(--edge); }
+.lsheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 35; padding: 16px max(16px, env(safe-area-inset-left, 0px)) calc(16px + env(safe-area-inset-bottom, 0px));
+  background: var(--surface); border-top: 3px solid var(--btn-edge); box-shadow: 0 -6px 0 var(--shadow); display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+body.has-player .lsheet { bottom: 84px; }
+.lsheet .finfo { flex: 1 1 260px; padding-right: 40px; }
+.lsheet .lsform { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: flex-end; flex: 1; padding-right: 40px; }
+.lsheet .lsform .field { flex: 1 1 200px; }
+.lclose { position: absolute; right: max(12px, env(safe-area-inset-right, 0px)); top: 10px; width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--edge); background: var(--bg); color: var(--ink); font-weight: 700; cursor: pointer; }
+body:has(.lsheet) .wrap { padding-bottom: 150px; }
+.pdfwrap { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.pgph { background: #fff; border-radius: 4px; box-shadow: 0 2px 0 var(--shadow), 0 0 0 1px var(--line2); max-width: 100%; overflow: hidden; }
+.pgph canvas { display: block; }
+.pdlg { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 16px; background: rgba(40, 16, 50, .55); }
+.pdlg[hidden] { display: none; }
+.pcard { width: min(440px, 100%); background: var(--surface); border: 3px solid var(--btn-edge); border-radius: 22px; padding: 18px; box-shadow: 6px 6px 0 var(--shadow); display: flex; flex-direction: column; gap: 10px; }
+.pcard h3 { margin: 0; font: 500 20px var(--font-display); overflow-wrap: anywhere; } .pcard p { margin: 0; }
+.pbtns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+#printarea { display: none; }
+@media print {
+  body.printing { background: #fff !important; padding: 0 !important; }
+  body.printing > *:not(#printarea) { display: none !important; }
+  body.printing #printarea { display: block !important; }
+  @page { margin: 0; }
+  .pp { height: 100vh; display: flex; align-items: center; justify-content: center; break-after: page; page-break-after: always; overflow: hidden; }
+  .pp:last-child { break-after: auto; page-break-after: auto; }
+  .pp img { max-width: 100%; max-height: 100vh; object-fit: contain; }
+}
+@media (max-width: 760px) { .lgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; } .fgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; } .lthumb { height: 112px; }
+  .libbtns { width: 100%; } .libbtns .btn { flex: 1 1 auto; text-align: center; justify-content: center; } .fold { height: 138px; } .ffront { height: 70px; } .ffront b { font-size: 16px; } }
+
+/* ---- type: calligraphy title, rounded thin headings, rounded sub-headings, soft body ---- */
+.greet { font-family: var(--font-title); font-weight: 400; font-size: clamp(40px, 9vw, 62px); line-height: 1.05; color: var(--ink); text-shadow: 2px 2px 0 var(--lav); margin-top: 6px; letter-spacing: .01em; }
+.brandchip { font: 500 17px var(--font-display); padding: 0 12px 2px; transform: rotate(-2deg); }
+.lede, .field > span, .dlabel, .abtitle small, .grid thead th small, .wtable thead th, .lmeta, .sync, .themebtn, .crumbs small, .lh small, .stat-label { font-family: var(--font-sub); }
+.lede { font-weight: 400; font-size: 15px; }
+.field > span { font-weight: 500; font-size: 12.5px; letter-spacing: .01em; }
+body { font-weight: 400; }
+h1, h2 { letter-spacing: -.005em; }
+.dhead .greet2 { font-family: var(--font-title); font-weight: 400; font-size: 34px; line-height: 1.05; text-shadow: 2px 2px 0 var(--lav); }
+.themebtn { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 13px; color: var(--ink); background: var(--surface); border: 2px solid var(--edge);
   border-radius: 999px; padding: 3px 12px; box-shadow: 2px 2px 0 var(--shadow); cursor: pointer; }
 .themebtn:hover { background: var(--row-hover); }
 </style>
@@ -444,7 +599,11 @@ body.has-player .toastwrap { bottom: calc(120px + env(safe-area-inset-bottom, 0p
 <body>
 <main class="wrap" id="app"></main>
 <div class="toastwrap" aria-live="polite"><div class="toast" id="toast" hidden></div></div>
-<div class="docview" id="docview" role="dialog" aria-modal="true" aria-labelledby="doctitle" hidden><div class="dvbar"><b id="doctitle"></b><span class="dvzoom"><button type="button" class="btn ghost small" id="dzout" aria-label="Zoom out">−</button><span id="dzlabel">100%</span><button type="button" class="btn ghost small" id="dzin" aria-label="Zoom in">+</button><button type="button" class="btn ghost small" id="dzfit">Fit</button></span><button type="button" class="btn ghost small" id="docdl">Download</button><button type="button" class="btn small" id="docclose">Close</button></div><div class="dvscroll" id="docbody"></div></div>
+<div class="pdlg" id="pdlg" role="dialog" aria-modal="true" aria-labelledby="pdtitle" hidden><div class="pcard"><h3 id="pdtitle">Print</h3><p id="pdinfo" class="hint"></p>
+<label class="field"><span>Pages to print</span><input type="text" id="prRange" placeholder="All pages" autocomplete="off"></label><p class="hint">Leave empty to print every page, or type for example 1-3, 5.</p><p id="pdstat" class="hint" role="status" hidden></p>
+<div class="pbtns"><button type="button" class="btn" id="pdgo">Print</button><button type="button" class="btn ghost" id="pdno">Cancel</button></div></div></div>
+<div id="printarea" aria-hidden="true"></div>
+<div class="docview" id="docview" role="dialog" aria-modal="true" aria-labelledby="doctitle" hidden><div class="dvbar"><b id="doctitle"></b><span class="dvzoom"><button type="button" class="btn ghost small" id="dzout" aria-label="Zoom out">−</button><span id="dzlabel">100%</span><button type="button" class="btn ghost small" id="dzin" aria-label="Zoom in">+</button><button type="button" class="btn ghost small" id="dzfit">Fit</button></span><button type="button" class="btn small" id="docprint" hidden>🖨 Print</button><button type="button" class="btn ghost small" id="docdl">Download</button><button type="button" class="btn small" id="docclose">Close</button></div><div class="dvscroll" id="docbody"></div></div>
 <div class="player" id="player" hidden><div class="pinfo"><span class="plabel">Now playing</span><b id="ptitle"></b></div><audio id="audio" controls preload="none"></audio><button type="button" class="btn ghost small" id="pclose">Close</button></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -553,7 +712,7 @@ function exportLines(rows) {
   };
 
   const data = {}; COLLS.forEach(c => { data[c] = new Map(); });
-  data.files = new Map();
+  data.files = new Map(); data.folders = new Map();
   const dirty = new Set();
   const synced = {};
   const subs = {};
@@ -571,11 +730,15 @@ function exportLines(rows) {
     let m = document.querySelector('meta[name="color-scheme"]');
     if (!m) { m = document.createElement('meta'); m.name = 'color-scheme'; document.head.appendChild(m); }
     m.content = themeMode === 'dark' ? 'dark' : 'only light';
+    let tc = document.querySelector('meta[name="theme-color"]');
+    if (!tc) { tc = document.createElement('meta'); tc.name = 'theme-color'; document.head.appendChild(tc); }
+    tc.content = themeMode === 'dark' ? '#2A1C38' : '#FFFDFE';
   }
   applyTheme();
   const now = new Date();
   const ui = {
     tab: lsGet('reg-tab') || 'attendance',
+    drawer: false,
     classId: lsGet('reg-class') || null,
     lang: lsGet('reg-lang') === 'id' ? 'id' : 'en',
     ym: { y: now.getFullYear(), m: now.getMonth() },
@@ -675,7 +838,7 @@ function exportLines(rows) {
     slowT = setTimeout(() => { ready = true; if (sync !== 'ok') sync = 'slow'; scheduleRender(); }, 10000);
     ['classes', 'students', 'meetings', 'scores', 'settings'].forEach(n => watch(n, db.collection(n)));
     watchAttendance(); watchWork();
-    if (kind === 'firebase') watch('files', db.collection('files'));
+    if (kind === 'firebase') { watch('files', db.collection('files')); watch('folders', db.collection('folders')); }
   }
   function stopWatching() {
     clearTimeout(slowT);
@@ -704,7 +867,7 @@ function exportLines(rows) {
       fbAuth.onAuthStateChanged(user => {
         stopWatching();
         if (user) { authState = 'in'; db = fbStore; startWatching(); }
-        else { authState = 'out'; db = null; COLLS.forEach(n => { data[n] = new Map(); }); data.files = new Map(); ready = true; }
+        else { authState = 'out'; db = null; COLLS.forEach(n => { data[n] = new Map(); }); data.files = new Map(); data.folders = new Map(); ready = true; }
         scheduleRender();
       }, () => { authState = 'out'; ready = true; scheduleRender(); });
       return;
@@ -756,9 +919,13 @@ function exportLines(rows) {
     return `<select id="${id}" ${name ? `name="${name}"` : ''} ${extra || ''} aria-label="Class day"><option value="">No day</option>${DAY_ORDER.map(d => `<option value="${d}" ${val === d ? 'selected' : ''}>${DAYS_LONG[d]}</option>`).join('')}</select>`;
   }
 
+  function greetingText() {
+    const h = new Date().getHours();
+    return (h < 5 || h >= 18 ? 'Good evening' : h < 11 ? 'Good morning' : h < 15 ? 'Welcome to class' : 'Good afternoon') + ', Ms Yesi!';
+  }
   function headerHTML() {
     const showSync = !(kind === 'firebase' && authState !== 'in') && !fatal;
-    return `<header class="top"><div><h1>Ms Yesi's <span class="hl">Teaching Journal</span></h1><p class="lede">Attendance, speaking scores, feedback notes and exam files for your classes.</p></div>
+    return `<header class="top"><div><span class="hl brandchip">Teaching Journal</span><h1 class="greet">${esc(greetingText())}</h1><p class="lede">Attendance, speaking scores, feedback notes, work hours and your library.</p></div>
       <div class="shapes" aria-hidden="true"><i></i><i></i><i></i><i></i><i>♥</i></div>
       <div class="topright">${showSync ? `<p class="sync" data-s="${sync}"><span class="dot"></span>${esc(SYNC[sync])}</p>` : ''}<button type="button" class="themebtn" data-act="theme" aria-pressed="${themeMode === 'dark'}" title="Switch between light and dark mode">${themeMode === 'dark' ? '☀️ Light mode' : '🌙 Dark mode'}</button>${kind === 'firebase' && authState === 'in' ? '<button type="button" class="btn ghost small" data-act="signout">Sign out</button>' : ''}</div></header>`;
   }
@@ -776,12 +943,33 @@ function exportLines(rows) {
       <p class="err" role="alert">${esc(loginErr)}</p>
       <button type="submit" class="btn"${loginBusy ? ' disabled' : ''}>${loginBusy ? 'Signing in…' : 'Sign in'}</button></form></div>`;
   }
+  const NAVICON = { attendance: '📋', scores: '⭐', library: '📚', work: '⏱️', setup: '🏫' };
+  function setDrawer(open) {
+    ui.drawer = !!open;
+    const d = document.getElementById('drawer'), sc = document.getElementById('scrim'), b = document.getElementById('burger');
+    if (d) d.classList.toggle('open', ui.drawer);
+    if (sc) sc.classList.toggle('open', ui.drawer);
+    if (b) b.setAttribute('aria-expanded', String(ui.drawer));
+    document.body.style.overflow = ui.drawer ? 'hidden' : '';
+  }
   function navHTML() {
     const t = [['attendance', 'Attendance'], ['scores', 'Scores and notes']];
-    if (kind === 'firebase') t.push(['library', 'Exam library']);
+    if (kind === 'firebase') t.push(['library', 'Library']);
     t.push(['work', 'Work hours']);
     t.push(['setup', 'Classes and students']);
-    return `<nav class="tabs" role="tablist">${t.map(([k, l]) => `<button type="button" role="tab" class="tab" data-t="${k}" aria-selected="${ui.tab === k}" data-act="tab" data-tab="${k}">${l}</button>`).join('')}</nav>`;
+    const cur = t.find(([k]) => k === ui.tab) || t[0];
+    const open = ui.drawer ? ' open' : '';
+    const desk = `<nav class="tabs" role="tablist">${t.map(([k, l]) => `<button type="button" role="tab" class="tab" data-t="${k}" aria-selected="${ui.tab === k}" data-act="tab" data-tab="${k}">${l}</button>`).join('')}</nav>`;
+    const bar = `<div class="appbar"><button type="button" class="burger" id="burger" data-act="menu" aria-label="Open menu" aria-expanded="${!!ui.drawer}"><i></i><i></i><i></i></button>
+      <div class="abtitle"><small>Teaching Journal</small><b>${NAVICON[cur[0]]} ${esc(cur[1])}</b></div><span class="abdot" data-s="${sync}" title="${esc(SYNC[sync] || '')}"></span></div>`;
+    const drawer = `<div class="scrim${open}" id="scrim" data-act="closemenu"></div>
+      <aside class="drawer${open}" id="drawer" aria-label="Menu"><div class="dhead"><span class="hl">Teaching Journal</span><b class="greet2">${esc(greetingText())}</b></div>
+      <div class="dlabel">Go to</div>
+      ${t.map(([k, l]) => `<button type="button" class="ditem" data-t="${k}" data-act="tab" data-tab="${k}"${ui.tab === k ? ' aria-current="page"' : ''}><span class="ic">${NAVICON[k]}</span>${l}</button>`).join('')}
+      <div class="dfoot"><button type="button" class="ditem plain" data-act="theme"><span class="ic">${themeMode === 'dark' ? '☀️' : '🌙'}</span>${themeMode === 'dark' ? 'Light mode' : 'Dark mode'}</button>
+      ${kind === 'firebase' && authState === 'in' ? '<button type="button" class="ditem plain" data-act="signout"><span class="ic">🚪</span>Sign out</button>' : ''}
+      ${(kind === 'firebase' && authState !== 'in') || fatal ? '' : `<p class="dstat" data-s="${sync}"><span class="dot"></span>${esc(SYNC[sync] || '')}</p>`}</div></aside>`;
+    return desk + bar + drawer;
   }
   function barHTML(c) {
     let h = `<div class="bar"><label class="field"><span>Class</span><select id="classSel">${classesSorted().map(x => `<option value="${esc(x.id)}" ${x.id === c.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></label>`;
@@ -906,13 +1094,15 @@ function exportLines(rows) {
 
   /* ---------- exam library (files are saved online in small pieces inside the free database) ---------- */
   const LIB = { maxBytes: 25 * 1024 * 1024, chunk: 512 * 1024 };
-  const CATS = ['Mid test', 'Final test'];
-  const LEVELS = ['Beginner', 'Elementary', 'Pre-Intermediate', 'Intermediate', 'Upper-Intermediate', 'Advanced'];
   const MIME = { mp3: 'audio/mpeg', m4a: 'audio/mp4', wav: 'audio/wav', ogg: 'audio/ogg', oga: 'audio/ogg', opus: 'audio/ogg', aac: 'audio/aac', flac: 'audio/flac', weba: 'audio/webm',
-    pdf: 'application/pdf', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp', mp4: 'video/mp4', txt: 'text/plain',
+    pdf: 'application/pdf', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp', mp4: 'video/mp4', txt: 'text/plain', epub: 'application/epub+zip',
     doc: 'application/msword', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' };
-  const KIND_LABEL = { audio: 'Audio', pdf: 'PDF', image: 'Image', video: 'Video', text: 'Text', doc: 'Word', sheet: 'Sheet', slides: 'Slides', file: 'File' };
-  const lib = { pending: [], uploading: null, level: '', cat: '', sel: null, q: '', edit: null, loading: {}, urls: new Map(), inflight: new Map(), links: {}, playing: null };
+  const KIND_LABEL = { audio: 'Audio', pdf: 'PDF', image: 'Image', video: 'Video', text: 'Text', doc: 'Word', sheet: 'Sheet', slides: 'Slides', book: 'Book', link: 'Link', file: 'File' };
+  const KIND_ICON = { audio: '🎧', pdf: '📕', image: '🖼️', video: '🎬', text: '📝', doc: '📄', sheet: '📊', slides: '📽️', book: '📖', link: '🔗', file: '📎' };
+  const FOLDER_COLORS = ['var(--lav)', 'var(--rose)', 'var(--fill-green)', 'var(--peach)', 'var(--fill-yellow)', 'var(--fill-blue)'];
+  const PDFJS = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/build/';
+  const lib = { pending: [], uploading: null, sel: null, q: '', edit: null, loading: {}, urls: new Map(), inflight: new Map(), links: {}, playing: null,
+    folder: null, add: null, fEdit: null, fcolor: 0, pdfs: new Map(), printId: null };
   const extOf = n => { const m = /\.([a-z0-9]+)$/i.exec(n || ''); return m ? m[1].toLowerCase() : ''; };
   function kindOf(name, mime) {
     const e = extOf(name), m = mime || MIME[e] || '';
@@ -924,11 +1114,10 @@ function exportLines(rows) {
     if (['doc', 'docx', 'odt', 'rtf'].includes(e)) return 'doc';
     if (['xls', 'xlsx', 'csv', 'ods'].includes(e)) return 'sheet';
     if (['ppt', 'pptx', 'odp'].includes(e)) return 'slides';
+    if (['epub', 'mobi'].includes(e)) return 'book';
     return 'file';
   }
   const fmtSize = n => n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
-  const levelRank = l => l === 'Other' ? 200 : (LEVELS.indexOf(l) < 0 ? 100 : LEVELS.indexOf(l));
-  const levelSort = (a, b) => levelRank(a) - levelRank(b) || a.localeCompare(b);
   function b64ToBytes(b64) { const bin = atob(b64); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; }
   function blobToB64(blob) {
     return new Promise((res, rej) => {
@@ -938,9 +1127,50 @@ function exportLines(rows) {
       r.readAsDataURL(blob);
     });
   }
-  async function uploadOne(file, title, level, cat, idx, count) {
+  const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]);
+  let pdfjsP = null;
+  function loadPdfjs() {
+    if (!pdfjsP) {
+      pdfjsP = import(PDFJS + 'pdf.min.mjs').then(m => { m.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.mjs'; return m; });
+      pdfjsP.catch(() => { pdfjsP = null; });
+    }
+    return pdfjsP;
+  }
+  const THUMB_W = 260;
+  const newCanvas = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; };
+  async function pdfThumb(pdf) {
+    const page = await pdf.getPage(1), v1 = page.getViewport({ scale: 1 }), vp = page.getViewport({ scale: THUMB_W / v1.width });
+    const c = newCanvas(vp.width, vp.height), ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+    await page.render({ canvasContext: ctx, canvas: c, viewport: vp }).promise;
+    return c.toDataURL('image/jpeg', 0.7);
+  }
+  async function makeThumb(file) {
+    const kind = kindOf(file.name, file.type), out = {};
+    const work = async () => {
+      if (kind === 'image') {
+        const bmp = await createImageBitmap(file), k = Math.max(THUMB_W / bmp.width, (THUMB_W * 0.75) / bmp.height), c = newCanvas(THUMB_W, THUMB_W * 0.75), ctx = c.getContext('2d');
+        ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+        ctx.drawImage(bmp, (c.width - bmp.width * k) / 2, (c.height - bmp.height * k) / 2, bmp.width * k, bmp.height * k);
+        out.thumb = c.toDataURL('image/jpeg', 0.72);
+      } else if (kind === 'pdf') {
+        const pdfjs = await loadPdfjs(), pdf = await pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
+        out.pages = pdf.numPages; out.thumb = await pdfThumb(pdf); pdf.destroy();
+      } else if (extOf(file.name) === 'docx') {
+        const rd = await unzip(await file.arrayBuffer()), x = await rd('word/document.xml');
+        if (x) {
+          const t = new TextDecoder().decode(x).replace(/<\/w:p>/g, '\n').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/\s*\n\s*/g, '\n').trim();
+          if (t) out.snip = t.slice(0, 220);
+        }
+      }
+    };
+    try { await withTimeout(work(), 20000); } catch (e) { /* no preview picture, a plain tile is shown instead */ }
+    return out;
+  }
+  async function uploadOne(file, title, folder, idx, count) {
     const id = uid('f-'), n = Math.max(1, Math.ceil(file.size / LIB.chunk)), written = [];
     try {
+      lib.uploading = { name: file.name, idx, count, done: 0, total: n, prep: true }; scheduleRender();
+      const extra = await makeThumb(file);
       for (let i = 0; i < n; i++) {
         const b64 = await blobToB64(file.slice(i * LIB.chunk, Math.min(file.size, (i + 1) * LIB.chunk)));
         await db.collection('fileChunks').doc(id + '_' + i).set({ fileId: id, i, d: b64 });
@@ -948,7 +1178,7 @@ function exportLines(rows) {
         lib.uploading = { name: file.name, idx, count, done: i + 1, total: n }; scheduleRender();
       }
       const mime = file.type || MIME[extOf(file.name)] || 'application/octet-stream';
-      const meta = { name: file.name, title, level, cat, mime, kind: kindOf(file.name, mime), size: file.size, chunks: n, addedAt: new Date().toISOString() };
+      const meta = Object.assign({ name: file.name, title, folder, mime, kind: kindOf(file.name, mime), size: file.size, chunks: n, addedAt: new Date().toISOString() }, extra);
       await db.collection('files').doc(id).set(meta);
       data.files.set(id, Object.assign({}, meta, { id }));
     } catch (e) {
@@ -956,20 +1186,49 @@ function exportLines(rows) {
       throw e;
     }
   }
+  const realFolder = () => (lib.folder && data.folders.has(lib.folder) ? lib.folder : '');
   async function uploadPending() {
     if (lib.uploading || !lib.pending.length || !db) return;
-    const level = (document.getElementById('upLevel').value || '').trim() || 'Other';
-    const cat = document.getElementById('upCat').value || CATS[0];
-    const list = lib.pending.slice(); let ok = 0;
-    lib.uploading = { name: list[0].name, idx: 1, count: list.length, done: 0, total: 1 }; render();
+    const folder = realFolder(), list = lib.pending.slice(); let ok = 0;
+    lib.uploading = { name: list[0].name, idx: 1, count: list.length, done: 0, total: 1, prep: true }; render();
     for (let k = 0; k < list.length; k++) {
       const f = list[k], title = f.name.replace(/\.[^.]+$/, '');
-      try { await uploadOne(f, title, level, cat, k + 1, list.length); ok++; lib.pending = lib.pending.filter(x => x !== f); }
+      try { await uploadOne(f, title, folder, k + 1, list.length); ok++; lib.pending = lib.pending.filter(x => x !== f); }
       catch (e) { toast('Could not upload ' + f.name + '. ' + explain(e)); break; }
     }
-    lib.uploading = null; lsSet('reg-uplevel', level); lsSet('reg-upcat', cat);
-    if (ok) toast(ok === 1 ? 'File uploaded.' : ok + ' files uploaded.');
+    lib.uploading = null;
+    if (ok) toast(ok === 1 ? 'File added to your library.' : ok + ' files added to your library.');
     render();
+  }
+  function normUrl(v) {
+    let u = String(v || '').trim(); if (!u) return null;
+    if (!/^[a-z][a-z0-9+.-]*:/i.test(u)) u = 'https://' + u;
+    try { const x = new URL(u); return (x.protocol === 'http:' || x.protocol === 'https:') && x.hostname.includes('.') ? x.href : null; } catch (e) { return null; }
+  }
+  const hostOf = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } };
+  async function addLink() {
+    const url = normUrl(document.getElementById('lkUrl').value);
+    if (!url) { toast('That link does not look right. Paste the full address, for example https://wordwall.net'); return; }
+    const title = (document.getElementById('lkTitle').value || '').trim() || hostOf(url), id = uid('f-');
+    const meta = { name: hostOf(url), title, folder: realFolder(), url, mime: '', kind: 'link', size: 0, chunks: 0, addedAt: new Date().toISOString() };
+    data.files.set(id, Object.assign({}, meta, { id })); lib.add = null; scheduleRender();
+    try { await db.collection('files').doc(id).set(meta); toast('Link saved.'); } catch (e) { data.files.delete(id); toast('Could not save the link. ' + explain(e)); scheduleRender(); }
+  }
+  async function saveFolder(editId) {
+    const name = (document.getElementById('fdName').value || '').trim();
+    if (!name) { toast('Type a name for the folder.'); return; }
+    const id = editId || uid('d-'), old = data.folders.get(id) || {};
+    const body = clean(Object.assign({}, old, { name, color: lib.fcolor, createdAt: old.createdAt || new Date().toISOString() })); delete body.id;
+    data.folders.set(id, Object.assign({}, body, { id })); lib.add = null; lib.fEdit = null; if (!editId) lib.folder = id; scheduleRender();
+    try { await db.collection('folders').doc(id).set(body); } catch (e) { toast('Could not save the folder. ' + explain(e)); }
+  }
+  async function deleteFolder(id) {
+    const items = [...data.files.values()].filter(f => f.folder === id);
+    data.folders.delete(id); items.forEach(f => data.files.set(f.id, Object.assign({}, f, { folder: '' }))); lib.folder = null; scheduleRender();
+    try {
+      for (const f of items) { const b = clean(Object.assign({}, f, { folder: '' })); delete b.id; await db.collection('files').doc(f.id).set(b); }
+      await db.collection('folders').doc(id).delete(); toast(items.length ? 'Folder deleted. Its files moved back to the main library.' : 'Folder deleted.');
+    } catch (e) { toast('Could not delete the folder. ' + explain(e)); }
   }
   function getUrl(id) {
     if (lib.urls.has(id)) return Promise.resolve(lib.urls.get(id));
@@ -1028,9 +1287,14 @@ function exportLines(rows) {
   async function saveFile(id) {
     const meta = data.files.get(id); if (!meta) return;
     const title = (document.getElementById('edTitle').value || '').trim() || meta.name;
-    const level = (document.getElementById('edLevel').value || '').trim() || 'Other';
-    const cat = document.getElementById('edCat').value;
-    const body = clean(Object.assign({}, meta, { title, level, cat })); delete body.id;
+    const fsel = document.getElementById('edFolder'), folder = fsel ? fsel.value : (meta.folder || '');
+    const patch = { title, folder };
+    if (meta.kind === 'link') {
+      const url = normUrl(document.getElementById('edUrl').value);
+      if (!url) { toast('That link does not look right. Paste the full address, for example https://wordwall.net'); return; }
+      patch.url = url; patch.name = hostOf(url);
+    }
+    const body = clean(Object.assign({}, meta, patch)); delete body.id;
     data.files.set(id, Object.assign({}, body, { id })); lib.edit = null; scheduleRender();
     try { await db.collection('files').doc(id).set(body); } catch (e) { toast('Could not save that change. ' + explain(e)); }
   }
@@ -1046,6 +1310,114 @@ function exportLines(rows) {
       toast('File deleted.');
     } catch (e) { toast('Could not delete that file. ' + explain(e)); }
   }
+  /* ---------- PDF reader and printing (pdf.js is loaded from the internet the first time it is needed) ---------- */
+  async function getPdf(id) {
+    if (lib.pdfs.has(id)) return lib.pdfs.get(id);
+    const pdfjs = await loadPdfjs(), url = await getUrl(id), buf = await (await fetch(url)).arrayBuffer();
+    const pdf = await pdfjs.getDocument({ data: new Uint8Array(buf) }).promise;
+    lib.pdfs.set(id, pdf);
+    while (lib.pdfs.size > 2) { const k = lib.pdfs.keys().next().value; try { lib.pdfs.get(k).destroy(); } catch (e) {} lib.pdfs.delete(k); }
+    ensureThumb(id, pdf);
+    return pdf;
+  }
+  async function ensureThumb(id, pdf) {
+    const meta = data.files.get(id); if (!meta || meta.thumb) return;
+    try {
+      const thumb = await pdfThumb(pdf), body = clean(Object.assign({}, meta, { thumb, pages: pdf.numPages })); delete body.id;
+      data.files.set(id, Object.assign({}, body, { id })); scheduleRender(); await db.collection('files').doc(id).set(body);
+    } catch (e) {}
+  }
+  const $id = x => document.getElementById(x);
+  function parsePages(text, n) {
+    const t = String(text || '').trim(); if (!t) return Array.from({ length: n }, (_, i) => i + 1);
+    const out = new Set();
+    for (const part of t.split(/[\s,;]+/).filter(Boolean)) {
+      const m = /^(\d+)(?:\s*[-–]\s*(\d+))?$/.exec(part); if (!m) return null;
+      const a = Number(m[1]), b = m[2] ? Number(m[2]) : a;
+      if (a < 1 || b < a || b > n) return null;
+      for (let i = a; i <= b; i++) out.add(i);
+    }
+    return out.size ? [...out].sort((x, y) => x - y) : null;
+  }
+  const pdfUi = { obs: null, id: null, vp1: null, pdf: null };
+  function pdfLayout() {
+    const sc = $id('docbody'), box = sc.querySelector('.pdfwrap'); if (!box || !pdfUi.pdf) return;
+    const W = Math.round(Math.max(240, Math.min(sc.clientWidth - 24, 900)) * docUi.zoom), H = Math.round(W * pdfUi.vp1.height / pdfUi.vp1.width);
+    if (pdfUi.obs) pdfUi.obs.disconnect();
+    pdfUi.obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { pdfUi.obs.unobserve(e.target); renderPdfPage(e.target, W); } }), { root: sc, rootMargin: '700px 0px' });
+    box.querySelectorAll('.pgph').forEach(ph => { ph.dataset.done = ''; ph.textContent = ''; ph.style.width = W + 'px'; ph.style.height = H + 'px'; pdfUi.obs.observe(ph); });
+    const z = $id('dzlabel'); if (z) z.textContent = Math.round(docUi.zoom * 100) + '%';
+  }
+  async function renderPdfPage(ph, W) {
+    if (ph.dataset.done) return; ph.dataset.done = '1'; const my = pdfUi.id, pdf = pdfUi.pdf;
+    try {
+      const page = await pdf.getPage(Number(ph.dataset.n)), v1 = page.getViewport({ scale: 1 }), dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const vp = page.getViewport({ scale: W / v1.width * dpr }), c = newCanvas(vp.width, vp.height), ctx = c.getContext('2d');
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+      await page.render({ canvasContext: ctx, canvas: c, viewport: vp }).promise;
+      if (pdfUi.id !== my || ph.dataset.done !== '1') return;
+      c.style.width = W + 'px'; c.style.height = 'auto'; ph.textContent = ''; ph.style.height = 'auto'; ph.append(c);
+    } catch (e) { ph.dataset.done = ''; }
+  }
+  async function viewPdf(id) {
+    const meta = data.files.get(id); if (!meta) return;
+    const box = $id('docview'), scroll = $id('docbody'), mySeq = ++docUi.seq;
+    $id('doctitle').textContent = meta.title || meta.name; docUi.id = id; docUi.zoom = 1; docUi.page = null; docUi.mode = 'pdf';
+    $id('docprint').hidden = false; scroll.textContent = ''; scroll.append(mk0('p', 'dvmsg', 'Opening your PDF…'));
+    box.hidden = false; document.body.classList.add('noscroll');
+    try {
+      const pdf = await getPdf(id); if (mySeq !== docUi.seq) return;
+      const first = await pdf.getPage(1), wrap = mk0('div', 'pdfwrap');
+      pdfUi.pdf = pdf; pdfUi.id = id; pdfUi.vp1 = first.getViewport({ scale: 1 });
+      for (let i = 1; i <= pdf.numPages; i++) { const ph = mk0('div', 'pgph'); ph.dataset.n = i; wrap.append(ph); }
+      scroll.textContent = ''; scroll.append(wrap); $id('doctitle').textContent = (meta.title || meta.name) + ' · ' + pdf.numPages + (pdf.numPages === 1 ? ' page' : ' pages');
+      pdfLayout(); scroll.scrollTop = 0;
+    } catch (e) {
+      if (mySeq !== docUi.seq) return;
+      scroll.textContent = ''; scroll.append(mk0('p', 'dvmsg', 'This PDF could not be shown here. Check your internet connection, or use Download.'));
+    }
+  }
+  function openPrint(id) {
+    const meta = data.files.get(id); if (!meta) return;
+    lib.printId = id; $id('pdtitle').textContent = 'Print: ' + (meta.title || meta.name);
+    $id('prRange').value = ''; $id('pdstat').hidden = true; $id('pdgo').disabled = true; $id('pdinfo').textContent = 'Loading the file…';
+    $id('pdlg').hidden = false;
+    getPdf(id).then(pdf => {
+      if (lib.printId !== id) return;
+      $id('pdinfo').textContent = 'This file has ' + pdf.numPages + (pdf.numPages === 1 ? ' page.' : ' pages.'); $id('pdgo').disabled = false; $id('prRange').focus();
+    }).catch(() => { if (lib.printId === id) $id('pdinfo').textContent = 'Could not load the file. Check your internet connection and try again.'; });
+  }
+  function closePrintDlg() { $id('pdlg').hidden = true; lib.printId = null; }
+  let printUrls = [];
+  function clearPrint() {
+    document.body.classList.remove('printing'); const a = $id('printarea'); if (a) a.textContent = '';
+    printUrls.forEach(u => URL.revokeObjectURL(u)); printUrls = [];
+  }
+  async function pageImage(pdf, n) {
+    const page = await pdf.getPage(n), v1 = page.getViewport({ scale: 1 }), k = Math.min(1240 / v1.width, 2400 / v1.height, 3);
+    const vp = page.getViewport({ scale: k }), c = newCanvas(vp.width, vp.height), ctx = c.getContext('2d');
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+    await page.render({ canvasContext: ctx, canvas: c, viewport: vp }).promise;
+    const blob = await new Promise(res => c.toBlob(res, 'image/jpeg', 0.92)); c.width = c.height = 1;
+    return URL.createObjectURL(blob);
+  }
+  async function doPrint() {
+    const id = lib.printId, st = $id('pdstat'), go = $id('pdgo'); if (!id) return;
+    go.disabled = true; st.hidden = false;
+    try {
+      const pdf = await getPdf(id), pages = parsePages($id('prRange').value, pdf.numPages);
+      if (!pages) { st.textContent = 'Check the page numbers. This file has ' + pdf.numPages + ' pages. Example: 1-3, 5'; go.disabled = false; return; }
+      clearPrint(); const area = $id('printarea');
+      for (let k = 0; k < pages.length; k++) {
+        st.textContent = 'Preparing page ' + (k + 1) + ' of ' + pages.length + '…';
+        const url = await pageImage(pdf, pages[k]); printUrls.push(url);
+        const d = mk0('div', 'pp'), im = new Image(); im.src = url; try { await im.decode(); } catch (e) {} d.append(im); area.append(d);
+      }
+      closePrintDlg(); document.body.classList.add('printing');
+      setTimeout(() => { try { window.print(); } catch (e) { clearPrint(); toast('Your browser could not open the print window.'); } }, 80);
+    } catch (e) { st.textContent = 'Could not prepare this file for printing. Check your internet connection and try again.'; go.disabled = false; }
+  }
+  window.addEventListener('afterprint', clearPrint);
   /* ---------- Word viewer (.docx): reads the file inside the page, nothing is sent anywhere ---------- */
   async function unzip(buf) {
     const dv = new DataView(buf), u8 = new Uint8Array(buf);
@@ -1371,8 +1743,9 @@ function exportLines(rows) {
       });
     });
   }
-  const docUi = { imgs: [], id: null, seq: 0, zoom: 1, page: null, fitW: 1 };
+  const docUi = { imgs: [], id: null, seq: 0, zoom: 1, page: null, fitW: 1, mode: 'doc' };
   function docFit() {
+    if (docUi.mode === 'pdf') { pdfLayout(); return; }
     const sc = document.getElementById('docbody'), pg = docUi.page, fit = document.getElementById('docfit'); if (!pg || !fit) return;
     const avail = sc.clientWidth - 24, pw = pg.offsetWidth || 1; docUi.fitW = Math.min(1, avail / pw);
     const k = docUi.fitW * docUi.zoom; pg.style.transform = 'scale(' + k + ')';
@@ -1384,6 +1757,7 @@ function exportLines(rows) {
     const box = document.getElementById('docview'), scroll = document.getElementById('docbody'), mySeq = ++docUi.seq;
     document.getElementById('doctitle').textContent = meta.title || meta.name; docUi.id = id; docUi.zoom = 1; docUi.page = null;
     scroll.textContent = ''; const msg = mk0('p', 'dvmsg', 'Opening your file…'); scroll.append(msg);
+    docUi.mode = 'doc'; $id('docprint').hidden = true;
     box.hidden = false; document.body.classList.add('noscroll');
     try {
       const url = await getUrl(id), buf = await (await fetch(url)).arrayBuffer(), fit = mk0('div', 'docfit'); fit.id = 'docfit';
@@ -1400,7 +1774,8 @@ function exportLines(rows) {
   }
   function mk0(tag, cls, txt) { const e = document.createElement(tag); e.className = cls; if (txt) e.textContent = txt; return e; }
   function closeDoc() {
-    docUi.seq++; docUi.imgs.forEach(u => URL.revokeObjectURL(u)); docUi.imgs = []; docUi.id = null; docUi.page = null;
+    docUi.seq++; docUi.imgs.forEach(u => URL.revokeObjectURL(u)); docUi.imgs = []; docUi.id = null; docUi.page = null; docUi.mode = 'doc';
+    if (pdfUi.obs) { pdfUi.obs.disconnect(); pdfUi.obs = null; } pdfUi.id = null; pdfUi.pdf = null;
     const box = document.getElementById('docview'); if (box) box.hidden = true;
     const b = document.getElementById('docbody'); if (b) b.textContent = '';
     document.body.classList.remove('noscroll');
@@ -1532,72 +1907,108 @@ function exportLines(rows) {
   }
   function primaryOf(f) {
     const kind = f.kind || kindOf(f.name, f.mime);
+    if (kind === 'link') return ['libgo', 'Open link'];
     if (kind === 'audio') return ['libplay', 'Play'];
+    if (kind === 'pdf') return ['libpdf', 'View'];
     if (kind === 'doc' && extOf(f.name) === 'docx') return ['libview', 'View'];
-    if (['pdf', 'image', 'video', 'text'].includes(kind)) return ['libopen', 'Open'];
+    if (['image', 'video', 'text'].includes(kind)) return ['libopen', 'Open'];
     return ['libdl', 'Download'];
   }
-  function bookHTML(f) {
-    const id = esc(f.id), kind = f.kind || kindOf(f.name, f.mime), ld = lib.loading[f.id], playing = lib.playing === f.id, sel = lib.sel === f.id;
-    const [act, label] = primaryOf(f), hh = hash(f.id), h = [126, 136, 146][hh % 3], w = [112, 120, 128][(hh >> 3) % 3];
-    const cat = f.cat === 'Mid test' ? 'mid' : f.cat === 'Final test' ? 'final' : 'none';
-    return `<div class="slot"><div class="book cat-${cat}${sel ? ' sel' : ''}${playing ? ' playing' : ''}" style="height:${h}px;width:${w}px" role="group" aria-label="${esc(f.title || f.name)}">
-      <span class="bk kind-${esc(kind)}">${esc(KIND_LABEL[kind] || 'File')}</span>${playing ? '<span class="bnote" aria-label="Playing">♪</span>' : ''}
-      <button type="button" class="bt" data-act="libsel" data-f="${id}" aria-expanded="${sel}">${esc(f.title || f.name)}</button>
-      <button type="button" class="bgo" data-act="${act}" data-f="${id}"${ld ? ' disabled' : ''}>${ld ? ld.done + '/' + ld.total : playing && act === 'libplay' ? 'Again' : label}</button></div></div>`;
-  }
-  function trayHTML(f) {
-    const id = esc(f.id), kind = f.kind || kindOf(f.name, f.mime);
-    if (lib.edit === f.id) {
-      return `<div class="tray edit"><label class="field"><span>Title</span><input type="text" id="edTitle" data-keep value="${esc(f.title || f.name)}" autocomplete="off"></label>
-        <label class="field"><span>Level</span><input type="text" id="edLevel" data-keep list="levelList" value="${esc(f.level || '')}" autocomplete="off"></label>
-        <label class="field"><span>Category</span><select id="edCat" data-keep>${CATS.map(x => `<option ${f.cat === x ? 'selected' : ''}>${x}</option>`).join('')}<option value="" ${f.cat ? '' : 'selected'}>Not sorted</option></select></label>
-        <button type="button" class="btn small" data-act="libsave" data-f="${id}">Save</button><button type="button" class="btn ghost small" data-act="libcancel">Cancel</button></div>`;
+  const kindOfFile = f => f.kind || kindOf(f.name, f.mime);
+  const titleOf = f => f.title || f.name || 'Untitled';
+  function thumbHTML(f) {
+    const kind = kindOfFile(f);
+    if (kind === 'link') {
+      const host = hostOf(f.url);
+      return `<div class="lthumb tile k-link"><span class="lfav0">${esc((host || '?').charAt(0).toUpperCase())}</span>${host ? `<img class="fav" src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&amp;sz=128" alt="">` : ''}<span class="lhost">${esc(host)}</span></div>`;
     }
-    const ld = lib.loading[f.id], [act, label] = primaryOf(f);
-    let a = `<button type="button" class="btn small" data-act="${act}" data-f="${id}"${ld ? ' disabled' : ''}>${ld ? 'Loading ' + ld.done + ' / ' + ld.total : label}</button>`;
-    if (act !== 'libdl') a += `<button type="button" class="btn ghost small" data-act="libdl" data-f="${id}"${ld ? ' disabled' : ''}>Download</button>`;
-    if (lib.links[f.id]) a += `<a class="btn ghost small" href="${esc(lib.links[f.id])}" target="_blank" rel="noopener">Open file</a>`;
-    a += `<button type="button" class="btn ghost small" data-act="libedit" data-f="${id}">Edit</button><button type="button" class="btn ghost small danger" data-act="libdel" data-f="${id}">${armed === 'lf:' + f.id ? 'Tap again to delete' : 'Delete'}</button>`;
-    const when = f.addedAt ? ' · ' + fmt(String(f.addedAt).slice(0, 10), { day: 'numeric', month: 'short', year: 'numeric' }) : '';
-    return `<div class="tray"><div class="finfo"><div class="ftitle">${esc(f.title || f.name)}</div><div class="fmeta">${esc(f.name)} · ${fmtSize(f.size || 0)}${esc(when)}${extOf(f.name) === 'doc' ? ' · Old .doc format: save it as .docx in Word and upload again to view it here' : ''}</div></div><div class="factions">${a}</div></div>`;
+    if (f.thumb) return `<div class="lthumb"><img class="pic" src="${esc(f.thumb)}" alt=""></div>`;
+    if (f.snip) return `<div class="lthumb paper"><div class="lsnip">${esc(f.snip)}</div><span class="lbadge">DOCX</span></div>`;
+    return `<div class="lthumb tile k-${esc(kind)}"><span class="lico">${KIND_ICON[kind] || '📎'}</span><span class="lext">${esc((extOf(f.name) || kind).toUpperCase())}</span></div>`;
+  }
+  function cardHTML(f, extraLine) {
+    const kind = kindOfFile(f), id = esc(f.id), ld = lib.loading[f.id], [act, label] = primaryOf(f), playing = lib.playing === f.id;
+    const meta = kind === 'link' ? esc(f.name || hostOf(f.url)) : esc(KIND_LABEL[kind] || 'File') + (f.pages ? ' · ' + f.pages + ' p' : '') + ' · ' + fmtSize(f.size || 0);
+    return `<div class="lcard${lib.sel === f.id ? ' sel' : ''}${playing ? ' playing' : ''}"><button type="button" class="lthumbbtn" data-act="libsel" data-f="${id}" aria-expanded="${lib.sel === f.id}" aria-label="Options for ${esc(titleOf(f))}">${thumbHTML(f)}<span class="lmore" aria-hidden="true">⋯</span></button>
+      <div class="lbody"><b class="ltitle">${esc(titleOf(f))}</b><small class="lmeta">${meta}</small>${extraLine ? `<small class="lmeta">${esc(extraLine)}</small>` : ''}
+      <button type="button" class="btn small lgo" data-act="${act}" data-f="${id}"${ld ? ' disabled' : ''}>${ld ? ld.done + ' / ' + ld.total : playing && act === 'libplay' ? 'Again' : label}</button></div></div>`;
+  }
+  function folderTile(id, name, color, items) {
+    const peeks = items.filter(f => f.thumb).slice(0, 3);
+    return `<button type="button" class="fold" style="--fc:${color}" data-act="libfolder" data-f="${esc(id)}" aria-label="Open folder ${esc(name)}"><span class="fback"></span>
+      <span class="fpeek">${peeks.map((f, i) => `<i class="pk${i}" style="background-image:url('${esc(f.thumb)}')"></i>`).join('')}</span>
+      <span class="ffront"><b>${esc(name)}</b><small>${items.length} ${items.length === 1 ? 'item' : 'items'}</small></span></button>`;
+  }
+  function swatchHTML() {
+    return `<div class="swatches" role="radiogroup" aria-label="Folder color">${FOLDER_COLORS.map((c, i) => `<button type="button" class="sw${lib.fcolor === i ? ' on' : ''}" style="--fc:${c}" data-act="libcolor" data-i="${i}" role="radio" aria-checked="${lib.fcolor === i}" aria-label="Color ${i + 1}"></button>`).join('')}</div>`;
+  }
+  function folderForm(editId) {
+    const f = editId ? data.folders.get(editId) : null;
+    return `<form class="adder" data-form="folder" data-id="${esc(editId || '')}"><label class="field grow"><span>${editId ? 'Folder name' : 'New folder name'}</span><input type="text" id="fdName" data-keep maxlength="60" placeholder="e.g. Grade 7 books" autocomplete="off" value="${esc(f ? f.name : '')}"></label>
+      <div class="field grow"><span>Color</span>${swatchHTML()}</div>
+      <button type="submit" class="btn">${editId ? 'Save folder' : 'Create folder'}</button><button type="button" class="btn ghost" data-act="libcancelform">Cancel</button></form>`;
   }
   function libraryHTML() {
-    const files = [...data.files.values()];
-    const levels = [...new Set(files.map(f => f.level || 'Other'))].sort(levelSort);
-    if (lib.level && !levels.includes(lib.level)) lib.level = '';
-    const q = lib.q.trim().toLowerCase();
-    const shown = files.filter(f => (!lib.level || (f.level || 'Other') === lib.level) && (!lib.cat || (f.cat || '_') === lib.cat) && (!q || (String(f.title || '') + ' ' + String(f.name || '')).toLowerCase().includes(q)));
-    const sugg = [...new Set([...LEVELS, ...levels.filter(l => l !== 'Other'), ...classesSorted().map(c => c.name)])];
+    const files = [...data.files.values()], folders = [...data.folders.values()].sort((a, b) => String(a.name).localeCompare(String(b.name)));
+    const legacy = files.filter(f => f.folder === undefined), inF = id => files.filter(f => f.folder === id);
+    const loose = files.filter(f => f.folder !== undefined && !data.folders.has(f.folder));
+    if (lib.folder === '_exam' ? !legacy.length : lib.folder && !data.folders.has(lib.folder)) lib.folder = null;
+    const q = lib.q.trim().toLowerCase(), cur = lib.folder, fobj = cur && cur !== '_exam' ? data.folders.get(cur) : null;
     const up = lib.uploading, np = lib.pending.length;
-    let h = `<div class="adder"><label class="field grow"><span>Level</span><input type="text" id="upLevel" data-keep list="levelList" placeholder="e.g. Intermediate" autocomplete="off" value="${esc(lsGet('reg-uplevel') || '')}"></label>
-      <label class="field"><span>Category</span><select id="upCat" data-keep>${CATS.map(x => `<option ${(lsGet('reg-upcat') || CATS[0]) === x ? 'selected' : ''}>${x}</option>`).join('')}</select></label>
-      <label class="btn ghost">Choose files<input type="file" id="upFiles" class="vh" multiple></label>
-      <button type="button" class="btn" data-act="upload"${np && !up ? '' : ' disabled'}>${up ? 'Uploading…' : np ? 'Upload ' + np + ' file' + (np === 1 ? '' : 's') : 'Upload'}</button>
-      <datalist id="levelList">${sugg.map(x => `<option value="${esc(x)}"></option>`).join('')}</datalist></div>`;
-    if (np) h += `<div class="pend">${lib.pending.map((f, i) => `<span class="pitem">${esc(f.name)} <small>${fmtSize(f.size)}</small><button type="button" class="mini" data-act="pendrm" data-i="${i}" aria-label="Remove ${esc(f.name)}">×</button></span>`).join('')}</div>`;
-    if (up) h += `<div class="upl" role="status"><p>Uploading ${esc(up.name)} (file ${up.idx} of ${up.count}), part ${up.done} of ${up.total}</p><div class="track wide"><span style="width:${Math.round(up.done / up.total * 100)}%"></span></div></div>`;
-    h += `<p class="hint">Up to 25 MB per file. For audio, MP3 files are the smallest. Word (.docx) files can be read right here with View. Files stay saved in your account, so you can open or play them from any device.</p>`;
-    if (files.length) h += `<div class="bar"><label class="field"><span>Level</span><select id="libLevel"><option value="">All levels</option>${levels.map(l => `<option value="${esc(l)}" ${lib.level === l ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>
-      <label class="field"><span>Category</span><select id="libCat"><option value="">All categories</option>${CATS.map(x => `<option ${lib.cat === x ? 'selected' : ''}>${x}</option>`).join('')}${files.some(f => !f.cat) ? `<option value="_" ${lib.cat === '_' ? 'selected' : ''}>Not sorted</option>` : ''}</select></label>
-      <label class="field grow"><span>Search</span><input type="text" id="libQ" value="${esc(lib.q)}" placeholder="Type a title or file name" autocomplete="off"></label></div>`;
-    if (!files.length) return h + `<section class="case emptycase"><div class="sign">Your library</div><div class="shelf"><div class="books"></div></div><p class="emptynote"><strong>The shelves are empty</strong><br>Choose your exam papers and audio above. They are saved online, so you can open or play them from any device without uploading again.</p></section>`;
-    if (!shown.length) return h + empty('Nothing matches', 'Try another level or clear the search.');
-    const groups = {}; shown.forEach(f => { const l = f.level || 'Other'; (groups[l] = groups[l] || []).push(f); });
-    h += '<div class="shelves">';
-    Object.keys(groups).sort(levelSort).forEach(l => {
-      groups[l].sort((a, b) => String(a.title || a.name).localeCompare(String(b.title || b.name)));
-      h += `<section class="case" aria-label="${esc(l)} shelf"><div class="sign">${esc(l)} <small>${groups[l].length}</small></div>`;
-      [...CATS, ''].forEach(cat => {
-        const part = groups[l].filter(f => (f.cat || '') === cat); if (!part.length) return;
-        const picked = part.find(f => f.id === lib.sel);
-        h += `<div class="shelf"><span class="shelf-tag cat-${cat === 'Mid test' ? 'mid' : cat ? 'final' : 'none'}">${esc(cat || 'Not sorted yet')} · ${part.length}</span><div class="books">${part.map(bookHTML).join('')}</div>${picked ? trayHTML(picked) : ''}</div>`;
-      });
-      h += '</section>';
-    });
-    h += '</div>';
+    const where = cur === '_exam' ? 'Exam files' : fobj ? fobj.name : 'the main library';
+    let h = `<div class="libtools"><label class="field grow lsearch"><span>Search the whole library</span><input type="text" id="libQ" value="${esc(lib.q)}" placeholder="Type a title, file name or website" autocomplete="off"></label>
+      <div class="libbtns"><label class="btn${up ? ' disabled' : ''}">⬆ Upload files<input type="file" id="upFiles" class="vh" multiple${up ? ' disabled' : ''}></label>
+      <button type="button" class="btn ghost" data-act="libaddlink">🔗 Add link</button><button type="button" class="btn ghost" data-act="libaddfolder">📁 New folder</button></div></div>`;
+    if (lib.add === 'link') h += `<form class="adder" data-form="link"><label class="field grow"><span>Link (web address)</span><input type="text" id="lkUrl" data-keep inputmode="url" autocapitalize="off" placeholder="e.g. https://wordwall.net/..." autocomplete="off"></label>
+      <label class="field grow"><span>Name (optional)</span><input type="text" id="lkTitle" data-keep placeholder="e.g. Wordwall: past tense game" autocomplete="off"></label>
+      <button type="submit" class="btn">Save link</button><button type="button" class="btn ghost" data-act="libcancelform">Cancel</button></form>`;
+    if (lib.add === 'folder') h += folderForm(null);
+    if (lib.fEdit) h += folderForm(lib.fEdit);
+    if (np) h += `<div class="pend">${lib.pending.map((f, i) => `<span class="pitem">${esc(f.name)} <small>${fmtSize(f.size)}</small>${up ? '' : `<button type="button" class="mini" data-act="pendrm" data-i="${i}" aria-label="Remove ${esc(f.name)}">×</button>`}</span>`).join('')}</div>`;
+    if (up) h += `<div class="upl" role="status"><p>${up.prep ? 'Preparing' : 'Uploading'} ${esc(up.name)} (file ${up.idx} of ${up.count})${up.prep ? '' : ', part ' + up.done + ' of ' + up.total}</p><div class="track wide"><span style="width:${Math.round(up.done / up.total * 100)}%"></span></div></div>`;
+    if (q) {
+      const hits = files.filter(f => (titleOf(f) + ' ' + String(f.name || '') + ' ' + String(f.url || '')).toLowerCase().includes(q)).sort((a, b) => titleOf(a).localeCompare(titleOf(b)));
+      const fn = f => f.folder === undefined ? 'Exam files' : (data.folders.get(f.folder) || {}).name || '';
+      return h + `<h2 class="lh">Results <small>${hits.length}</small></h2>` + (hits.length ? `<div class="lgrid">${hits.map(f => cardHTML(f, fn(f) ? 'In: ' + fn(f) : '')).join('')}</div>` : empty('Nothing found', 'Try another word, or clear the search.')) + '';
+    }
+    if (cur) {
+      const items = (cur === '_exam' ? legacy : inF(cur)).sort((a, b) => titleOf(a).localeCompare(titleOf(b)));
+      h += `<div class="crumbs"><button type="button" class="btn ghost small" data-act="libroot">‹ Library</button><span class="cname"><span class="cico" style="--fc:${fobj ? FOLDER_COLORS[fobj.color] || FOLDER_COLORS[0] : 'var(--lav)'}"></span><b>${esc(cur === '_exam' ? 'Exam files' : fobj.name)}</b><small>${items.length}</small></span>
+        ${fobj ? `<button type="button" class="btn ghost small" data-act="libfedit">Rename or recolor</button><button type="button" class="btn ghost small danger" data-act="libfdel">${armed === 'lfd:' + cur ? 'Tap again to delete' : 'Delete folder'}</button>` : ''}</div>`;
+      if (cur === '_exam') h += `<p class="hint">These are the files you uploaded before folders existed. Tap the dots on a file, then Edit, to move it into a folder.</p>`;
+      return h + (items.length ? `<div class="lgrid">${items.map(f => cardHTML(f, f.folder === undefined && f.level ? f.level + (f.cat ? ' · ' + f.cat : '') : '')).join('')}</div>` : `<div class="libempty"><span>📂</span><strong>This folder is empty</strong><p>Use Upload files or Add link above. New items go into ${esc(where)}.</p></div>`)
+        + `<p class="hint">Items you add here go into ${esc(cur === '_exam' ? 'the main library' : where)}.</p>`;
+    }
+    if (!files.length && !folders.length) return h + `<div class="libempty"><span>📚</span><strong>Your library is empty</strong><p>Keep your books, worksheets and the links you use for games and websites here, sorted into folders. Everything is saved online, so you can open it from any device.</p>
+      <div class="lhints"><i>📕 Books and PDFs</i><i>📄 Worksheets</i><i>🔗 Game and website links</i></div></div><p class="hint">Up to 25 MB per file.</p>`;
+    h += '<h2 class="lh">Folders</h2>';
+    const tiles = folders.map(f => folderTile(f.id, f.name, FOLDER_COLORS[f.color] || FOLDER_COLORS[0], inF(f.id)));
+    if (legacy.length) tiles.push(folderTile('_exam', 'Exam files', 'var(--rose)', legacy));
+    h += tiles.length ? `<div class="fgrid">${tiles.join('')}</div>` : `<p class="hint">No folders yet. Tap New folder to make one, for example Books, Worksheets or Games.</p>`;
+    if (loose.length) h += `<h2 class="lh">Not in a folder <small>${loose.length}</small></h2><div class="lgrid">${loose.sort((a, b) => titleOf(a).localeCompare(titleOf(b))).map(f => cardHTML(f)).join('')}</div>`;
     const bytes = files.reduce((a, f) => a + (f.size || 0), 0);
-    return h + `<p class="hint">${files.length} file${files.length === 1 ? '' : 's'}, about ${fmtSize(Math.round(bytes * 1.34))} of your free 1 GB online storage.</p>`;
+    return h + `<p class="hint">Up to 25 MB per file. ${files.length} item${files.length === 1 ? '' : 's'}, about ${fmtSize(Math.round(bytes * 1.34))} of your free 1 GB online storage.</p>`;
+  }
+  function sheetHTML() {
+    const f = lib.sel ? data.files.get(lib.sel) : null; if (!f || ui.tab !== 'library') return '';
+    const id = esc(f.id), kind = kindOfFile(f), ld = lib.loading[f.id], [act, label] = primaryOf(f);
+    const close = `<button type="button" class="lclose" data-act="libsel" data-f="${id}" aria-label="Close">✕</button>`;
+    if (lib.edit === f.id) {
+      const cur = f.folder === undefined ? '' : f.folder, opts = [...data.folders.values()].sort((a, b) => String(a.name).localeCompare(String(b.name)));
+      return `<div class="lsheet" role="dialog" aria-label="Edit">${close}<div class="lsform"><label class="field"><span>Name</span><input type="text" id="edTitle" data-keep value="${esc(titleOf(f))}" autocomplete="off"></label>
+        ${kind === 'link' ? `<label class="field"><span>Link</span><input type="text" id="edUrl" data-keep inputmode="url" autocapitalize="off" value="${esc(f.url || '')}" autocomplete="off"></label>` : ''}
+        <label class="field"><span>Folder</span><select id="edFolder" data-keep><option value="">Main library (no folder)</option>${opts.map(o => `<option value="${esc(o.id)}" ${cur === o.id ? 'selected' : ''}>${esc(o.name)}</option>`).join('')}</select></label>
+        <div class="factions"><button type="button" class="btn small" data-act="libsave" data-f="${id}">Save</button><button type="button" class="btn ghost small" data-act="libcancel">Cancel</button></div></div></div>`;
+    }
+    let a = `<button type="button" class="btn small" data-act="${act}" data-f="${id}"${ld ? ' disabled' : ''}>${ld ? 'Loading ' + ld.done + ' / ' + ld.total : label}</button>`;
+    if (kind === 'pdf') a += `<button type="button" class="btn small" data-act="libprint" data-f="${id}">🖨 Print</button>`;
+    if (kind === 'link') a += `<button type="button" class="btn ghost small" data-act="libcopy" data-f="${id}">Copy link</button>`;
+    else if (act !== 'libdl') a += `<button type="button" class="btn ghost small" data-act="libdl" data-f="${id}"${ld ? ' disabled' : ''}>Download</button>`;
+    if (lib.links[f.id]) a += `<a class="btn ghost small" href="${esc(lib.links[f.id])}" target="_blank" rel="noopener">Open file</a>`;
+    a += `<button type="button" class="btn ghost small" data-act="libedit" data-f="${id}">Edit</button><button type="button" class="btn ghost small danger" data-act="libdel" data-f="${id}">${armed === 'lf:' + f.id ? 'Tap again to delete' : 'Delete'}</button>`;
+    const when = f.addedAt ? ' · added ' + fmt(String(f.addedAt).slice(0, 10), { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+    const sub = kind === 'link' ? esc(f.url || '') : esc(f.name) + ' · ' + fmtSize(f.size || 0) + (f.pages ? ' · ' + f.pages + ' pages' : '');
+    return `<div class="lsheet" role="dialog" aria-label="Options for ${esc(titleOf(f))}">${close}<div class="finfo"><div class="ftitle">${esc(titleOf(f))}</div><div class="fmeta">${sub}${esc(when)}${extOf(f.name) === 'doc' ? ' · Old .doc format: save it as .docx in Word and upload again to view it here' : ''}</div></div><div class="factions">${a}</div></div>`;
   }
 
   /* ---------- render ---------- */
@@ -1638,13 +2049,14 @@ function exportLines(rows) {
     else if (kind === 'firebase' && authState === 'out') body = loginHTML();
     else if (!ready || !kind) body = loading;
     else if (ui.tab === 'work') body = navHTML() + `<div class="view${rise}">` + workHTML() + '</div>';
-    else if (ui.tab === 'library' && kind === 'firebase') body = navHTML() + `<div class="view${rise}">` + libraryHTML() + '</div>';
+    else if (ui.tab === 'library' && kind === 'firebase') body = navHTML() + `<div class="view${rise}">` + libraryHTML() + '</div>' + sheetHTML();
     else if (!c) {
       body = navHTML() + `<div class="view${rise}">` + (ui.tab === 'setup' ? setupFirstClass() : empty('Welcome. Start with your first class', 'Add a class, its two weekly days and your students. Attendance, scores and notes follow from there.', 'Add my first class', 'gotosetup')) + '</div>';
     } else {
       body = navHTML() + barHTML(c) + `<div class="view${rise}">` + (ui.tab === 'scores' ? scoresHTML(c) : ui.tab === 'setup' ? setupHTML(c) : attendanceHTML(c)) + '</div>';
     }
-    root.innerHTML = headerHTML() + bannerHTML() + body;
+    const hasNav = body.includes('class="tabs"');
+    root.innerHTML = (hasNav ? headerHTML().replace('<header class="top">', '<header class="top top-nav">') : headerHTML()) + bannerHTML() + body;
     restoreState(st);
     if (ui.fallback && !ui.fbSelected) {
       const t = document.getElementById('fbText');
@@ -1776,6 +2188,18 @@ function exportLines(rows) {
       case 'clhours': { const cl = data.classes.get(t.dataset.c); if (cl) write('classes', cl.id, Object.assign({}, cl, { hours: Number(t.dataset.h) })); break; }
       case 'wcopy': copyText(workSummaryText(workOf(ui.ym), workRates()), 'Summary'); break;
       case 'libsel': lib.sel = lib.sel === t.dataset.f ? null : t.dataset.f; lib.edit = null; render(); break;
+      case 'libroot': lib.folder = null; lib.sel = null; lib.add = null; lib.fEdit = null; render(); window.scrollTo(0, 0); break;
+      case 'libfolder': lib.folder = t.dataset.f; lib.sel = null; lib.add = null; lib.fEdit = null; render(); window.scrollTo(0, 0); break;
+      case 'libaddlink': lib.add = lib.add === 'link' ? null : 'link'; lib.fEdit = null; render(); { const i = document.getElementById('lkUrl'); if (i) i.focus(); } break;
+      case 'libaddfolder': lib.add = lib.add === 'folder' ? null : 'folder'; lib.fEdit = null; lib.fcolor = 0; render(); { const i = document.getElementById('fdName'); if (i) i.focus(); } break;
+      case 'libcancelform': lib.add = null; lib.fEdit = null; render(); break;
+      case 'libcolor': lib.fcolor = Number(t.dataset.i) || 0; render(); break;
+      case 'libfedit': { const f = data.folders.get(lib.folder); if (f) { lib.fEdit = f.id; lib.add = null; lib.fcolor = f.color || 0; render(); } break; }
+      case 'libfdel': confirmTwice('lfd:' + lib.folder, () => deleteFolder(lib.folder)); break;
+      case 'libgo': { const f = data.files.get(t.dataset.f); if (f && f.url) { const w = window.open(f.url, '_blank', 'noopener'); if (!w) { lib.links[f.id] = f.url; lib.sel = f.id; render(); toast('Your browser blocked the new tab. Use the Open file link below.'); } } break; }
+      case 'libcopy': { const f = data.files.get(t.dataset.f); if (f) { const done = () => toast('Link copied.'), fail = () => toast('Could not copy. Open Edit to select the link.'); try { navigator.clipboard.writeText(f.url).then(done, fail); } catch (e) { fail(); } } break; }
+      case 'libpdf': viewPdf(t.dataset.f); break;
+      case 'libprint': openPrint(t.dataset.f); break;
       case 'libplay': playFile(t.dataset.f); break;
       case 'libview': viewDoc(t.dataset.f); break;
       case 'libopen': openFile(t.dataset.f, false); break;
@@ -1786,8 +2210,10 @@ function exportLines(rows) {
       case 'libdel': confirmTwice('lf:' + t.dataset.f, () => deleteFile(t.dataset.f)); break;
       case 'upload': uploadPending(); break;
       case 'pendrm': lib.pending.splice(Number(t.dataset.i), 1); render(); break;
-      case 'tab': ui.tab = t.dataset.tab; lsSet('reg-tab', ui.tab); ui.fallback = null; ui.anim = true; render(); break;
-      case 'gotosetup': ui.tab = 'setup'; lsSet('reg-tab', ui.tab); ui.anim = true; render(); break;
+      case 'menu': setDrawer(!ui.drawer); break;
+      case 'closemenu': setDrawer(false); break;
+      case 'tab': setDrawer(false); ui.tab = t.dataset.tab; lsSet('reg-tab', ui.tab); ui.fallback = null; ui.anim = true; render(); break;
+      case 'gotosetup': setDrawer(false); ui.tab = 'setup'; lsSet('reg-tab', ui.tab); ui.anim = true; render(); break;
       case 'theme': themeMode = themeMode === 'dark' ? 'light' : 'dark'; lsSet('msyesi-theme', themeMode); applyTheme(); scheduleRender(); break;
       case 'signout': closeDoc(); closePlayer(); lib.urls.forEach(u => URL.revokeObjectURL(u)); lib.urls.clear(); if (fbAuth) fbAuth.signOut(); break;
       case 'prev': setYm({ y: ui.ym.m === 0 ? ui.ym.y - 1 : ui.ym.y, m: (ui.ym.m + 11) % 12 }); ui.anim = true; render(); break;
@@ -1890,7 +2316,8 @@ function exportLines(rows) {
   }
 
   root.addEventListener('click', e => { const t = e.target.closest('[data-act]'); if (t && !t.disabled) act(t.dataset.act, t); });
-  root.addEventListener('submit', e => { const f = e.target.closest('form[data-form]'); if (f) { e.preventDefault(); submitForm(f.dataset.form, f); } });
+  root.addEventListener('error', e => { const t = e.target; if (t && t.classList && t.classList.contains('fav')) t.remove(); }, true);
+  root.addEventListener('submit', e => { const f = e.target.closest('form[data-form]'); if (f) { e.preventDefault(); if (f.dataset.form === 'link') addLink(); else if (f.dataset.form === 'folder') saveFolder(f.dataset.id || null); else submitForm(f.dataset.form, f); } });
   root.addEventListener('input', e => {
     const t = e.target;
     if (t.id === 'libQ') { lib.q = t.value; scheduleRender(); return; }
@@ -1910,7 +2337,7 @@ function exportLines(rows) {
         else if (f.size > LIB.maxBytes) toast(f.name + ' is ' + fmtSize(f.size) + '. The limit is 25 MB. For audio, try saving it as an MP3 first.');
         else lib.pending.push(f);
       });
-      render(); return;
+      render(); uploadPending(); return;
     }
     if (t.id === 'wDate') { if (t.value) gotoWorkDate(t.value); return; }
     if (['wRate', 'wPrivRate', 'wTransport', 'wSpoken'].includes(t.id)) {
@@ -1918,8 +2345,6 @@ function exportLines(rows) {
       if (!rate) { toast('Type the pay per hour, for example 25.000.'); render(); return; }
       saveRates({ rate, priv: g('wPrivRate'), transport: g('wTransport'), spoken: g('wSpoken') }); return;
     }
-    if (t.id === 'libLevel') { lib.level = t.value; render(); return; }
-    if (t.id === 'libCat') { lib.cat = t.value; render(); return; }
     if (t.id === 'importFile') { if (t.files && t.files[0]) importBackup(t.files[0]); t.value = ''; return; }
     if (t.dataset.chg) { changed(t.dataset.chg, t); return; }
     if (t.id === 'classSel') { ui.classId = t.value; lsSet('reg-class', t.value); ui.examId = null; ui.fallback = null; ui.anim = true; render(); }
@@ -1934,7 +2359,21 @@ function exportLines(rows) {
   document.getElementById('dzfit').addEventListener('click', () => { docUi.zoom = 1; docFit(); });
   window.addEventListener('resize', () => { if (docUi.page) docFit(); });
   document.getElementById('docdl').addEventListener('click', () => { if (docUi.id) openFile(docUi.id, true); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !document.getElementById('docview').hidden) closeDoc(); });
+  document.getElementById('docprint').addEventListener('click', () => { if (docUi.id) openPrint(docUi.id); });
+  document.getElementById('pdgo').addEventListener('click', doPrint);
+  document.getElementById('pdno').addEventListener('click', closePrintDlg);
+  document.getElementById('prRange').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); if (!document.getElementById('pdgo').disabled) doPrint(); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!document.getElementById('pdlg').hidden) closePrintDlg(); else if (!document.getElementById('docview').hidden) closeDoc(); else if (ui.drawer) setDrawer(false); } });
+  // Swipe: from the left edge opens the menu, a swipe to the left closes it.
+  let sw = null;
+  document.addEventListener('touchstart', e => { const t = e.touches[0]; sw = e.touches.length === 1 ? { x: t.clientX, y: t.clientY } : null; }, { passive: true });
+  document.addEventListener('touchend', e => {
+    if (!sw) return; const t = e.changedTouches[0], dx = t.clientX - sw.x, dy = t.clientY - sw.y; const x0 = sw.x; sw = null;
+    if (Math.abs(dy) > 60 || window.innerWidth > 760 || !document.getElementById('drawer')) return;
+    if (!ui.drawer && x0 < 28 && dx > 70) setDrawer(true);
+    else if (ui.drawer && dx < -60) setDrawer(false);
+  }, { passive: true });
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
   connect();
 })();
 </script>

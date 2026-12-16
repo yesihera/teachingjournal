@@ -602,6 +602,9 @@ h1, h2 { letter-spacing: -.005em; }
 .mvone select { min-height: 34px; padding: 3px 10px; font-size: 14px; border-radius: 999px; border: 2px solid var(--edge); background: var(--surface); color: var(--ink); }
 .lmovebar .field { flex: 0 1 240px; }
 .lmovebar b { font: 600 18px var(--font-display); }
+.fold .lchk { z-index: 2; top: 2px; right: 8px; }
+.fold.picked { outline: 3px solid var(--focus); outline-offset: 3px; }
+.crumbs { row-gap: 8px; }
 .themebtn { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 13px; color: var(--ink); background: var(--surface); border: 2px solid var(--edge);
   border-radius: 999px; padding: 3px 12px; box-shadow: 2px 2px 0 var(--shadow); cursor: pointer; }
 .themebtn:hover { background: var(--row-hover); }
@@ -1113,7 +1116,7 @@ function exportLines(rows) {
   const FOLDER_COLORS = ['var(--lav)', 'var(--rose)', 'var(--fill-green)', 'var(--peach)', 'var(--fill-yellow)', 'var(--fill-blue)'];
   const PDFJS = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/build/';
   const lib = { pending: [], uploading: null, sel: null, q: '', edit: null, loading: {}, urls: new Map(), inflight: new Map(), links: {}, playing: null,
-    folder: null, add: null, fEdit: null, fcolor: 0, pdfs: new Map(), printId: null, selMode: false, picked: new Set() };
+    folder: null, add: null, fEdit: null, fcolor: 0, pdfs: new Map(), printId: null, selMode: false, picked: new Set(), pickedF: new Set() };
   const extOf = n => { const m = /\.([a-z0-9]+)$/i.exec(n || ''); return m ? m[1].toLowerCase() : ''; };
   function kindOf(name, mime) {
     const e = extOf(name), m = mime || MIME[e] || '';
@@ -1219,7 +1222,28 @@ function exportLines(rows) {
     if (rb !== null) return 1;
     return natCmp(a, b);
   }
-  async function moveFiles(ids, target) {
+  const parentOf = f => { const p = (f && f.parent) || ''; return p && p !== f.id && data.folders.has(p) ? p : ''; };
+  const childFolders = id => [...data.folders.values()].filter(f => parentOf(f) === id).sort(folderSort);
+  function isInside(id, anc) { let c = id, k = 0; while (c && k++ < 60) { if (c === anc) return true; c = parentOf(data.folders.get(c)); } return false; }
+  function pathOf(id) { const out = []; let c = id, k = 0; while (c && data.folders.has(c) && k++ < 60) { out.unshift(data.folders.get(c)); c = parentOf(data.folders.get(c)); } return out; }
+  const folderLabel = id => pathOf(id).map(f => f.name).join(' / ');
+  const folderOptions = () => [...data.folders.values()].map(f => ({ id: f.id, label: folderLabel(f.id) })).sort((a, b) => natCmp(a.label, b.label));
+  async function moveFolders(ids, target) {
+    const dest = target && data.folders.has(target) ? target : '';
+    const list = ids.map(id => data.folders.get(id)).filter(f => f && parentOf(f) !== dest);
+    const okl = list.filter(f => !(dest && isInside(dest, f.id)));
+    if (okl.length < list.length) toast('A folder cannot be moved into itself or into a folder inside it.');
+    lib.pickedF.clear();
+    if (!okl.length) { scheduleRender(); return; }
+    okl.forEach(f => data.folders.set(f.id, Object.assign({}, f, { parent: dest })));
+    scheduleRender();
+    const name = dest ? data.folders.get(dest).name : 'the main library';
+    try {
+      for (const f of okl) { const b = clean(Object.assign({}, f, { parent: dest })); delete b.id; await db.collection('folders').doc(f.id).set(b); }
+      toast((okl.length === 1 ? 'Folder moved to ' : okl.length + ' folders moved to ') + name + '.');
+    } catch (e) { toast('Could not move the folder. ' + explain(e)); }
+  }
+  async function moveFiles(ids, target, silent) {
     const dest = target && data.folders.has(target) ? target : '';
     const list = ids.map(id => data.files.get(id)).filter(f => f && f.folder !== dest);
     if (!list.length) return;
@@ -1228,7 +1252,7 @@ function exportLines(rows) {
     const name = dest ? data.folders.get(dest).name : 'the main library';
     try {
       for (const f of list) { const b = clean(Object.assign({}, f, { folder: dest })); delete b.id; await db.collection('files').doc(f.id).set(b); }
-      toast((list.length === 1 ? 'Moved to ' : list.length + ' items moved to ') + name + '.');
+      if (!silent) toast((list.length === 1 ? 'Moved to ' : list.length + ' items moved to ') + name + '.');
     } catch (e) { toast('Could not move that. ' + explain(e)); }
   }
   async function organizeExam() {
@@ -1285,16 +1309,21 @@ function exportLines(rows) {
     const name = (document.getElementById('fdName').value || '').trim();
     if (!name) { toast('Type a name for the folder.'); return; }
     const id = editId || uid('d-'), old = data.folders.get(id) || {};
-    const body = clean(Object.assign({}, old, { name, color: lib.fcolor, createdAt: old.createdAt || new Date().toISOString() })); delete body.id;
+    const body = clean(Object.assign({}, old, { name, color: lib.fcolor, createdAt: old.createdAt || new Date().toISOString(), parent: editId ? (old.parent || '') : realFolder() })); delete body.id;
     data.folders.set(id, Object.assign({}, body, { id })); lib.add = null; lib.fEdit = null; if (!editId) lib.folder = id; scheduleRender();
     try { await db.collection('folders').doc(id).set(body); } catch (e) { toast('Could not save the folder. ' + explain(e)); }
   }
   async function deleteFolder(id) {
-    const items = [...data.files.values()].filter(f => f.folder === id);
-    data.folders.delete(id); items.forEach(f => data.files.set(f.id, Object.assign({}, f, { folder: '' }))); lib.folder = null; scheduleRender();
+    const up = parentOf(data.folders.get(id)), items = [...data.files.values()].filter(f => f.folder === id), subs = childFolders(id);
+    data.folders.delete(id);
+    items.forEach(f => data.files.set(f.id, Object.assign({}, f, { folder: up })));
+    subs.forEach(f => data.folders.set(f.id, Object.assign({}, f, { parent: up })));
+    lib.folder = up || null; scheduleRender();
     try {
-      for (const f of items) { const b = clean(Object.assign({}, f, { folder: '' })); delete b.id; await db.collection('files').doc(f.id).set(b); }
-      await db.collection('folders').doc(id).delete(); toast(items.length ? 'Folder deleted. Its files moved back to the main library.' : 'Folder deleted.');
+      for (const f of items) { const bd = clean(Object.assign({}, f, { folder: up })); delete bd.id; await db.collection('files').doc(f.id).set(bd); }
+      for (const f of subs) { const bd = clean(Object.assign({}, f, { parent: up })); delete bd.id; await db.collection('folders').doc(f.id).set(bd); }
+      await db.collection('folders').doc(id).delete();
+      toast(items.length || subs.length ? 'Folder deleted. What was inside moved up one level.' : 'Folder deleted.');
     } catch (e) { toast('Could not delete the folder. ' + explain(e)); }
   }
   function getUrl(id) {
@@ -2001,11 +2030,14 @@ function exportLines(rows) {
       <div class="lbody"><b class="ltitle">${esc(titleOf(f))}</b><small class="lmeta">${meta}</small>${extraLine ? `<small class="lmeta">${esc(extraLine)}</small>` : ''}
       <button type="button" class="btn small lgo" data-act="${act}" data-f="${id}"${ld ? ' disabled' : ''}>${ld ? ld.done + ' / ' + ld.total : playing && act === 'libplay' ? 'Again' : label}</button></div></div>`;
   }
-  function folderTile(id, name, color, items) {
-    const peeks = items.filter(f => f.thumb).slice(0, 3);
-    return `<button type="button" class="fold" style="--fc:${color}" data-act="libfolder" data-f="${esc(id)}"${id === '_exam' ? '' : ` data-drop="${esc(id)}"`} aria-label="Open folder ${esc(name)}"><span class="fback"></span>
+  function folderTile(id, name, color, items, subs) {
+    const peeks = items.filter(f => f.thumb).slice(0, 3), real = id !== '_exam', pk = real && lib.pickedF.has(id);
+    const act = real && lib.selMode ? 'libpickf' : 'libfolder';
+    const count = items.length + ' ' + (items.length === 1 ? 'item' : 'items') + (subs ? ' · ' + subs + (subs === 1 ? ' folder' : ' folders') : '');
+    return `<button type="button" class="fold${pk ? ' picked' : ''}" style="--fc:${color}" data-act="${act}" data-f="${esc(id)}"${real ? ` data-drop="${esc(id)}" data-dragf="${esc(id)}" draggable="true"` : ''}${real && lib.selMode ? ` aria-pressed="${pk}"` : ''} aria-label="${lib.selMode && real ? 'Select' : 'Open'} folder ${esc(name)}"><span class="fback"></span>
       <span class="fpeek">${peeks.map((f, i) => `<i class="pk${i}" style="background-image:url('${esc(f.thumb)}')"></i>`).join('')}</span>
-      <span class="ffront"><b>${esc(name)}</b><small>${items.length} ${items.length === 1 ? 'item' : 'items'}</small></span></button>`;
+      ${real && lib.selMode ? `<span class="lchk${pk ? ' on' : ''}" aria-hidden="true">${pk ? '✓' : ''}</span>` : ''}
+      <span class="ffront"><b>${esc(name)}</b><small>${count}</small></span></button>`;
   }
   function swatchHTML() {
     return `<div class="swatches" role="radiogroup" aria-label="Folder color">${FOLDER_COLORS.map((c, i) => `<button type="button" class="sw${lib.fcolor === i ? ' on' : ''}" style="--fc:${c}" data-act="libcolor" data-i="${i}" role="radio" aria-checked="${lib.fcolor === i}" aria-label="Color ${i + 1}"></button>`).join('')}</div>`;
@@ -2017,7 +2049,7 @@ function exportLines(rows) {
       <button type="submit" class="btn">${editId ? 'Save folder' : 'Create folder'}</button><button type="button" class="btn ghost" data-act="libcancelform">Cancel</button></form>`;
   }
   function libraryHTML() {
-    const files = [...data.files.values()], folders = [...data.folders.values()].sort(folderSort);
+    const files = [...data.files.values()], folders = [...data.folders.values()];
     const legacy = files.filter(f => f.folder === undefined), inF = id => files.filter(f => f.folder === id);
     const loose = files.filter(f => f.folder !== undefined && !data.folders.has(f.folder));
     if (lib.folder === '_exam' ? !legacy.length : lib.folder && !data.folders.has(lib.folder)) lib.folder = null;
@@ -2036,23 +2068,27 @@ function exportLines(rows) {
     if (up) h += `<div class="upl" role="status"><p>${up.prep ? 'Preparing' : 'Uploading'} ${esc(up.name)} (file ${up.idx} of ${up.count})${up.prep ? '' : ', part ' + up.done + ' of ' + up.total}</p><div class="track wide"><span style="width:${Math.round(up.done / up.total * 100)}%"></span></div></div>`;
     if (q) {
       const hits = files.filter(f => (titleOf(f) + ' ' + String(f.name || '') + ' ' + String(f.url || '')).toLowerCase().includes(q)).sort((a, b) => titleOf(a).localeCompare(titleOf(b)));
-      const fn = f => f.folder === undefined ? 'Exam files' : (data.folders.get(f.folder) || {}).name || '';
+      const fn = f => f.folder === undefined ? 'Exam files' : data.folders.has(f.folder) ? folderLabel(f.folder) : '';
       return h + `<h2 class="lh">Results <small>${hits.length}</small></h2>` + (hits.length ? `<div class="lgrid">${hits.map(f => cardHTML(f, fn(f) ? 'In: ' + fn(f) : '')).join('')}</div>` : empty('Nothing found', 'Try another word, or clear the search.')) + '';
     }
     if (cur) {
-      const items = (cur === '_exam' ? legacy : inF(cur)).sort((a, b) => titleOf(a).localeCompare(titleOf(b)));
-      h += `<div class="crumbs"><button type="button" class="btn ghost small" data-act="libroot" data-drop="">‹ Library</button><span class="cname"><span class="cico" style="--fc:${fobj ? FOLDER_COLORS[fobj.color] || FOLDER_COLORS[0] : 'var(--lav)'}"></span><b>${esc(cur === '_exam' ? 'Exam files' : fobj.name)}</b><small>${items.length}</small></span>
-        ${fobj ? `<button type="button" class="btn ghost small" data-act="libfedit">Rename or recolor</button><button type="button" class="btn ghost small danger" data-act="libfdel">${armed === 'lfd:' + cur ? 'Tap again to delete' : 'Delete folder'}</button>` : ''}</div>`;
+      const items = (cur === '_exam' ? legacy : inF(cur)).sort((a, b) => titleOf(a).localeCompare(titleOf(b))), subs = fobj ? childFolders(cur) : [];
+      const trail = fobj ? pathOf(cur) : [];
+      const mvOpts = fobj ? folderOptions().filter(o => !isInside(o.id, cur)) : [];
+      h += `<nav class="crumbs" aria-label="Where you are"><button type="button" class="btn ghost small" data-act="libroot" data-drop="">‹ Library</button>${trail.slice(0, -1).map(a => `<button type="button" class="btn ghost small" data-act="libfolder" data-f="${esc(a.id)}" data-drop="${esc(a.id)}">${esc(a.name)}</button>`).join('')}<span class="cname"><span class="cico" style="--fc:${fobj ? FOLDER_COLORS[fobj.color] || FOLDER_COLORS[0] : 'var(--lav)'}"></span><b>${esc(cur === '_exam' ? 'Exam files' : fobj.name)}</b><small>${items.length}</small></span>
+        ${fobj ? `<label class="mvone"><span class="vh">Move folder to</span><select id="mvFolder" aria-label="Move this folder to another folder"><option value="">📁 Move folder to…</option>${parentOf(fobj) ? '<option value="__main">Main library (top level)</option>' : ''}${mvOpts.filter(o => o.id !== parentOf(fobj)).map(o => `<option value="${esc(o.id)}">${esc(o.label)}</option>`).join('')}</select></label><button type="button" class="btn ghost small" data-act="libfedit">Rename or recolor</button><button type="button" class="btn ghost small danger" data-act="libfdel">${armed === 'lfd:' + cur ? 'Tap again to delete' : 'Delete folder'}</button>` : ''}</nav>`;
       if (cur === '_exam') h += `<p class="hint">These are the files you uploaded before folders existed.</p><button type="button" class="btn" data-act="libsortexam">Sort into folders by level</button>`;
-      return h + (items.length ? `<div class="lgrid">${items.map(f => cardHTML(f, f.folder === undefined && f.level ? f.level + (f.cat ? ' · ' + f.cat : '') : '')).join('')}</div>` : `<div class="libempty"><span>📂</span><strong>This folder is empty</strong><p>Use Upload files or Add link above. New items go into ${esc(where)}.</p></div>`)
-        + `<p class="hint">Items you add here go into ${esc(cur === '_exam' ? 'the main library' : where)}.</p>`;
+      if (subs.length) h += `<h2 class="lh">Folders <small>${subs.length}</small></h2><div class="fgrid">${subs.map(f => folderTile(f.id, f.name, FOLDER_COLORS[f.color] || FOLDER_COLORS[0], inF(f.id), childFolders(f.id).length)).join('')}</div>`;
+      if (items.length) h += (subs.length ? `<h2 class="lh">Files and links <small>${items.length}</small></h2>` : '') + `<div class="lgrid">${items.map(f => cardHTML(f, f.folder === undefined && f.level ? f.level + (f.cat ? ' · ' + f.cat : '') : '')).join('')}</div>`;
+      else if (!subs.length) h += `<div class="libempty"><span>📂</span><strong>This folder is empty</strong><p>Use Upload files, Add link or New folder above. New items go into ${esc(where)}.</p></div>`;
+      return h + `<p class="hint">Items and folders you add here go into ${esc(cur === '_exam' ? 'the main library' : where)}.</p>`;
     }
     if (!files.length && !folders.length) return h + `<div class="libempty"><span>📚</span><strong>Your library is empty</strong><p>Keep your books, worksheets and the links you use for games and websites here, sorted into folders. Everything is saved online, so you can open it from any device.</p>
       <div class="lhints"><i>📕 Books and PDFs</i><i>📄 Worksheets</i><i>🔗 Game and website links</i></div></div><p class="hint">Up to 25 MB per file.</p>`;
     if (legacy.length) h += `<div class="lbanner"><span>📂</span><div><b>${legacy.length} exam ${legacy.length === 1 ? 'file is' : 'files are'} not in folders yet</b><p>Sort them into one folder per level (and Mid test or Final test), from the lowest level to the highest.</p></div><button type="button" class="btn" data-act="libsortexam">Sort exam files</button></div>`;
     h += '<h2 class="lh">Folders</h2>';
-    const tiles = folders.map(f => folderTile(f.id, f.name, FOLDER_COLORS[f.color] || FOLDER_COLORS[0], inF(f.id)));
-    if (legacy.length) tiles.push(folderTile('_exam', 'Exam files', 'var(--rose)', legacy));
+    const tiles = childFolders('').map(f => folderTile(f.id, f.name, FOLDER_COLORS[f.color] || FOLDER_COLORS[0], inF(f.id), childFolders(f.id).length));
+    if (legacy.length) tiles.push(folderTile('_exam', 'Exam files', 'var(--rose)', legacy, 0));
     h += tiles.length ? `<div class="fgrid">${tiles.join('')}</div>` : `<p class="hint">No folders yet. Tap New folder to make one, for example Books, Worksheets or Games.</p>`;
     if (loose.length) h += `<h2 class="lh">Not in a folder <small>${loose.length}</small></h2><div class="lgrid">${loose.sort((a, b) => titleOf(a).localeCompare(titleOf(b))).map(f => cardHTML(f)).join('')}</div>`;
     const bytes = files.reduce((a, f) => a + (f.size || 0), 0);
@@ -2060,18 +2096,18 @@ function exportLines(rows) {
   }
   function sheetHTML() {
     if (ui.tab === 'library' && lib.selMode) {
-      const n = lib.picked.size, opts = [...data.folders.values()].sort(folderSort);
-      return `<div class="lsheet lmovebar" role="region" aria-label="Move files"><b>${n} selected</b><label class="field"><span>Move to</span><select id="mvTo" data-keep><option value="">Main library (no folder)</option>${opts.map(o => `<option value="${esc(o.id)}">${esc(o.name)}</option>`).join('')}</select></label>
+      const n = lib.picked.size + lib.pickedF.size, opts = folderOptions();
+      return `<div class="lsheet lmovebar" role="region" aria-label="Move files"><b>${n} selected</b><label class="field"><span>Move to</span><select id="mvTo" data-keep><option value="">Main library (no folder)</option>${opts.map(o => `<option value="${esc(o.id)}">${esc(o.label)}</option>`).join('')}</select></label>
         <div class="factions"><button type="button" class="btn small" data-act="libmovego"${n ? '' : ' disabled'}>Move</button><button type="button" class="btn ghost small" data-act="libselmode">Done</button></div></div>`;
     }
     const f = lib.sel ? data.files.get(lib.sel) : null; if (!f || ui.tab !== 'library') return '';
     const id = esc(f.id), kind = kindOfFile(f), ld = lib.loading[f.id], [act, label] = primaryOf(f);
     const close = `<button type="button" class="lclose" data-act="libsel" data-f="${id}" aria-label="Close">✕</button>`;
     if (lib.edit === f.id) {
-      const cur = f.folder === undefined ? '' : f.folder, opts = [...data.folders.values()].sort(folderSort);
+      const cur = f.folder === undefined ? '' : f.folder, opts = folderOptions();
       return `<div class="lsheet" role="dialog" aria-label="Edit">${close}<div class="lsform"><label class="field"><span>Name</span><input type="text" id="edTitle" data-keep value="${esc(titleOf(f))}" autocomplete="off"></label>
         ${kind === 'link' ? `<label class="field"><span>Link</span><input type="text" id="edUrl" data-keep inputmode="url" autocapitalize="off" value="${esc(f.url || '')}" autocomplete="off"></label>` : ''}
-        <label class="field"><span>Folder</span><select id="edFolder" data-keep><option value="">Main library (no folder)</option>${opts.map(o => `<option value="${esc(o.id)}" ${cur === o.id ? 'selected' : ''}>${esc(o.name)}</option>`).join('')}</select></label>
+        <label class="field"><span>Folder</span><select id="edFolder" data-keep><option value="">Main library (no folder)</option>${opts.map(o => `<option value="${esc(o.id)}" ${cur === o.id ? 'selected' : ''}>${esc(o.label)}</option>`).join('')}</select></label>
         <div class="factions"><button type="button" class="btn small" data-act="libsave" data-f="${id}">Save</button><button type="button" class="btn ghost small" data-act="libcancel">Cancel</button></div></div></div>`;
     }
     let a = `<button type="button" class="btn small" data-act="${act}" data-f="${id}"${ld ? ' disabled' : ''}>${ld ? 'Loading ' + ld.done + ' / ' + ld.total : label}</button>`;
@@ -2079,8 +2115,8 @@ function exportLines(rows) {
     if (kind === 'link') a += `<button type="button" class="btn ghost small" data-act="libcopy" data-f="${id}">Copy link</button>`;
     else if (act !== 'libdl') a += `<button type="button" class="btn ghost small" data-act="libdl" data-f="${id}"${ld ? ' disabled' : ''}>Download</button>`;
     if (lib.links[f.id]) a += `<a class="btn ghost small" href="${esc(lib.links[f.id])}" target="_blank" rel="noopener">Open file</a>`;
-    const mvOpts = [...data.folders.values()].sort(folderSort), curF = f.folder === undefined ? '_exam' : f.folder;
-    a += `<label class="mvone"><span class="vh">Move to</span><select id="mvOne" data-f="${id}" aria-label="Move to a folder"><option value="">📁 Move to…</option>${curF !== '' ? '<option value="__main">Main library (no folder)</option>' : ''}${mvOpts.filter(o => o.id !== curF).map(o => `<option value="${esc(o.id)}">${esc(o.name)}</option>`).join('')}</select></label>`;
+    const mvOpts = folderOptions(), curF = f.folder === undefined ? '_exam' : f.folder;
+    a += `<label class="mvone"><span class="vh">Move to</span><select id="mvOne" data-f="${id}" aria-label="Move to a folder"><option value="">📁 Move to…</option>${curF !== '' ? '<option value="__main">Main library (no folder)</option>' : ''}${mvOpts.filter(o => o.id !== curF).map(o => `<option value="${esc(o.id)}">${esc(o.label)}</option>`).join('')}</select></label>`;
     a += `<button type="button" class="btn ghost small" data-act="libedit" data-f="${id}">Edit</button><button type="button" class="btn ghost small danger" data-act="libdel" data-f="${id}">${armed === 'lf:' + f.id ? 'Tap again to delete' : 'Delete'}</button>`;
     const when = f.addedAt ? ' · added ' + fmt(String(f.addedAt).slice(0, 10), { day: 'numeric', month: 'short', year: 'numeric' }) : '';
     const sub = kind === 'link' ? esc(f.url || '') : esc(f.name) + ' · ' + fmtSize(f.size || 0) + (f.pages ? ' · ' + f.pages + ' pages' : '');
@@ -2264,12 +2300,13 @@ function exportLines(rows) {
       case 'clhours': { const cl = data.classes.get(t.dataset.c); if (cl) write('classes', cl.id, Object.assign({}, cl, { hours: Number(t.dataset.h) })); break; }
       case 'wcopy': copyText(workSummaryText(workOf(ui.ym), workRates()), 'Summary'); break;
       case 'libsel': lib.sel = lib.sel === t.dataset.f ? null : t.dataset.f; lib.edit = null; render(); break;
-      case 'libselmode': lib.selMode = !lib.selMode; lib.picked.clear(); lib.sel = null; lib.edit = null; render(); break;
+      case 'libselmode': lib.selMode = !lib.selMode; lib.picked.clear(); lib.pickedF.clear(); lib.sel = null; lib.edit = null; render(); break;
+      case 'libpickf': { const k = t.dataset.f; if (lib.pickedF.has(k)) lib.pickedF.delete(k); else lib.pickedF.add(k); render(); break; }
       case 'libpick': { const k = t.dataset.f; if (lib.picked.has(k)) lib.picked.delete(k); else lib.picked.add(k); render(); break; }
-      case 'libmovego': { const sel = document.getElementById('mvTo'); moveFiles([...lib.picked], sel ? sel.value : ''); break; }
+      case 'libmovego': { const sel = document.getElementById('mvTo'), dest = sel ? sel.value : '', fi = [...lib.picked], fo = [...lib.pickedF]; (async () => { if (fi.length) await moveFiles(fi, dest, !!fo.length); if (fo.length) await moveFolders(fo, dest); })(); break; }
       case 'libsortexam': organizeExam(); break;
-      case 'libroot': lib.picked.clear(); lib.folder = null; lib.sel = null; lib.add = null; lib.fEdit = null; render(); window.scrollTo(0, 0); break;
-      case 'libfolder': lib.picked.clear(); lib.folder = t.dataset.f; lib.sel = null; lib.add = null; lib.fEdit = null; render(); window.scrollTo(0, 0); break;
+      case 'libroot': lib.picked.clear(); lib.pickedF.clear(); lib.folder = null; lib.sel = null; lib.add = null; lib.fEdit = null; render(); window.scrollTo(0, 0); break;
+      case 'libfolder': lib.picked.clear(); lib.pickedF.clear(); lib.folder = t.dataset.f; lib.sel = null; lib.add = null; lib.fEdit = null; render(); window.scrollTo(0, 0); break;
       case 'libaddlink': lib.add = lib.add === 'link' ? null : 'link'; lib.fEdit = null; render(); { const i = document.getElementById('lkUrl'); if (i) i.focus(); } break;
       case 'libaddfolder': lib.add = lib.add === 'folder' ? null : 'folder'; lib.fEdit = null; lib.fcolor = 0; render(); { const i = document.getElementById('fdName'); if (i) i.focus(); } break;
       case 'libcancelform': lib.add = null; lib.fEdit = null; render(); break;
@@ -2396,16 +2433,22 @@ function exportLines(rows) {
   }
 
   root.addEventListener('click', e => { const t = e.target.closest('[data-act]'); if (t && !t.disabled) act(t.dataset.act, t); });
-  let dragIds = null;
+  let dragIds = null, dragFolder = null;
   root.addEventListener('dragstart', e => {
+    const fc = e.target.closest && e.target.closest('[data-dragf]');
+    if (fc) { dragFolder = fc.dataset.dragf; dragIds = null; try { e.dataTransfer.setData('text/plain', dragFolder); e.dataTransfer.effectAllowed = 'move'; } catch (x) {} return; }
     const c = e.target.closest && e.target.closest('[data-drag]'); if (!c) return;
-    const id = c.dataset.drag; dragIds = lib.selMode && lib.picked.has(id) ? [...lib.picked] : [id];
+    const id = c.dataset.drag; dragFolder = null; dragIds = lib.selMode && lib.picked.has(id) ? [...lib.picked] : [id];
     try { e.dataTransfer.setData('text/plain', id); e.dataTransfer.effectAllowed = 'move'; } catch (x) {}
   });
-  root.addEventListener('dragend', () => { dragIds = null; root.querySelectorAll('.dropping').forEach(x => x.classList.remove('dropping')); });
-  root.addEventListener('dragover', e => { const d = dragIds && e.target.closest && e.target.closest('[data-drop]'); if (d) { e.preventDefault(); d.classList.add('dropping'); } });
+  root.addEventListener('dragend', () => { dragIds = null; dragFolder = null; root.querySelectorAll('.dropping').forEach(x => x.classList.remove('dropping')); });
+  root.addEventListener('dragover', e => { const d = (dragIds || dragFolder) && e.target.closest && e.target.closest('[data-drop]'); if (d && d.dataset.drop !== dragFolder) { e.preventDefault(); d.classList.add('dropping'); } });
   root.addEventListener('dragleave', e => { const d = e.target.closest && e.target.closest('[data-drop]'); if (d) d.classList.remove('dropping'); });
-  root.addEventListener('drop', e => { const d = dragIds && e.target.closest && e.target.closest('[data-drop]'); if (!d) return; e.preventDefault(); const ids = dragIds; dragIds = null; moveFiles(ids, d.dataset.drop); });
+  root.addEventListener('drop', e => {
+    const d = (dragIds || dragFolder) && e.target.closest && e.target.closest('[data-drop]'); if (!d) return; e.preventDefault();
+    const ids = dragIds, fo = dragFolder; dragIds = null; dragFolder = null;
+    if (fo) { if (d.dataset.drop !== fo) moveFolders([fo], d.dataset.drop); } else moveFiles(ids, d.dataset.drop);
+  });
   root.addEventListener('error', e => { const t = e.target; if (t && t.classList && t.classList.contains('fav')) t.remove(); }, true);
   root.addEventListener('submit', e => { const f = e.target.closest('form[data-form]'); if (f) { e.preventDefault(); if (f.dataset.form === 'link') addLink(); else if (f.dataset.form === 'folder') saveFolder(f.dataset.id || null); else submitForm(f.dataset.form, f); } });
   root.addEventListener('input', e => {
@@ -2429,6 +2472,7 @@ function exportLines(rows) {
       });
       render(); uploadPending(); return;
     }
+    if (t.id === 'mvFolder') { const v = t.value; if (v) moveFolders([lib.folder], v === '__main' ? '' : v); return; }
     if (t.id === 'mvOne') { const v = t.value; if (v) moveFiles([t.dataset.f], v === '__main' ? '' : v); return; }
     if (t.id === 'wDate') { if (t.value) gotoWorkDate(t.value); return; }
     if (['wRate', 'wPrivRate', 'wTransport', 'wSpoken'].includes(t.id)) {

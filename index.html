@@ -1011,33 +1011,45 @@ function exportLines(rows) {
   }
   function rrect(x, a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
   async function drawSlip(rows, total) {
-    try { await Promise.race([Promise.all([document.fonts.load('400 80px "Great Vibes"'), document.fonts.load('600 30px Quicksand'), document.fonts.load('500 26px Nunito')]), new Promise(r => setTimeout(r, 1500))]); } catch (e) {}
-    const W = 1080, P = 64, rowH = 100, headH = 260, infoH = 170, thH = 64, totH = 150, footH = 120, H = headH + infoH + thH + rows.length * rowH + 40 + totH + footH;
-    const c = newCanvas(W, H), x = c.getContext('2d'), sans = '600 34px Quicksand, Nunito, system-ui, sans-serif';
-    x.fillStyle = '#FFF7FB'; x.fillRect(0, 0, W, H);
-    const g = x.createLinearGradient(0, 0, W, headH); g.addColorStop(0, '#FFB5DA'); g.addColorStop(1, '#E7D8FF'); x.fillStyle = g; x.fillRect(0, 0, W, headH);
-    x.fillStyle = '#4B2A5C'; x.font = '400 112px "Great Vibes", "Brush Script MT", cursive'; x.fillText('Salary Slip', P, 150);
-    x.font = '600 30px Quicksand, Nunito, sans-serif'; try { x.letterSpacing = '6px'; } catch (e) {} x.fillText('TEACHING JOURNAL', P + 4, 208); try { x.letterSpacing = '0px'; } catch (e) {}
-    // info card
-    x.fillStyle = '#fff'; rrect(x, P, headH + 30, W - 2 * P, 110, 26); x.fill(); x.strokeStyle = '#E9B7D4'; x.lineWidth = 3; x.stroke();
-    x.fillStyle = '#8A6A9A'; x.font = '600 24px Quicksand, Nunito, sans-serif'; x.fillText('TEACHER', P + 36, headH + 78); x.fillText('PERIOD', W / 2 + 10, headH + 78);
-    x.fillStyle = '#4B2A5C'; x.font = sans; x.fillText('Ms Yesi', P + 36, headH + 120); x.fillText(monthLabel(ui.ym), W / 2 + 10, headH + 120);
-    // table
-    let y = headH + infoH + 10;
-    x.fillStyle = '#8A6A9A'; x.font = '600 24px Quicksand, Nunito, sans-serif'; x.fillText('ITEM', P + 20, y + 40); x.fillText('DETAILS', 520, y + 40); x.textAlign = 'right'; x.fillText('AMOUNT', W - P - 20, y + 40); x.textAlign = 'left';
-    y += thH - 14;
-    rows.forEach((r, i) => {
-      x.fillStyle = i % 2 ? '#FFFFFF' : '#FFEAF4'; rrect(x, P, y, W - 2 * P, rowH - 10, 20); x.fill();
-      x.fillStyle = '#4B2A5C'; x.font = '700 34px Quicksand, Nunito, sans-serif'; x.fillText(r.label, P + 20, y + 58);
-      x.fillStyle = '#6E5280'; x.font = '500 30px Nunito, Quicksand, sans-serif'; x.fillText(r.detail, 520, y + 57);
-      x.fillStyle = '#4B2A5C'; x.font = '700 34px Quicksand, Nunito, sans-serif'; x.textAlign = 'right'; x.fillText(fmtRp(r.amount), W - P - 20, y + 58); x.textAlign = 'left';
-      y += rowH;
+    try { await Promise.race([Promise.all([document.fonts.load('400 80px "Great Vibes"'), document.fonts.load('600 30px Quicksand')]), new Promise(r => setTimeout(r, 1500))]); } catch (e) {}
+    const W = 1080, PW = 760, PX = (W - PW) / 2, M = 56, TOP = 90, mono = '"Courier New", Courier, ui-monospace, monospace';
+    const rowH = 112, H = TOP + 330 + 120 + rows.length * rowH + 60 + 170 + 190 + 100;
+    const c = newCanvas(W, H), x = c.getContext('2d');
+    const bg = x.createLinearGradient(0, 0, W, H); bg.addColorStop(0, '#FFC9E3'); bg.addColorStop(1, '#E6D6FF'); x.fillStyle = bg; x.fillRect(0, 0, W, H);
+    // paper with zigzag top and bottom edges
+    const top = TOP, bot = H - 70, zz = 20, n = Math.round(PW / zz);
+    const paper = () => { x.beginPath(); x.moveTo(PX, top);
+      for (let i = 0; i < n; i++) { x.lineTo(PX + (i + .5) * PW / n, top - 14); x.lineTo(PX + (i + 1) * PW / n, top); }
+      x.lineTo(PX + PW, bot);
+      for (let i = n; i > 0; i--) { x.lineTo(PX + (i - .5) * PW / n, bot + 14); x.lineTo(PX + (i - 1) * PW / n, bot); }
+      x.closePath(); };
+    x.save(); x.shadowColor = 'rgba(120,50,120,.28)'; x.shadowBlur = 36; x.shadowOffsetY = 12; x.fillStyle = '#FFFFFF'; paper(); x.fill(); x.restore();
+    const L = PX + M, R = PX + PW - M, mid = W / 2, ink = '#4B2A5C', soft = '#8A6A9A', pink = '#E58AB9';
+    const dash = (yy) => { x.save(); x.strokeStyle = pink; x.lineWidth = 3; x.setLineDash([12, 10]); x.beginPath(); x.moveTo(L, yy); x.lineTo(R, yy); x.stroke(); x.restore(); };
+    const row = (l, r, yy, f, col) => { x.fillStyle = col || ink; x.font = f; x.textAlign = 'left'; x.fillText(l, L, yy); x.textAlign = 'right'; x.fillText(r, R, yy); x.textAlign = 'left'; };
+    let y = top + 70;
+    // heart + header
+    x.fillStyle = '#FFB5DA'; x.beginPath(); const hx = mid, hy = y - 10; x.moveTo(hx, hy + 26); x.bezierCurveTo(hx - 46, hy - 4, hx - 22, hy - 36, hx, hy - 12); x.bezierCurveTo(hx + 22, hy - 36, hx + 46, hy - 4, hx, hy + 26); x.fill();
+    y += 96; x.textAlign = 'center'; x.fillStyle = ink; x.font = '400 84px "Great Vibes", "Brush Script MT", cursive'; x.fillText('Salary Receipt', mid, y);
+    y += 52; x.fillStyle = soft; x.font = '700 26px ' + mono; try { x.letterSpacing = '6px'; } catch (e) {} x.fillText('TEACHING JOURNAL', mid, y); try { x.letterSpacing = '0px'; } catch (e) {}
+    y += 40; x.textAlign = 'left'; dash(y); y += 56;
+    row('TEACHER', 'Ms Yesi', y, '700 28px ' + mono); y += 46;
+    row('PERIOD', monthLabel(ui.ym), y, '700 28px ' + mono); y += 46;
+    row('RECEIPT NO.', ymKey(ui.ym).replace('-', '') + '-01', y, '700 28px ' + mono); y += 40; dash(y); y += 54;
+    x.fillStyle = soft; x.font = '700 24px ' + mono; x.fillText('ITEM', L, y); x.textAlign = 'right'; x.fillText('AMOUNT', R, y); x.textAlign = 'left'; y += 22;
+    rows.forEach(r => {
+      y += 50; row(r.label, fmtRp(r.amount), y, '700 31px ' + mono);
+      y += 38; x.fillStyle = soft; x.font = '400 25px ' + mono; x.fillText('  ' + r.detail, L, y); y += 24;
     });
-    y += 30;
-    x.fillStyle = '#FF9FD1'; rrect(x, P, y, W - 2 * P, totH - 30, 34); x.fill(); x.strokeStyle = '#D26AA6'; x.lineWidth = 4; x.stroke();
-    x.fillStyle = '#3A1F4A'; x.font = '700 44px Quicksand, Nunito, sans-serif'; x.fillText('Total', P + 40, y + 78); x.textAlign = 'right'; x.font = '700 52px Quicksand, Nunito, sans-serif'; x.fillText(fmtRp(total), W - P - 40, y + 80); x.textAlign = 'left';
-    x.fillStyle = '#8A6A9A'; x.font = '500 24px Nunito, Quicksand, sans-serif'; x.textAlign = 'center';
-    x.fillText('Made on ' + new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }), W / 2, H - 52); x.textAlign = 'left';
+    y += 6; dash(y); y += 40;
+    // total band
+    x.fillStyle = '#FFE3F0'; rrect(x, L - 14, y, R - L + 28, 100, 22); x.fill();
+    row('TOTAL', fmtRp(total), y + 64, '700 40px ' + mono); y += 100 + 30; dash(y); y += 60;
+    x.textAlign = 'center'; x.fillStyle = soft; x.font = '400 24px ' + mono; x.fillText(new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' }), mid, y);
+    // barcode
+    y += 36; let bx = L + 40, seed = total + 7; const bw = R - L - 80;
+    while (bx < L + 40 + bw) { seed = (seed * 9301 + 49297) % 233280; const w = 3 + (seed % 3) * 3; x.fillStyle = (seed % 5 === 0) ? '#C8A6E8' : '#E58AB9'; x.fillRect(bx, y, w, 70); bx += w + 3 + (seed % 3) * 2; }
+    x.textAlign = 'left';
     return await new Promise(res => c.toBlob(res, 'image/jpeg', 0.93));
   }
   async function refreshSlip() {

@@ -1012,18 +1012,18 @@ function exportLines(rows) {
   function rrect(x, a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
   async function drawSlip(rows, total) {
     try { await Promise.race([Promise.all([document.fonts.load('400 80px "Great Vibes"'), document.fonts.load('600 30px Quicksand')]), new Promise(r => setTimeout(r, 1500))]); } catch (e) {}
-    const W = 1080, PW = 760, PX = (W - PW) / 2, M = 56, TOP = 90, mono = '"Courier New", Courier, ui-monospace, monospace';
-    const rowH = 112, H = TOP + 330 + 120 + rows.length * rowH + 60 + 170 + 190 + 100;
+    const PW = 760, W = PW + 40, PX = 20, M = 56, TOP = 34, mono = '"Courier New", Courier, ui-monospace, monospace';
+    const rowH = 112, H = TOP + 330 + 120 + rows.length * rowH + 60 + 170 + 190 + 64;
     const c = newCanvas(W, H), x = c.getContext('2d');
-    const bg = x.createLinearGradient(0, 0, W, H); bg.addColorStop(0, '#FFC9E3'); bg.addColorStop(1, '#E6D6FF'); x.fillStyle = bg; x.fillRect(0, 0, W, H);
+    x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, W, H);
     // paper with zigzag top and bottom edges
-    const top = TOP, bot = H - 70, zz = 20, n = Math.round(PW / zz);
+    const top = TOP, bot = H - 34, zz = 20, n = Math.round(PW / zz);
     const paper = () => { x.beginPath(); x.moveTo(PX, top);
       for (let i = 0; i < n; i++) { x.lineTo(PX + (i + .5) * PW / n, top - 14); x.lineTo(PX + (i + 1) * PW / n, top); }
       x.lineTo(PX + PW, bot);
       for (let i = n; i > 0; i--) { x.lineTo(PX + (i - .5) * PW / n, bot + 14); x.lineTo(PX + (i - 1) * PW / n, bot); }
       x.closePath(); };
-    x.save(); x.shadowColor = 'rgba(120,50,120,.28)'; x.shadowBlur = 36; x.shadowOffsetY = 12; x.fillStyle = '#FFFFFF'; paper(); x.fill(); x.restore();
+    x.fillStyle = '#FFFFFF'; paper(); x.fill(); x.strokeStyle = '#E58AB9'; x.lineWidth = 3; x.lineJoin = 'round'; x.stroke();
     const L = PX + M, R = PX + PW - M, mid = W / 2, ink = '#4B2A5C', soft = '#8A6A9A', pink = '#E58AB9';
     const dash = (yy) => { x.save(); x.strokeStyle = pink; x.lineWidth = 3; x.setLineDash([12, 10]); x.beginPath(); x.moveTo(L, yy); x.lineTo(R, yy); x.stroke(); x.restore(); };
     const row = (l, r, yy, f, col) => { x.fillStyle = col || ink; x.font = f; x.textAlign = 'left'; x.fillText(l, L, yy); x.textAlign = 'right'; x.fillText(r, R, yy); x.textAlign = 'left'; };
@@ -1039,7 +1039,7 @@ function exportLines(rows) {
     x.fillStyle = soft; x.font = '700 24px ' + mono; x.fillText('ITEM', L, y); x.textAlign = 'right'; x.fillText('AMOUNT', R, y); x.textAlign = 'left'; y += 22;
     rows.forEach(r => {
       y += 50; row(r.label, fmtRp(r.amount), y, '700 31px ' + mono);
-      y += 38; x.fillStyle = soft; x.font = '400 25px ' + mono; x.fillText('  ' + r.detail, L, y); y += 24;
+      y += 38; x.fillStyle = ink; x.font = '700 29px ' + mono; x.fillText(r.detail, L, y); y += 24;
     });
     y += 6; dash(y); y += 40;
     // total band

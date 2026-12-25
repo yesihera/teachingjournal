@@ -768,6 +768,162 @@ select:focus, input:focus, textarea:focus { border-color: var(--btn-edge); box-s
 :root[data-mode="dark"] .case .sign::before, :root[data-mode="dark"] .case .sign::after { background: #7C6A44; }
 :root[data-mode="dark"] .books { background-image: linear-gradient(to bottom, transparent 0 148px, #5A4C32 148px 150px, #473D29 150px 160px, #342C1D 160px 162px, rgba(0, 0, 0, .3) 162px 168px, transparent 168px); }
 :root[data-mode="dark"] .bk { background: rgba(28, 33, 23, .7); }
+
+/* ===================== Design update (from the Canva PDF): exact palette, fonts and layouts ===================== */
+:root {
+  --deep: #333D29; --forest: #414833; --moss: #656D4A; --sage: #A4AC86; --pale: #C2C5AA; --stone: #B6AD90; --tan: #A68A64; --caramel: #936639; --clay: #7F4F24; --bark: #582F0E;
+  --bg: #E8E8D8; --tabbg: #E8E8D8; --sidebg: #C7C9AE; --surface: #F2F1E5; --paper: #FAF9F1; --ink: #333D29; --muted: #656D4A;
+  --line: #DADBC4; --line2: #C6C8AA; --edge: #C6C8AA; --main: #936639; --btn-edge: #936639; --brown: #7F4F24; --on: #333D29;
+  --cc0: #656D4A; --cc1: #7F4F24; --cc2: #A68A64; --cc3: #A4AC86; --cc4: #936639; --cc5: #414833; --cc6: #582F0E;
+  --font-title: 'Mr Dafoe', 'Caveat Brush', 'Brush Script MT', cursive;
+  --lav: #D9DEC2; --rose: #E7D3BB; --peach: #F0D9C2; --fill-green: #D3D9BD; --fill-yellow: #F1E6D2; --fill-red: #F0D3BC;
+}
+:root[data-mode="dark"] {
+  --tabbg: #1C2117; --sidebg: #232A1C; --surface: #262D20; --paper: #1F251A; --ink: #ECEED9; --muted: #A9B08F; --line2: #46503A; --main: #A67844; --btn-edge: #A67844;
+  --cc0: #7C8856; --cc1: #9A6232; --cc2: #A68A64; --cc3: #8E9873; --cc4: #A67844; --cc5: #5B6844; --cc6: #7A4A24;
+}
+body { background: var(--tabbg); }
+body[data-tab="attendance"] { --tabbg: #E7E8D7; } body[data-tab="scores"] { --tabbg: #ECE5D4; } body[data-tab="library"] { --tabbg: #E1E5D2; }
+body[data-tab="work"] { --tabbg: #E9E2D2; } body[data-tab="setup"] { --tabbg: #E0E4D1; }
+:root[data-mode="dark"] body[data-tab] { --tabbg: #1C2117; }
+.greet { font-weight: 400; }
+.lede { display: block; margin: 8px 0 0; max-width: 62ch; color: var(--muted); font: 500 16px/1.5 var(--font-body); }
+.kicker { color: var(--clay); font-size: 13px; letter-spacing: .14em; }
+.shapes { display: none; }
+
+/* cards: 2px sage border, round */
+.bar, .adder, .gridwrap, .stu, .lrow, .login, .fallback, .empty, .csec, .scard, .wrates, .wed, .wmon, .wsumcard { background: var(--surface); border: 2px solid var(--line2); border-radius: 20px; }
+.adder { padding: 20px 24px; }
+.field > span { color: var(--moss); font-weight: 700; font-size: 11.5px; letter-spacing: .13em; }
+:root[data-mode="dark"] .field > span { color: var(--muted); }
+select, input[type="text"], input[type="date"], input[type="email"], input[type="password"], textarea, input:not([type]), input[type="time"], input[type="number"] {
+  background: var(--paper); border: 2px solid var(--line2); border-radius: 12px; min-height: 46px; }
+.btn { border-radius: 12px; padding: 10px 20px; border: 2px solid var(--main); font-weight: 700; }
+.btn.ghost { border: 2px solid var(--ink); color: var(--ink); background: transparent; }
+.btn.small { padding: 6px 14px; min-height: 36px; }
+
+/* sidebar */
+.brandmark { background: var(--clay); color: #fff; border-radius: 12px; width: 40px; height: 40px; }
+.brandmark svg { width: 24px; height: 24px; stroke-width: 2.2; }
+.drawer { background: var(--sidebg); }
+@media (min-width: 761px) { .drawer { background: var(--sidebg); border-right: 2px solid var(--line2); } }
+.ditem { color: var(--ink); font-weight: 700; }
+.ditem .ic { color: var(--clay); }
+.ditem[aria-current="page"] { background: var(--clay); color: #fff; } .ditem[aria-current="page"] .ic { color: #fff; }
+:root[data-mode="dark"] .ditem .ic { color: #D9B27C; }
+:root[data-mode="dark"] .brandname, :root[data-mode="dark"] .ditem { color: var(--ink); }
+
+/* attendance */
+.dchips { display: flex; flex-wrap: wrap; gap: 8px; }
+.dchip { position: relative; min-width: 52px; height: 42px; padding: 0 14px; border: 2px solid var(--line2); border-radius: 12px; background: var(--paper); color: var(--ink); font: 700 14px var(--font-body); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; justify-content: center; }
+.dchip small { font: 700 11px var(--font-body); background: var(--pale); color: var(--deep); border-radius: 99px; min-width: 18px; height: 18px; display: grid; place-items: center; padding: 0 5px; }
+.dchip.today { border-color: var(--clay); }
+.dchip.on { background: var(--clay); border-color: var(--clay); color: #fff; } .dchip.on small { background: rgba(255,255,255,.25); color: #fff; }
+.attbtn { align-self: flex-end; }
+.csec { margin: 0 0 22px; padding: 0; overflow: hidden; }
+.chead { display: flex; align-items: center; gap: 14px; padding: 16px 22px; border-bottom: 2px solid var(--line2); }
+.chead h2 { margin: 0; font: 700 21px var(--font-display); } .chead small, .crow small { display: block; color: var(--muted); font-weight: 600; font-size: 13px; }
+.cdot { flex: none; width: 16px; height: 16px; border-radius: 50%; background: var(--k, var(--moss)); }
+.csec .gridwrap { border: 0; border-radius: 0; background: transparent; }
+.csec .pad { padding: 18px 22px; margin: 0; }
+.grid th, .grid td { border-bottom: 2px solid var(--line); }
+.grid tbody tr:last-child th, .grid tbody tr:last-child td { border-bottom: 0; }
+.cell.st-P { background: #D5DDB4; border-color: #A9B67F; color: #34411F; } .cell.st-A { background: #F2CFB4; border-color: #D9A987; color: #6E3A1B; }
+.cell.st-S { background: #F2E8C9; border-color: #DCCB98; color: #5C4A1B; } .cell.st-I { background: #D9D9D0; border-color: #B7B8AA; color: #3E4036; }
+.rate .pct { font-weight: 700; } .rate:has(.track > span[style*="100%"]) .pct { color: var(--moss); }
+.track > span { background: var(--clay); }
+.tickrow { display: flex; flex-wrap: wrap; gap: 8px; }
+.tickchip { cursor: pointer; } .tickchip input { position: absolute; opacity: 0; pointer-events: none; }
+.tickchip span { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 2px solid var(--line2); border-radius: 12px; background: var(--paper); font-weight: 700; font-size: 14px; }
+.tickchip span::before { content: ''; width: 12px; height: 12px; border-radius: 50%; background: var(--k); }
+.tickchip input:checked + span { background: color-mix(in srgb, var(--k) 20%, var(--paper)); border-color: var(--k); }
+.tickchip input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+.clsrow { flex: 1 1 100%; }
+.atiles { display: none; gap: 12px; margin: 0 0 18px; }
+.atile { border-radius: 18px; padding: 16px 18px; }
+.atile span { display: block; font: 700 11.5px var(--font-body); letter-spacing: .12em; text-transform: uppercase; opacity: .85; }
+.atile b { display: block; font: 700 34px var(--font-display); } .atile small { font-weight: 600; opacity: .85; }
+.atile.a1 { background: var(--moss); color: #fff; } .atile.a2 { background: #F0D3BC; color: #5A2F12; }
+.slipcard { max-width: 760px; }
+.slipchk { display: flex; gap: 12px; align-items: center; padding: 10px 6px; cursor: pointer; border-bottom: 2px solid var(--line); }
+.slipchk.off { opacity: .55; cursor: default; } .slipchk small { display: block; color: var(--muted); font-weight: 600; }
+.slipchk input { width: 22px; height: 22px; accent-color: var(--clay); flex: none; }
+
+/* scores */
+.sumline { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 22px; margin: 0 0 16px; background: var(--surface); border: 2px solid var(--line2); border-radius: 20px; }
+.sumline p { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.sumline span { font: 700 11.5px var(--font-body); letter-spacing: .13em; text-transform: uppercase; color: var(--moss); }
+.sumline b { font: 700 24px var(--font-display); margin-right: 14px; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.stu { display: flex; flex-direction: column; gap: 14px; padding: 20px; }
+.stu .left, .stu .right { width: auto; flex: none; display: flex; flex-direction: column; gap: 14px; }
+.stu .head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.stu .sname { font: 700 19px var(--font-display); } .stu .chip { font: 700 11px var(--font-body); letter-spacing: .12em; text-transform: uppercase; background: none; border: 0; padding: 0; color: var(--moss); }
+.stu .chip.low, .stu .chip.mid { color: var(--clay); }
+.stu .avg { width: auto; height: auto; min-width: 0; background: none; border: 0; border-radius: 0; font: 700 44px/1 var(--font-display); color: var(--deep); padding: 0; }
+.stu .avg.low, .stu .avg.mid, .stu .avg.none { color: var(--clay); } :root[data-mode="dark"] .stu .avg { color: var(--ink); }
+.notehead span { font: 700 11px var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--moss); }
+.stu textarea.note { min-height: 130px; }
+.stu .actions .btn { background: #D4B48C; border-color: #D4B48C; color: #3a2610; }
+.stu .actions .btn.ghost { background: transparent; border-color: var(--ink); color: var(--ink); }
+.examform { margin-top: 22px; }
+
+/* setup */
+.setgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; margin-bottom: 20px; }
+.scard { padding: 22px 24px; margin: 0; } .scard h2 { margin: 0 0 14px; font: 700 22px var(--font-display); }
+.scard .adder { border: 0; padding: 14px 0 0; background: none; border-top: 2px solid var(--line2); border-radius: 0; margin-top: 16px; }
+.scard .lrow { border: 0; border-bottom: 2px solid var(--line); border-radius: 0; background: none; padding: 12px 0; }
+.crow { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
+.chd { display: flex; align-items: center; gap: 12px; } .chd > div { flex: 1; min-width: 0; } .chd b { font-size: 17px; }
+.cedit { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 8px; }
+.swatches .sw { border: 2px solid transparent; } .swatches .sw[aria-pressed="true"] { border-color: var(--ink); box-shadow: 0 0 0 2px var(--surface) inset; }
+
+/* work hours */
+.wsumcard { background: var(--moss); border-color: var(--moss); color: #fff; padding: 24px 26px; margin: 0 0 20px; display: block; }
+.wsumtop { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 14px; }
+.wsumcard .wtot span, .wstat span { font: 700 11.5px var(--font-body); letter-spacing: .13em; text-transform: uppercase; color: rgba(255,255,255,.82); display: block; }
+.wsumcard .wtot b { display: block; font: 700 clamp(34px, 6vw, 54px)/1.1 var(--font-display); color: #fff; margin-top: 4px; }
+.wsumcard .stepper b { color: #fff; } .wsumcard .stepper button { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.4); color: #fff; }
+.wstats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; margin-top: 20px; padding-top: 18px; border-top: 2px solid rgba(255,255,255,.25); }
+.wstat b { display: block; font: 700 19px var(--font-display); margin-top: 4px; } .wstat small { color: rgba(255,255,255,.78); font-weight: 600; font-size: 12.5px; }
+.wmain { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 20px; align-items: start; margin-bottom: 20px; }
+.wmain.norates { grid-template-columns: minmax(0, 1fr); }
+.wmain > .wed, .wmain > .wrates { margin: 0; padding: 22px 24px; }
+.wrh { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; } .wrh h2 { margin: 0; font: 700 22px var(--font-display); }
+.ratefields { display: grid; gap: 14px; }
+.wshow { margin-left: auto; }
+.wmon { padding: 22px 24px; }
+.wtable thead th { color: var(--moss); font: 700 11px var(--font-body); letter-spacing: .12em; text-transform: uppercase; }
+.wtable td, .wtable th { border-bottom: 2px solid var(--line); }
+.wtable tfoot th, .wtable tfoot td { border-bottom: 0; font-weight: 700; }
+
+/* library */
+.lcard, .fold { border: 2px solid var(--line2); border-radius: 18px; background: var(--surface); }
+.kick { display: block; font: 700 11px var(--font-body); letter-spacing: .14em; color: var(--clay); margin-bottom: 4px; }
+.fold { background: color-mix(in srgb, var(--fc) 38%, var(--surface)); border-color: var(--fc); }
+.fold .fback, .fold .fpeek { display: none; }
+.fold .ffront { position: static; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; min-height: 120px; padding: 16px; text-align: left; }
+.fold .ffront b { font: 700 18px var(--font-display); } .fold small { color: var(--muted); font-weight: 600; }
+:root { --lav: var(--moss); --rose: var(--clay); --peach: var(--tan); }
+.lcard .btn.lgo { background: none; border: 0; padding: 4px 0; min-height: 0; color: var(--clay); text-decoration: underline; text-underline-offset: 3px; font-weight: 700; }
+
+.adder .adtitle { flex: 1 1 100%; width: 100%; }
+.wsumcard .wtot { background: none; border: 0; padding: 0; border-radius: 0; }
+.seg button.on { background: var(--main); color: #fff; }
+.banner { margin-bottom: 18px; }
+@media (max-width: 980px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .wstats { grid-template-columns: repeat(3, minmax(0, 1fr)); } .wmain, .setgrid { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 761px) { .c-present { display: table-cell; } }
+@media (max-width: 760px) {
+  :root { --main: #656D4A; --btn-edge: #656D4A; }
+  :root[data-mode="dark"] { --main: #8E9C69; --btn-edge: #8E9C69; }
+  .lede, .kicker { display: none; }
+  .greet { font-size: clamp(38px, 11vw, 52px); margin-top: 6px; }
+  .c-present, .c-rate .track { display: none; } .c-rate .rate { min-width: 0; justify-content: center; } .atiles { display: grid; grid-template-columns: 1fr 1fr; }
+  .cards { grid-template-columns: minmax(0, 1fr); } .wstats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .wsumcard { background: var(--forest); border-color: var(--forest); }
+  .cedit { grid-template-columns: 1fr; } .chead { padding: 14px 16px; }
+  .abtitle b { font: 700 19px var(--font-brand); } .burger { background: transparent; border: 2px solid var(--ink); border-radius: 12px; } .burger i { background: var(--ink); }
+  .stu .actions .btn { background: var(--moss); border-color: var(--moss); color: #fff; }
+}
 </style>
 </head>
 <body>
@@ -776,6 +932,11 @@ select:focus, input:focus, textarea:focus { border-color: var(--btn-edge); box-s
 <div class="pdlg" id="instdlg" role="dialog" aria-modal="true" aria-labelledby="insttitle" hidden><div class="pcard"><h3 id="insttitle">Install as an app</h3>
 <p class="hint">Chrome needs three small files next to index.html on GitHub. This is what it found:</p><ul class="instlist" id="instlist"></ul><p class="hint" id="instnote"></p>
 <div class="pbtns"><button type="button" class="btn" id="instclose">Close</button></div></div></div>
+<div class="pdlg" id="attdlg" role="dialog" aria-modal="true" aria-labelledby="attttl" hidden><div class="pcard slipcard"><h3 id="attttl">Attendance slip</h3>
+<p class="hint">Tick the classes to put on one slip. Each student shows how many meetings they were present this month.</p>
+<div id="attlist" class="sliplist"></div><p id="attinfo" class="sliptot" role="status"></p>
+<div class="slipprev"><img id="attimg" alt="Preview of the attendance slip" hidden></div>
+<div class="pbtns"><button type="button" class="btn" id="attshare" hidden>📤 Share</button><button type="button" class="btn" id="attsave">⬇️ Save JPG</button><button type="button" class="btn ghost" id="attno">Close</button></div></div></div>
 <div class="pdlg" id="slipdlg" role="dialog" aria-modal="true" aria-labelledby="slipttl" hidden><div class="pcard slipcard"><h3 id="slipttl">Salary slip</h3>
 <p class="hint">Tick the fees to show on the slip. Regular and private classes are separate, so you can report only what you need.</p>
 <div id="sliplist" class="sliplist"></div><p id="sliptotal" class="sliptot" role="status"></p>
@@ -882,7 +1043,7 @@ function exportLines(rows) {
   const STATUS_NAME = { P: 'Present', A: 'Absent', S: 'Sick', I: 'Permission' };
   const TYPE_ORDER = { regular: 0, fun: 1, exam: 2 };
   const COLLS = ['classes', 'students', 'meetings', 'attendance', 'scores', 'work', 'settings'];
-  const COLOR_NAMES = ['Lavender', 'Pink', 'Orchid', 'Peach'];
+  const COLOR_NAMES = ['Moss', 'Clay brown', 'Tan', 'Sage', 'Caramel', 'Forest', 'Bark'];
   const BAND_LABEL = { excellent: 'Excellent', great: 'Very good', good: 'Good', fair: 'Fair', low: 'Needs practice' };
   const SYNC = {
     connecting: 'Connecting…',
@@ -922,6 +1083,7 @@ function exportLines(rows) {
     tab: lsGet('reg-tab') || 'attendance',
     drawer: false,
     classId: lsGet('reg-class') || null,
+    day: now.getDay(), mSkip: new Set(), wSet: lsGet('reg-wrates') !== 'off',
     lang: lsGet('reg-lang') === 'id' ? 'id' : 'en',
     ym: { y: now.getFullYear(), m: now.getMonth() },
     examId: null, workDate: null,
@@ -937,7 +1099,7 @@ function exportLines(rows) {
   const fmt = (s, o) => dateParts(s).toLocaleDateString('en-GB', o);
   const todayKey = () => { const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
   const clean = o => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined));
-  const classColor = c => c && Number.isInteger(c.color) ? c.color % 4 : hash(c ? c.id : '') % 4;
+  const classColor = c => c && Number.isInteger(c.color) ? c.color % 7 : hash(c ? c.id : '') % 7;
   const bandCls = v => ({ excellent: 'b-high', great: 'b-high', good: 'b-good', fair: 'b-fair', low: 'b-low' })[bandOf(v)];
 
   /* ---------- storage (Claude page database, Firebase, or this browser) ---------- */
@@ -1068,7 +1230,7 @@ function exportLines(rows) {
 
   /* ---------- derived data ---------- */
   const byName = (a, b) => String(a.name).localeCompare(String(b.name));
-  const classesSorted = () => [...data.classes.values()].sort(byName);
+  const classesSorted = () => [...data.classes.values()].sort((a, b) => levelCompare(a.name, b.name) || byName(a, b));
   const studentsOf = cid => [...data.students.values()].filter(s => s.classId === cid).sort(byName);
   function sortMeetings(a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : (TYPE_ORDER[a.type] || 0) - (TYPE_ORDER[b.type] || 0); }
   const meetingsFor = (cid, ym) => [...data.meetings.values()].filter(m => m.classId === cid && String(m.date).startsWith(ymKey(ym))).sort(sortMeetings);
@@ -1218,6 +1380,76 @@ function exportLines(rows) {
     setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast('Image saved. Look in your downloads or gallery.');
   }
 
+  /* ---------- attendance slip (one JPG with the classes you tick) ---------- */
+  const ASLIP_COL = [['#656D4A', '#FFFFFF'], ['#7F4F24', '#FFFFFF'], ['#A68A64', '#2E2412'], ['#A4AC86', '#2B3320'], ['#936639', '#FFFFFF'], ['#414833', '#FFFFFF'], ['#582F0E', '#FFFFFF']];
+  const aslip = { off: new Set((() => { try { return JSON.parse(lsGet('reg-attoff') || '[]'); } catch (e) { return []; } })()), blob: null, url: null, seq: 0, fontTries: 0 };
+  function attData(c) {
+    const ms = meetingsFor(c.id, ui.ym);
+    return { c, meets: ms.length, rows: studentsOf(c.id).map(s => ({ name: s.name, n: ms.filter(m => statusOf(m.id, s.id) === 'P').length })) };
+  }
+  const attChosen = () => classesSorted().filter(c => !aslip.off.has(c.id) && studentsOf(c.id).length).map(attData);
+  async function drawAttSlip(list) {
+    const TT = '"Mr Dafoe", "Brush Script MT", cursive', QS = 'Quicksand, Nunito, sans-serif';
+    if (aslip.fontTries < 2) { aslip.fontTries++; try { await Promise.race([Promise.all([document.fonts.load('400 90px "Mr Dafoe"'), document.fonts.load('700 28px Quicksand'), document.fonts.load('500 26px Quicksand')]), new Promise(r => setTimeout(r, 1500))]); } catch (e) {} }
+    const cols = Math.min(3, Math.max(1, list.length)), CW = 470, GAP = 32, PAD = 60, HEAD = 64, COLH = 52, ROW = 52, BOT = 22;
+    const W = PAD * 2 + cols * CW + (cols - 1) * GAP, cardH = d => HEAD + COLH + d.rows.length * ROW + BOT;
+    const colH = Array(cols).fill(0), put = [];
+    list.forEach(d => { let k = 0; colH.forEach((h, i) => { if (h < colH[k]) k = i; }); put.push({ d, col: k, y: colH[k] }); colH[k] += cardH(d) + GAP; });
+    const TOP = 270, H = TOP + Math.max.apply(null, colH) - GAP + PAD, SC = Math.min(2, Math.sqrt(14e6 / (W * H)));
+    const c = newCanvas(Math.round(W * SC), Math.round(H * SC)), x = c.getContext('2d'); x.scale(SC, SC);
+    x.fillStyle = '#E8E8D8'; x.fillRect(0, 0, W, H);
+    const txt = (t, xx, yy, font, col, al, ls) => { x.font = font; x.fillStyle = col; x.textAlign = al || 'left'; try { x.letterSpacing = ls || '0px'; } catch (e) {} x.fillText(t, xx, yy); try { x.letterSpacing = '0px'; } catch (e) {} };
+    txt('Attendance Slip', W / 2, 150, '400 128px ' + TT, '#3F4630', 'center');
+    txt(monthLabel(ui.ym).toUpperCase(), W / 2, 212, '700 27px ' + QS, '#6C7358', 'center', '7px');
+    put.forEach(pl => {
+      const d = pl.d, px = PAD + pl.col * (CW + GAP), py = TOP + pl.y, ch = cardH(d), col = ASLIP_COL[classColor(d.c)] || ASLIP_COL[0];
+      x.save(); rrect(x, px, py, CW, ch, 18); x.fillStyle = '#F2F1E5'; x.fill(); x.clip(); x.fillStyle = col[0]; x.fillRect(px, py, CW, HEAD); x.restore();
+      rrect(x, px + 1, py + 1, CW - 2, ch - 2, 18); x.strokeStyle = '#D0D2B6'; x.lineWidth = 2; x.stroke();
+      let fs = 31; x.font = '700 ' + fs + 'px ' + QS; while (x.measureText(d.c.name).width > CW - 52 && fs > 18) { fs--; x.font = '700 ' + fs + 'px ' + QS; }
+      txt(d.c.name, px + 26, py + HEAD / 2 + fs * 0.35, '700 ' + fs + 'px ' + QS, col[1]);
+      const hy = py + HEAD + 33; txt('STUDENT', px + 26, hy, '700 13px ' + QS, '#656D4A', 'left', '2px'); txt('ATTENDANCE', px + CW - 26, hy, '700 13px ' + QS, '#656D4A', 'right', '2px');
+      x.fillStyle = '#CDCFB2'; x.fillRect(px + 26, py + HEAD + COLH - 6, CW - 52, 2);
+      d.rows.forEach((r, i) => {
+        const ry = py + HEAD + COLH + i * ROW;
+        if (i) { x.fillStyle = '#DCDDC6'; x.fillRect(px + 26, ry - 2, CW - 52, 1.5); }
+        txt(r.name, px + 26, ry + 33, '500 26px ' + QS, '#333D29'); txt(String(r.n), px + CW - 26, ry + 35, '700 29px ' + QS, '#333D29', 'right');
+      });
+    });
+    return await new Promise(res => c.toBlob(res, 'image/jpeg', 0.93));
+  }
+  async function refreshAtt() {
+    const my = ++aslip.seq, list = attChosen(), img = $id('attimg'), info = $id('attinfo');
+    ['attshare', 'attsave'].forEach(i => { const b = $id(i); if (b) b.disabled = !list.length; });
+    if (!list.length) { img.hidden = true; info.textContent = 'Tick at least one class to make the slip.'; aslip.blob = null; return; }
+    info.textContent = list.length + ' class' + (list.length === 1 ? '' : 'es') + ' on the slip';
+    const blob = await drawAttSlip(list); if (my !== aslip.seq) return;
+    if (aslip.url) URL.revokeObjectURL(aslip.url);
+    aslip.blob = blob; aslip.url = URL.createObjectURL(blob); img.src = aslip.url; img.hidden = false;
+  }
+  function openAtt() {
+    const list = $id('attlist'); list.textContent = '';
+    $id('attttl').textContent = 'Attendance slip · ' + monthLabel(ui.ym);
+    classesSorted().forEach(c => {
+      const n = studentsOf(c.id).length, has = n > 0, lab = document.createElement('label'); lab.className = 'slipchk' + (has ? '' : ' off');
+      const cb = document.createElement('input'); cb.type = 'checkbox'; cb.dataset.k = c.id; cb.checked = has && !aslip.off.has(c.id); cb.disabled = !has;
+      const sp = document.createElement('span'), b = document.createElement('b'), sm = document.createElement('small');
+      b.textContent = c.name; sm.textContent = has ? n + ' student' + (n === 1 ? '' : 's') + ' · ' + meetingsFor(c.id, ui.ym).length + ' meetings this month' : 'no students yet';
+      sp.append(b, sm); lab.append(cb, sp); list.append(lab);
+    });
+    $id('attshare').hidden = !(navigator.canShare && navigator.share);
+    $id('attimg').hidden = true; $id('attdlg').hidden = false; refreshAtt();
+  }
+  async function attFile() { return new File([aslip.blob], 'attendance-slip-' + ymKey(ui.ym) + '.jpg', { type: 'image/jpeg' }); }
+  async function shareAtt() {
+    if (!aslip.blob) return; const f = await attFile();
+    try { if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: 'Attendance slip ' + monthLabel(ui.ym) }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+    saveAtt();
+  }
+  async function saveAtt() {
+    if (!aslip.blob) return; const f = await attFile(), a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast('Image saved. Look in your downloads or gallery.');
+  }
+
   /* ---------- reminders ---------- */
   const rem = { on: true, time: '15:00' };
   try { Object.assign(rem, JSON.parse(lsGet('reg-rem') || '{}')); } catch (e) {}
@@ -1273,7 +1505,7 @@ function exportLines(rows) {
   function headerHTML(hasNav) {
     const showSync = !(kind === 'firebase' && authState !== 'in') && !fatal;
     const kick = hasNav ? new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) + ' · ' + (TABNAME[ui.tab] || 'Attendance') : 'Teaching Journal';
-    return `<header class="top"><div><p class="kicker">${esc(kick)}</p><h1 class="greet">${esc(greetingText())}</h1></div>
+    return `<header class="top"><div><p class="kicker">${esc(kick)}</p><h1 class="greet">${esc(greetingText())}</h1><p class="lede">Attendance, speaking scores, feedback notes, work hours and your library.</p></div>
       <div class="topright">${showSync ? `<p class="sync" data-s="${sync}"><span class="dot"></span>${esc(SYNC[sync])}</p>` : ''}${isInstalled() ? '' : '<button type="button" class="themebtn" data-act="install">📲 Install app</button>'}<button type="button" class="themebtn" data-act="theme" aria-pressed="${themeMode === 'dark'}" title="Switch between light and dark mode">${themeMode === 'dark' ? '☀️ Light mode' : '🌙 Dark mode'}</button>${kind === 'firebase' && authState === 'in' ? '<button type="button" class="btn ghost small" data-act="signout">Sign out</button>' : ''}</div></header>`;
   }
   function bannerHTML() {
@@ -1307,7 +1539,7 @@ function exportLines(rows) {
     sun: svgI('<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>'),
     out: svgI('<path d="M10 4.5H6.5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2H10M14 8l4 4-4 4M18 12H9.5"/>')
   };
-  const BRANDMARK = '<span class="brandmark">' + svgI('<path d="M12 5.5c-4 0-7 2.6-7 6 0 1.6.7 3 1.8 4.1L6 19l3.3-1.4c.9.3 1.7.4 2.7.4 4 0 7-2.6 7-6s-3-6-7-6z"/>') + '</span>';
+  const BRANDMARK = '<span class="brandmark">' + svgI('<circle cx="12" cy="12" r="4.6"/>') + '</span>';
   function setDrawer(open) {
     ui.drawer = !!open;
     const d = document.getElementById('drawer'), sc = document.getElementById('scrim'), b = document.getElementById('burger');
@@ -1325,7 +1557,7 @@ function exportLines(rows) {
     const open = ui.drawer ? ' open' : '';
     const desk = `<nav class="tabs" role="tablist">${t.map(([k, l]) => `<button type="button" role="tab" class="tab" data-t="${k}" aria-selected="${ui.tab === k}" data-act="tab" data-tab="${k}">${l}</button>`).join('')}</nav>`;
     const bar = `<div class="appbar"><button type="button" class="burger" id="burger" data-act="menu" aria-label="Open menu" aria-expanded="${!!ui.drawer}"><i></i><i></i><i></i></button>
-      <div class="abtitle"><small>Teaching Journal</small><b>${NAVICON[cur[0]]} ${esc(cur[1])}</b></div><span class="abdot" data-s="${sync}" title="${esc(SYNC[sync] || '')}"></span></div>`;
+      <div class="abtitle"><small>Teaching Journal</small><b>${esc(cur[1])}</b></div><span class="abdot" data-s="${sync}" title="${esc(SYNC[sync] || '')}"></span></div>`;
     const drawer = `<div class="scrim${open}" id="scrim" data-act="closemenu"></div>
       <aside class="drawer${open}" id="drawer" aria-label="Menu"><div class="dhead">${BRANDMARK}<div class="brandtxt"><b class="brandname">Teaching<br>Journal</b><small>Ms Yesi</small></div><b class="greet2">${esc(greetingText())}</b></div>
       ${t.map(([k, l]) => `<button type="button" class="ditem" data-t="${k}" data-act="tab" data-tab="${k}"${ui.tab === k ? ' aria-current="page"' : ''}><span class="ic">${NAVICON[k]}</span>${l}</button>`).join('')}
@@ -1334,11 +1566,24 @@ function exportLines(rows) {
       ${(kind === 'firebase' && authState !== 'in') || fatal ? '' : `<p class="dstat" data-s="${sync}"><span class="dot"></span>${esc(SYNC[sync] || '')}</p>`}</div></aside>`;
     return desk + bar + drawer;
   }
+  const hasDay = (c, d) => c.day1 === d || c.day2 === d;
+  const shownClasses = () => ui.day === 'all' ? classesSorted() : classesSorted().filter(c => hasDay(c, ui.day));
+  function classMeta(c) {
+    const ds = [c.day1, c.day2].filter(d => d != null && d !== '').sort((x, y) => DAY_ORDER.indexOf(x) - DAY_ORDER.indexOf(y)).map(d => DAYS[d]);
+    const n = studentsOf(c.id).length;
+    return (ds.length ? ds.join(' & ') + ' · ' : '') + fmtH(lessonHours(c)) + ' h · ' + n + ' student' + (n === 1 ? '' : 's');
+  }
   function barHTML(c) {
-    let h = `<div class="bar"><label class="field"><span>Class</span><select id="classSel">${classesSorted().map(x => `<option value="${esc(x.id)}" ${x.id === c.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></label>`;
+    const stepper = `<div class="field"><span>Month</span><div class="stepper"><button type="button" data-act="prev" aria-label="Previous month">‹</button><b>${esc(monthLabel(ui.ym))}</b><button type="button" data-act="next" aria-label="Next month">›</button></div></div>`;
     if (ui.tab === 'attendance') {
-      h += `<div class="field"><span>Month</span><div class="stepper"><button type="button" data-act="prev" aria-label="Previous month">‹</button><b>${esc(monthLabel(ui.ym))}</b><button type="button" data-act="next" aria-label="Next month">›</button></div></div>`;
+      const all = classesSorted(), tw = new Date().getDay();
+      const chips = DAY_ORDER.map(d => { const n = all.filter(x => hasDay(x, d)).length; return `<button type="button" class="dchip${ui.day === d ? ' on' : ''}${d === tw ? ' today' : ''}" data-act="day" data-d="${d}" aria-pressed="${ui.day === d}">${DAYS[d]}${n ? `<small>${n}</small>` : ''}</button>`; }).join('')
+        + `<button type="button" class="dchip${ui.day === 'all' ? ' on' : ''}" data-act="day" data-d="all" aria-pressed="${ui.day === 'all'}">All</button>`;
+      return `<div class="bar"><div class="field grow"><span>Classes taught on</span><div class="dchips" role="group" aria-label="Show the classes taught on this day">${chips}</div></div>${stepper}
+        <button type="button" class="btn ghost small attbtn" data-act="attslip">🧾 Attendance slip (JPG)</button></div>`;
     }
+    if (ui.tab === 'setup') return '';
+    let h = `<div class="bar"><label class="field"><span>Class</span><select id="classSel">${classesSorted().map(x => `<option value="${esc(x.id)}" ${x.id === c.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></label>`;
     if (ui.tab === 'scores') {
       const ex = examsOf(c.id);
       if (ex.length) {
@@ -1349,19 +1594,11 @@ function exportLines(rows) {
     return h + '</div>';
   }
 
-  function attendanceHTML(c) {
+  function classSectionHTML(c) {
     const sts = studentsOf(c.id), ms = meetingsFor(c.id, ui.ym);
-    const tk = todayKey();
-    const defDate = tk.startsWith(ymKey(ui.ym)) ? tk : ymKey(ui.ym) + '-01';
-    let h = `<form class="adder" data-form="meeting"><h2 class="adtitle">Add a meeting</h2>
-      <label class="field"><span>Date</span><input type="date" id="mDate" name="date" value="${defDate}" data-keep required></label>
-      <label class="field"><span>Type</span><select id="mType" name="type" data-keep><option value="regular">Regular class</option><option value="fun">Fun day</option><option value="exam">Exam</option></select></label>
-      <label class="field grow"><span>Title (optional)</span><input type="text" id="mTitle" name="title" data-keep placeholder="e.g. Speaking test" autocomplete="off"></label>
-      <button class="btn" type="submit">Add meeting</button>
-      <button class="btn ghost" type="button" data-act="genmonth">Add every regular class in ${esc(monthLabel(ui.ym))}</button></form>`;
-    h += `<div class="legend"><span><i class="st-P">P</i>Present</span><span><i class="st-A">A</i>Absent</span><span><i class="st-S">S</i>Sick</span><span><i class="st-I">I</i>Permission (izin)</span><span>Rate = present ÷ meetings recorded</span></div>`;
-    if (!sts.length) return h + empty('No students in this class yet', 'Add the names under Classes and students.', 'Go to Classes and students', 'gotosetup');
-    if (!ms.length) return h + empty('No meetings in ' + monthLabel(ui.ym) + ' yet', 'Add this month\'s regular classes in one click, or add a single meeting above.', 'Add regular classes', 'genmonth');
+    let h = `<section class="csec" style="--k:var(--cc${classColor(c)})"><header class="chead"><span class="cdot" aria-hidden="true"></span><div><h2>${esc(c.name)}</h2><small>${esc(classMeta(c))}</small></div></header>`;
+    if (!sts.length) return h + `<p class="muted pad">No students in this class yet. <button type="button" class="linkbtn" data-act="gotosetup">Add students</button></p></section>`;
+    if (!ms.length) return h + `<p class="muted pad">No meetings in ${esc(monthLabel(ui.ym))} yet.</p></section>`;
     const head = ms.map(m => {
       const d = dateParts(m.date);
       return `<th class="mh" scope="col" title="${esc(m.title || '')}"><span class="dow">${DAYS[d.getDay()]}</span><span class="dom">${d.getDate()}</span>${tagHTML(m)}
@@ -1373,11 +1610,28 @@ function exportLines(rows) {
         const st = statusOf(m.id, s.id);
         return `<td><button type="button" class="cell ${st ? 'st-' + st : ''}" data-act="cell" data-m="${esc(m.id)}" data-s="${esc(s.id)}" aria-label="${esc(s.name)}, ${esc(fmt(m.date, { day: 'numeric', month: 'short' }))}: ${st ? STATUS_NAME[st] : 'not marked'}">${st || '–'}</button></td>`;
       }).join('');
-      const rate = r.pct == null ? '<span class="muted">–</span>' : `<div class="rate ${r.pct < 75 ? 'low' : ''}"><span class="track"><span style="width:${r.pct}%"></span></span>${r.pct}%</div>`;
-      return `<tr><th class="name" scope="row">${esc(s.name)}</th>${cells}<td class="sum">${r.present} / ${r.marked}</td><td class="sum">${rate}</td></tr>`;
+      const rate = r.pct == null ? '<span class="muted">–</span>' : `<div class="rate ${r.pct < 75 ? 'low' : ''}"><span class="track"><span style="width:${r.pct}%"></span></span><span class="pct">${r.pct}%</span></div>`;
+      return `<tr><th class="name" scope="row">${esc(s.name)}</th>${cells}<td class="sum c-present">${r.present}</td><td class="sum c-rate">${rate}</td></tr>`;
     }).join('');
-    return h + `<div class="gridwrap"><table class="grid"><thead><tr><th class="name" scope="col">Student</th>${head}<th scope="col">Present</th><th scope="col">Rate</th></tr></thead><tbody>${rows}</tbody></table></div>
-      <p class="hint">Tap a cell to cycle P, A, S, I and back to blank.</p>`;
+    return h + `<div class="gridwrap"><table class="grid"><thead><tr><th class="name" scope="col">Student</th>${head}<th scope="col" class="c-present">Present</th><th scope="col" class="c-rate">Rate</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
+  }
+  function attendanceHTML() {
+    const cs = shownClasses(), tk = todayKey();
+    const defDate = tk.startsWith(ymKey(ui.ym)) ? tk : ymKey(ui.ym) + '-01';
+    if (!cs.length) return empty('No classes on ' + (ui.day === 'all' ? 'any day' : DAYS_LONG[ui.day]), 'Pick another day above, or choose All. You set each class\'s two days under Classes and students.', 'Show all classes', 'dayall');
+    let h = `<form class="adder" data-form="meeting"><h2 class="adtitle">Add a meeting</h2>
+      <label class="field"><span>Date</span><input type="date" id="mDate" name="date" value="${defDate}" data-keep required></label>
+      <label class="field"><span>Type</span><select id="mType" name="type" data-keep><option value="regular">Regular class</option><option value="fun">Fun day</option><option value="exam">Exam</option></select></label>
+      <label class="field grow"><span>Title (optional)</span><input type="text" id="mTitle" name="title" data-keep placeholder="e.g. Unit 4 review" autocomplete="off"></label>
+      <button class="btn" type="submit">Add meeting</button>
+      <div class="field clsrow"><span>For these classes</span><div class="tickrow">${cs.map(c => `<label class="tickchip" style="--k:var(--cc${classColor(c)})"><input type="checkbox" name="cls" value="${esc(c.id)}" data-chg="mcls" ${ui.mSkip.has(c.id) ? '' : 'checked'}><span>${esc(c.name)}</span></label>`).join('')}</div></div>
+      <button class="btn ghost" type="button" data-act="genmonth">Add every regular class in ${esc(monthLabel(ui.ym))}</button></form>`;
+    h += `<div class="legend"><span><i class="st-P">P</i>Present</span><span><i class="st-A">A</i>Absent</span><span><i class="st-S">S</i>Sick</span><span><i class="st-I">I</i>Permission (izin)</span><span>Rate = present ÷ meetings recorded</span></div>`;
+    let present = 0, marked = 0, meets = 0;
+    cs.forEach(c => { const ms = meetingsFor(c.id, ui.ym); meets += ms.length; studentsOf(c.id).forEach(s => ms.forEach(m => { const st = statusOf(m.id, s.id); if (st) { marked++; if (st === 'P') present++; } })); });
+    if (marked) h += `<div class="atiles"><div class="atile a1"><span>Average attendance</span><b>${Math.round(present / marked * 100)}%</b><small>across ${meets} meeting${meets === 1 ? '' : 's'}</small></div><div class="atile a2"><span>Absent, sick or permission</span><b>${marked - present}</b><small>to follow up</small></div></div>`;
+    h += cs.map(classSectionHTML).join('');
+    return h + `<p class="hint">Tap a cell to cycle P, A, S, I and back to blank.</p>`;
   }
 
   function scoreOf(doc) { return doc && Number.isFinite(doc.speaking) ? doc.speaking : null; }
@@ -1391,31 +1645,32 @@ function exportLines(rows) {
   }
   function scoresHTML(c) {
     const exam = ensureExam(c.id);
-    let h = `<form class="adder" data-form="exam">
+    const examForm = `<form class="adder examform" data-form="exam"><h2 class="adtitle">Add an exam</h2>
       <label class="field"><span>New exam date</span><input type="date" id="eDate" name="date" value="${todayKey()}" data-keep required></label>
       <label class="field grow"><span>Exam name (optional)</span><input type="text" id="eTitle" name="title" data-keep placeholder="e.g. Speaking test" autocomplete="off"></label>
       <button class="btn" type="submit">Add exam</button></form>`;
-    if (!exam) return h + empty('No exams for this class yet', 'Add an exam above. Once you type the speaking scores, each student gets a feedback note you can edit and copy.');
+    let h = '';
+    if (!exam) return examForm + empty('No exams for this class yet', 'Add an exam above. Once you type the speaking scores, each student gets a feedback note you can edit and copy.');
     const sts = studentsOf(c.id);
-    if (!sts.length) return h + empty('No students in this class yet', 'Add the names under Classes and students.', 'Go to Classes and students', 'gotosetup');
+    if (!sts.length) return examForm + empty('No students in this class yet', 'Add the names under Classes and students.', 'Go to Classes and students', 'gotosetup');
     const rows = scoreRows(c, exam);
     const scored = rows.filter(r => r.score != null);
-    const clsAvg = scored.length ? Math.round(scored.reduce((a, r) => a + r.score, 0) / scored.length) : null;
-    h += `<div class="sumline"><p>${scored.length} of ${rows.length} students scored${clsAvg != null ? ` · class average ${clsAvg}` : ''}</p>
-      <button type="button" class="btn" data-act="copyall"${rows.some(r => r.note) ? '' : ' disabled'}>Copy all notes in this class</button></div><div class="cards">`;
+    const clsAvg = scored.length ? scored.reduce((a, r) => a + r.score, 0) / scored.length : null;
+    h += `<div class="sumline"><p><span>Scored</span><b>${scored.length} / ${rows.length}</b>${clsAvg != null ? `<span>Class average</span><b>${esc(fmtScore(clsAvg))}</b>` : ''}</p>
+      <button type="button" class="btn ghost" data-act="copyall"${rows.some(r => r.note) ? '' : ' disabled'}>Copy all notes in this class</button></div><div class="cards">`;
     h += rows.map(r => {
       const sid = esc(r.s.id);
       const cls = r.score != null ? bandCls(r.score) : '';
       const avg = r.score != null ? `<div class="avg ${cls}" aria-hidden="true">${fmtScore(r.score)}</div>` : '<div class="avg none" aria-hidden="true">–</div>';
       const label = r.score != null ? `<span class="chip ${cls}">${BAND_LABEL[bandOf(r.score)]}</span>` : '<span class="chip none">No score yet</span>';
       const edited = r.doc && r.doc.noteEdited;
-      return `<article class="stu"><div class="left"><div class="head">${avg}<div><div class="sname">${esc(r.s.name)}</div><div class="chips">${label}</div></div></div>
-        <label class="field"><span>Speaking score (0 to 100)</span><input class="sc ${cls}" type="text" inputmode="decimal" autocomplete="off" data-fk="sc-${sid}" data-inp="sc" data-chg="sc" data-s="${sid}" value="${r.score == null ? '' : esc(fmtScore(r.score))}" aria-label="${esc(r.s.name)} speaking score"></label></div>
-        <div class="right"><div class="notehead"><span>Feedback note</span><span>${edited ? 'Edited by you' : r.note ? 'Written from the score' : ''}</span></div>
+      return `<article class="stu"><div class="left"><div class="head"><div class="who"><div class="sname">${esc(r.s.name)}</div><div class="chips">${label}</div></div>${avg}</div>
+        <label class="field"><span>Speaking score (0–100)</span><input class="sc ${cls}" type="text" inputmode="decimal" autocomplete="off" data-fk="sc-${sid}" data-inp="sc" data-chg="sc" data-s="${sid}" value="${r.score == null ? '' : esc(fmtScore(r.score))}" aria-label="${esc(r.s.name)} speaking score"></label></div>
+        <div class="right"><div class="notehead"><span>${edited ? 'Edited by you' : 'Written from the score'}</span><span></span></div>
         <textarea class="note" rows="6" data-fk="nt-${sid}" data-inp="note" data-chg="note" data-s="${sid}" aria-label="Feedback note for ${esc(r.s.name)}" placeholder="Type the speaking score and the note appears here.">${esc(r.note)}</textarea>
         <div class="actions"><button type="button" class="btn ghost small" data-act="copynote" data-s="${sid}"${r.note ? '' : ' disabled'}>Copy note</button>${edited ? `<button type="button" class="btn ghost small" data-act="resetnote" data-s="${sid}">Write it again from the score</button>` : ''}</div></div></article>`;
     }).join('');
-    h += '</div>';
+    h += '</div>' + examForm;
     if (ui.fallback) {
       h += `<div class="fallback"><p>Your browser blocked automatic copying. Select the text below, then copy it.</p><textarea id="fbText" readonly>${esc(ui.fallback)}</textarea>
         <div class="actions"><button type="button" class="btn ghost small" data-act="closefb">Close</button></div></div>`;
@@ -1425,29 +1680,29 @@ function exportLines(rows) {
 
   function setupHTML(c) {
     const cs = classesSorted();
-    let h = `<div class="section"><h2>Classes</h2>
-      <form class="adder" data-form="class">
-        <label class="field grow"><span>Class name</span><input type="text" id="cName" name="name" data-keep placeholder="e.g. Intermediate B" autocomplete="off" required></label>
+    const dayOpts = v => `<option value="">No day</option>${DAY_ORDER.map(d => `<option value="${d}" ${v === d ? 'selected' : ''}>${DAYS_LONG[d]}</option>`).join('')}`;
+    let h = `<div class="setgrid"><section class="section scard"><h2>Classes</h2><div class="list">${cs.map(x => {
+      const col = classColor(x);
+      return `<div class="lrow crow" style="--k:var(--cc${col})"><div class="chd"><span class="cdot" aria-hidden="true"></span><div><b>${esc(x.name)}</b><small>${esc(classMeta(x))}</small></div>
+          <button type="button" class="btn ghost small danger" data-act="delclass" data-c="${esc(x.id)}">${armed === 'dc:' + x.id ? 'Tap again to delete' : 'Delete'}</button></div>
+        <div class="cedit"><input type="text" data-fk="cn-${esc(x.id)}" data-chg="classname" data-c="${esc(x.id)}" value="${esc(x.name)}" aria-label="Class name" autocomplete="off">
+          <select data-chg="classday" data-c="${esc(x.id)}" data-n="day1" aria-label="First class day">${dayOpts(x.day1)}</select>
+          <select data-chg="classday" data-c="${esc(x.id)}" data-n="day2" aria-label="Second class day">${dayOpts(x.day2)}</select></div>
+        <div class="swatches" role="group" aria-label="Color for ${esc(x.name)}">${COLOR_NAMES.map((nm, i) => `<button type="button" class="sw" style="background:var(--cc${i})" data-act="classcolor" data-c="${esc(x.id)}" data-n="${i}" aria-pressed="${col === i}" aria-label="${nm}"></button>`).join('')}</div></div>`;
+    }).join('')}</div>
+      <form class="adder" data-form="class"><h3 class="adtitle">Add a class</h3>
+        <label class="field grow"><span>Name</span><input type="text" id="cName" name="name" data-keep placeholder="e.g. Intermediate B" autocomplete="off" required></label>
         <label class="field"><span>First day</span>${daySelect('cDay1', 'day1', null, 'data-keep')}</label>
         <label class="field"><span>Second day</span>${daySelect('cDay2', 'day2', null, 'data-keep')}</label>
-        <button class="btn" type="submit">Add class</button></form>
-      <div class="list">${cs.map(x => {
-        const n = studentsOf(x.id).length, col = classColor(x);
-        const dayOpts = v => `<option value="">No day</option>${DAY_ORDER.map(d => `<option value="${d}" ${v === d ? 'selected' : ''}>${DAYS_LONG[d]}</option>`).join('')}`;
-        return `<div class="lrow"><input type="text" data-fk="cn-${esc(x.id)}" data-chg="classname" data-c="${esc(x.id)}" value="${esc(x.name)}" aria-label="Class name" autocomplete="off">
-          <select data-chg="classday" data-c="${esc(x.id)}" data-n="day1" aria-label="First class day">${dayOpts(x.day1)}</select>
-          <select data-chg="classday" data-c="${esc(x.id)}" data-n="day2" aria-label="Second class day">${dayOpts(x.day2)}</select>
-          <div class="swatches" role="group" aria-label="Color for ${esc(x.name)}">${COLOR_NAMES.map((nm, i) => `<button type="button" class="sw" style="background:var(--cc${i})" data-act="classcolor" data-c="${esc(x.id)}" data-n="${i}" aria-pressed="${col === i}" aria-label="${nm}"></button>`).join('')}</div>
-          <span class="muted">${n} student${n === 1 ? '' : 's'}</span>
-          <button type="button" class="btn ghost small danger" data-act="delclass" data-c="${esc(x.id)}">${armed === 'dc:' + x.id ? 'Tap again to delete' : 'Delete'}</button></div>`;
-      }).join('')}</div></div>`;
+        <button class="btn" type="submit">Add class</button></form></section>`;
     const sts = studentsOf(c.id);
-    h += `<div class="section"><h2>Students in ${esc(c.name)}</h2>
+    h += `<section class="section scard"><h2>Students in ${esc(c.name)}</h2>
+      <label class="field"><span>Class</span><select id="classSel">${cs.map(x => `<option value="${esc(x.id)}" ${x.id === c.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></label>
+      <div class="list">${sts.length ? sts.map(s => `<div class="lrow"><input type="text" data-fk="sn-${esc(s.id)}" data-chg="studentname" data-s="${esc(s.id)}" value="${esc(s.name)}" aria-label="Student name" autocomplete="off">
+        <button type="button" class="btn ghost small danger" data-act="delstudent" data-s="${esc(s.id)}">${armed === 'ds:' + s.id ? 'Tap again to delete' : 'Delete'}</button></div>`).join('') : '<p class="muted">No students yet.</p>'}</div>
       <form class="adder" data-form="students"><label class="field grow"><span>Add students, one name per line</span>
         <textarea id="newStudents" name="names" rows="3" data-keep placeholder="Rina Putri&#10;Dimas Pratama" autocomplete="off"></textarea></label>
-        <button class="btn" type="submit">Add students</button></form>
-      <div class="list">${sts.length ? sts.map(s => `<div class="lrow"><input type="text" data-fk="sn-${esc(s.id)}" data-chg="studentname" data-s="${esc(s.id)}" value="${esc(s.name)}" aria-label="Student name" autocomplete="off">
-        <button type="button" class="btn ghost small danger" data-act="delstudent" data-s="${esc(s.id)}">${armed === 'ds:' + s.id ? 'Tap again to delete' : 'Delete'}</button></div>`).join('') : '<p class="muted">No students yet.</p>'}</div></div>`;
+        <button class="btn" type="submit">Add students</button></form></section></div>`;
     if (kind === 'firebase') {
       h += `<div class="section"><h2>Bring over old data</h2><p class="muted">Did you already use the Netlify version? Open that site, press Download backup, then choose the file here. Your classes, attendance and scores move into this online register.</p>
         <div class="actions"><label class="btn ghost">Choose backup file<input type="file" id="importFile" accept="application/json,.json" hidden></label></div></div>`;
@@ -2287,21 +2542,17 @@ function exportLines(rows) {
     const order = it => it.slice().sort((a, b) => (a.kind === 'transport') - (b.kind === 'transport') || (a.created || 0) - (b.created || 0));
     const M = dayStats(all, R), nDays = Object.keys(byDay).length, privH = all.filter(w => w.kind === 'private').reduce((a, w) => a + w.hours, 0);
     const trs = all.filter(w => w.kind === 'transport' && w.mult > 0), dbl = trs.filter(w => w.mult === 2).length;
-    const needHint = msg => `<p class="hint">${msg} <button type="button" class="linkbtn" data-act="wsettings">${ui.wSet ? 'Rates are open below' : 'Open rates'}</button></p>`;
-    let h = `<div class="bar"><div class="field"><span>Month</span><div class="stepper"><button type="button" data-act="prev" aria-label="Previous month">‹</button><b>${esc(monthLabel(ui.ym))}</b><button type="button" data-act="next" aria-label="Next month">›</button></div></div></div>`;
-    // month summary
-    h += `<div class="wsumcard"><div class="wtot"><span>Salary this month</span><b>${fmtRp(M.total)}</b><small>${nDays} day${nDays === 1 ? '' : 's'} worked · ${fmtH(M.hours)} h in class</small></div>
-      <table class="wbreak"><tbody>
-        <tr><th>Regular classes</th><td>${fmtH(M.regH)} h</td><td class="r">${fmtRp(M.reg)}</td></tr>
-        <tr><th>Private classes</th><td>${fmtH(M.privH)} h</td><td class="r">${fmtRp(M.priv)}</td></tr>
-        <tr><th>Transport</th><td>${trs.length} day${trs.length === 1 ? '' : 's'}${dbl ? ` <small>(${dbl} double)</small>` : ''}</td><td class="r">${fmtRp(M.transport)}</td></tr>
-        <tr><th>Spoken tests</th><td>${M.students} student${M.students === 1 ? '' : 's'}</td><td class="r">${fmtRp(M.spoken)}</td></tr>
-      </tbody></table></div>`;
+    const needHint = msg => `<p class="hint">${msg} <button type="button" class="linkbtn" data-act="wsettings">${ui.wSet ? 'Rates are on the right' : 'Show rates'}</button></p>`;
+    const st = (l, v, sub) => `<div class="wstat"><span>${l}</span><b>${v}</b>${sub ? `<small>${sub}</small>` : ''}</div>`;
+    let h = `<div class="wsumcard"><div class="wsumtop"><div class="wtot"><span>Salary this month</span><b>${fmtRp(M.total)}</b></div>
+      <div class="stepper" role="group" aria-label="Month"><button type="button" data-act="prev" aria-label="Previous month">‹</button><b>${esc(monthLabel(ui.ym))}</b><button type="button" data-act="next" aria-label="Next month">›</button></div></div>
+      <div class="wstats">${st('Days worked', nDays)}${st('Hours in class', fmtH(M.hours) + ' h')}${st('Regular', fmtRp(M.reg), fmtH(M.regH) + ' h')}${st('Private', fmtRp(M.priv), fmtH(M.privH) + ' h')}${st('Transport', fmtRp(M.transport), trs.length + ' day' + (trs.length === 1 ? '' : 's') + (dbl ? ' (' + dbl + ' double)' : ''))}${st('Spoken tests', fmtRp(M.spoken), M.students + ' student' + (M.students === 1 ? '' : 's'))}</div></div>`;
+    const iWed = h.length;
     // day editor
     const items = order(byDay[day] || []), hasWork = items.some(w => w.kind !== 'transport'), D = dayStats(items, R);
     h += `<section class="wed"><div class="wdate"><button type="button" class="btn ghost small" data-act="wprev" aria-label="Previous day">‹</button>
       <input type="date" id="wDate" value="${esc(day)}" aria-label="Day"><button type="button" class="btn ghost small" data-act="wnext" aria-label="Next day">›</button>
-      <button type="button" class="btn ghost small" data-act="wtoday">Today</button></div>
+      <button type="button" class="btn ghost small" data-act="wtoday">Today</button>${ui.wSet ? '' : '<button type="button" class="btn ghost small wshow" data-act="wsettings" aria-expanded="false">Show rates</button>'}</div>
       <h2 class="wday-title">${esc(dayLabel(day))}</h2>`;
     if (cls.length) h += `<p class="wlab">Tick the classes you taught</p><div class="chips">${cls.map(c => {
       const on = data.work.has('w_' + day + '_' + c.id);
@@ -2328,9 +2579,11 @@ function exportLines(rows) {
       else if (hasWork && dateParts(day).getDay() === 6) h += '<p class="hint">Saturday: choose Double if you were paid double transport today.</p>';
     }
     h += '</section>';
+    const wedStr = h.slice(iWed); h = h.slice(0, iWed);
     // the month as a table
     const total = new Date(ui.ym.y, ui.ym.m + 1, 0).getDate();
     const keys = ui.wAll ? Array.from({ length: total }, (_, i) => ymk + '-' + pad(i + 1)) : [...new Set([...Object.keys(byDay), day])].sort();
+    const iMon = h.length;
     h += `<section class="wmon"><div class="wmh"><h2>${esc(monthLabel(ui.ym))} table</h2><button type="button" class="btn ghost small" data-act="wall">${ui.wAll ? 'Worked days only' : 'Show all days'}</button></div>`;
     if (!all.length) h += `<p class="muted wempty">No work days recorded in this month yet.</p>`;
     h += `<div class="wscroll"><table class="wtable wmonthtbl"><thead><tr><th>Date</th><th>Classes</th><th class="r">Reg. hrs</th><th class="r c-ph">Priv. hrs</th><th class="r c-les">Regular pay</th><th class="r c-pp">Private pay</th><th class="r c-tr">Transport</th><th class="r c-sp">Spoken</th><th class="r">Total</th></tr></thead><tbody>${keys.map(d => {
@@ -2340,18 +2593,21 @@ function exportLines(rows) {
     }).join('')}</tbody><tfoot><tr><th colspan="2">Total</th><td class="r">${fmtH(M.regH)}</td><td class="r c-ph">${fmtH(M.privH)}</td><td class="r c-les">${fmtRp(M.reg)}</td><td class="r c-pp">${fmtRp(M.priv)}</td><td class="r c-tr">${fmtRp(M.transport)}</td><td class="r c-sp">${fmtRp(M.spoken)}</td><td class="r"><b>${fmtRp(M.total)}</b></td></tr></tfoot></table></div>`;
     if (all.length) h += `<div class="wbtns"><button type="button" class="btn small" data-act="slip">🧾 Make salary slip (JPG)</button><button type="button" class="btn ghost small" data-act="wcopy">Copy this month's summary</button></div>`;
     h += '</section>';
+    const monStr = h.slice(iMon); h = h.slice(0, iMon);
     // rates
-    h += `<section class="wrates"><button type="button" class="btn ghost small" data-act="wsettings" aria-expanded="${!!ui.wSet}">${ui.wSet ? 'Hide rates and lesson length' : 'Rates and lesson length'}</button>`;
+    let rates = '';
     if (ui.wSet) {
       const dots = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-      h += `<div class="adder"><label class="field"><span>Pay per hour (Rp)</span><input type="text" id="wRate" data-keep inputmode="numeric" value="${esc(dots(R.rate))}" autocomplete="off"></label>
-        <label class="field"><span>Private class per hour (Rp)</span><input type="text" id="wPrivRate" data-keep inputmode="numeric" placeholder="same as regular" value="${R.ownPriv ? esc(dots(R.priv)) : ''}" autocomplete="off"></label>
-        <label class="field"><span>Transport per day (Rp)</span><input type="text" id="wTransport" data-keep inputmode="numeric" placeholder="e.g. 20.000" value="${R.transport ? esc(dots(R.transport)) : ''}" autocomplete="off"></label>
-        <label class="field"><span>Spoken test per student (Rp)</span><input type="text" id="wSpoken" data-keep inputmode="numeric" placeholder="e.g. 5.000" value="${R.spoken ? esc(dots(R.spoken)) : ''}" autocomplete="off"></label></div>
+      rates = `<section class="wrates"><div class="wrh"><h2>Rates</h2><button type="button" class="btn ghost small" data-act="wsettings" aria-expanded="true">Hide rates</button></div>
+        <div class="ratefields"><label class="field"><span>Hourly pay (Rp)</span><input type="text" id="wRate" data-keep inputmode="numeric" value="${esc(dots(R.rate))}" autocomplete="off"></label>
+        <label class="field"><span>Private class / hour (Rp)</span><input type="text" id="wPrivRate" data-keep inputmode="numeric" placeholder="same as regular" value="${R.ownPriv ? esc(dots(R.priv)) : ''}" autocomplete="off"></label>
+        <label class="field"><span>Transport / day (Rp)</span><input type="text" id="wTransport" data-keep inputmode="numeric" placeholder="e.g. 20.000" value="${R.transport ? esc(dots(R.transport)) : ''}" autocomplete="off"></label>
+        <label class="field"><span>Spoken test / student (Rp)</span><input type="text" id="wSpoken" data-keep inputmode="numeric" placeholder="e.g. 5.000" value="${R.spoken ? esc(dots(R.spoken)) : ''}" autocomplete="off"></label></div>
         <p class="hint">A new rate is used for days you add from now on. Days already recorded keep the rate they were saved with.</p>`;
-      if (cls.length) h += `<div class="wscroll"><table class="wtable"><thead><tr><th>Class</th><th>Length of each lesson</th></tr></thead><tbody>${cls.map(c => `<tr><td><b>${esc(c.name)}</b>${Number(c.hours) > 0 ? '' : '<small>not set yet, counts as 1 h</small>'}</td><td><div class="seg" role="group" aria-label="Lesson length for ${esc(c.name)}">${HOUR_CHOICES.map(x => `<button type="button" class="${lessonHours(c) === x ? 'on' : ''}" data-act="clhours" data-c="${esc(c.id)}" data-h="${x}" aria-pressed="${lessonHours(c) === x}">${fmtH(x)} h</button>`).join('')}</div></td></tr>`).join('')}</tbody></table></div>`;
+      if (cls.length) rates += `<div class="wscroll"><table class="wtable"><thead><tr><th>Class</th><th>Length of each lesson</th></tr></thead><tbody>${cls.map(c => `<tr><td><b>${esc(c.name)}</b>${Number(c.hours) > 0 ? '' : '<small>not set yet, counts as 1 h</small>'}</td><td><div class="seg" role="group" aria-label="Lesson length for ${esc(c.name)}">${HOUR_CHOICES.map(x => `<button type="button" class="${lessonHours(c) === x ? 'on' : ''}" data-act="clhours" data-c="${esc(c.id)}" data-h="${x}" aria-pressed="${lessonHours(c) === x}">${fmtH(x)} h</button>`).join('')}</div></td></tr>`).join('')}</tbody></table></div>`;
+      rates += '</section>';
     }
-    return h + '</section>';
+    return h + `<div class="wmain${ui.wSet ? '' : ' norates'}">${wedStr}${rates}</div>` + monStr;
   }
   function primaryOf(f) {
     const kind = f.kind || kindOf(f.name, f.mime);
@@ -2374,12 +2630,13 @@ function exportLines(rows) {
     if (f.snip) return `<div class="lthumb paper"><div class="lsnip">${esc(f.snip)}</div><span class="lbadge">DOCX</span></div>`;
     return `<div class="lthumb tile k-${esc(kind)}"><span class="lico">${KIND_ICON[kind] || '📎'}</span><span class="lext">${esc((extOf(f.name) || kind).toUpperCase())}</span></div>`;
   }
+  const KICK = k => k === 'link' ? 'LINK' : 'FILE';
   function cardHTML(f, extraLine) {
     const kind = kindOfFile(f), id = esc(f.id), ld = lib.loading[f.id], [act, label] = primaryOf(f), playing = lib.playing === f.id;
     const meta = kind === 'link' ? esc(f.name || hostOf(f.url)) : esc(KIND_LABEL[kind] || 'File') + (f.pages ? ' · ' + f.pages + ' p' : '') + ' · ' + fmtSize(f.size || 0);
     const pk = lib.picked.has(f.id);
     return `<div class="lcard${lib.sel === f.id ? ' sel' : ''}${playing ? ' playing' : ''}${pk ? ' picked' : ''}" draggable="true" data-drag="${id}"><button type="button" class="lthumbbtn" data-act="${lib.selMode ? 'libpick' : 'libsel'}" data-f="${id}" ${lib.selMode ? `aria-pressed="${pk}"` : `aria-expanded="${lib.sel === f.id}"`} aria-label="${lib.selMode ? 'Select ' : 'Options for '}${esc(titleOf(f))}">${thumbHTML(f)}${lib.selMode ? `<span class="lchk${pk ? ' on' : ''}" aria-hidden="true">${pk ? '✓' : ''}</span>` : '<span class="lmore" aria-hidden="true">⋯</span>'}</button>
-      <div class="lbody"><b class="ltitle">${esc(titleOf(f))}</b><small class="lmeta">${meta}</small>${extraLine ? `<small class="lmeta">${esc(extraLine)}</small>` : ''}
+      <div class="lbody"><span class="kick">${KICK(kind)}</span><b class="ltitle">${esc(titleOf(f))}</b><small class="lmeta">${meta}</small>${extraLine ? `<small class="lmeta">${esc(extraLine)}</small>` : ''}
       <button type="button" class="btn small lgo" data-act="${act}" data-f="${id}"${ld ? ' disabled' : ''}>${ld ? ld.done + ' / ' + ld.total : playing && act === 'libplay' ? 'Again' : label}</button></div></div>`;
   }
   function folderTile(id, name, color, items, subs) {
@@ -2389,7 +2646,7 @@ function exportLines(rows) {
     return `<button type="button" class="fold${pk ? ' picked' : ''}" style="--fc:${color}" data-act="${act}" data-f="${esc(id)}"${real ? ` data-drop="${esc(id)}" data-dragf="${esc(id)}" draggable="true"` : ''}${real && lib.selMode ? ` aria-pressed="${pk}"` : ''} aria-label="${lib.selMode && real ? 'Select' : 'Open'} folder ${esc(name)}"><span class="fback"></span>
       <span class="fpeek">${peeks.map((f, i) => `<i class="pk${i}" style="background-image:url('${esc(f.thumb)}')"></i>`).join('')}</span>
       ${real && lib.selMode ? `<span class="lchk${pk ? ' on' : ''}" aria-hidden="true">${pk ? '✓' : ''}</span>` : ''}
-      <span class="ffront"><b>${esc(name)}</b><small>${count}</small></span></button>`;
+      <span class="ffront"><span class="kick">FOLDER</span><b>${esc(name)}</b><small>${count}</small></span></button>`;
   }
   function swatchHTML() {
     return `<div class="swatches" role="radiogroup" aria-label="Folder color">${FOLDER_COLORS.map((c, i) => `<button type="button" class="sw${lib.fcolor === i ? ' on' : ''}" style="--fc:${c}" data-act="libcolor" data-i="${i}" role="radio" aria-checked="${lib.fcolor === i}" aria-label="Color ${i + 1}"></button>`).join('')}</div>`;
@@ -2508,6 +2765,7 @@ function exportLines(rows) {
     const loading = '<p class="loading">Loading your classes…</p>';
     const c = ready && !fatal && !(kind === 'firebase' && authState !== 'in') ? ensureClass() : null;
     root.style.setProperty('--k', 'var(--cc' + (c ? classColor(c) : 1) + ')');
+    document.body.dataset.tab = ui.tab;
     let body;
     if (fatal) body = `<div class="empty"><strong>Something needs attention</strong><p>${esc(fatal)}</p></div>`;
     else if (kind === 'firebase' && authState === 'unknown') body = loading;
@@ -2518,7 +2776,7 @@ function exportLines(rows) {
     else if (!c) {
       body = navHTML() + `<div class="view${rise}">` + (ui.tab === 'setup' ? setupFirstClass() : empty('Welcome. Start with your first class', 'Add a class, its two weekly days and your students. Attendance, scores and notes follow from there.', 'Add my first class', 'gotosetup')) + '</div>';
     } else {
-      body = navHTML() + barHTML(c) + `<div class="view${rise}">` + (ui.tab === 'scores' ? scoresHTML(c) : ui.tab === 'setup' ? setupHTML(c) : attendanceHTML(c)) + '</div>';
+      body = navHTML() + barHTML(c) + `<div class="view${rise}">` + (ui.tab === 'scores' ? scoresHTML(c) : ui.tab === 'setup' ? setupHTML(c) : attendanceHTML()) + '</div>';
     }
     const hasNav = body.includes('class="tabs"');
     root.innerHTML = (hasNav ? headerHTML(true).replace('<header class="top">', '<header class="top top-nav">') : headerHTML(false)) + bannerHTML() + body;
@@ -2548,25 +2806,27 @@ function exportLines(rows) {
 
   /* ---------- actions ---------- */
   function removeWhere(coll, pred) { [...data[coll].values()].filter(pred).forEach(d => write(coll, d.id, null)); }
-  function addMeeting(date, type, title) {
-    const c = ensureClass(); if (!c) return null;
-    if (type === 'regular' && [...data.meetings.values()].some(m => m.classId === c.id && m.date === date && m.type === 'regular')) { toast('That class already has a regular meeting on that date.'); return null; }
+  function addMeeting(cid, date, type, title) {
+    const c = data.classes.get(cid); if (!c) return null;
+    if (type === 'regular' && [...data.meetings.values()].some(m => m.classId === c.id && m.date === date && m.type === 'regular')) return 'dup';
     const id = uid('m-');
     write('meetings', id, { classId: c.id, date, type, title: title || '' });
     if (type !== 'exam') { const d = dateParts(date); setYm({ y: d.getFullYear(), m: d.getMonth() }); }
     return id;
   }
   function genMonth() {
-    const c = ensureClass(); if (!c) return;
-    if (c.day1 == null && c.day2 == null) { toast('Set the two class days first under Classes and students.'); return; }
+    const cs = shownClasses().filter(c => c.day1 != null || c.day2 != null);
+    if (!cs.length) { toast('Set the class days first under Classes and students.'); return; }
     const days = new Date(ui.ym.y, ui.ym.m + 1, 0).getDate(); let n = 0;
-    for (let d = 1; d <= days; d++) {
-      const dow = new Date(ui.ym.y, ui.ym.m, d).getDay();
-      if (dow !== c.day1 && dow !== c.day2) continue;
-      const date = ymKey(ui.ym) + '-' + pad(d);
-      if ([...data.meetings.values()].some(m => m.classId === c.id && m.date === date && m.type === 'regular')) continue;
-      write('meetings', c.id + '-' + date + '-regular', { classId: c.id, date, type: 'regular', title: '' }); n++;
-    }
+    cs.forEach(c => {
+      for (let d = 1; d <= days; d++) {
+        const dow = new Date(ui.ym.y, ui.ym.m, d).getDay();
+        if (dow !== c.day1 && dow !== c.day2) continue;
+        const date = ymKey(ui.ym) + '-' + pad(d);
+        if ([...data.meetings.values()].some(m => m.classId === c.id && m.date === date && m.type === 'regular')) continue;
+        write('meetings', c.id + '-' + date + '-regular', { classId: c.id, date, type: 'regular', title: '' }); n++;
+      }
+    });
     toast(n ? `Added ${n} regular class${n === 1 ? '' : 'es'}.` : 'Every regular class this month is already there.');
   }
   function commitScore(key) {
@@ -2615,7 +2875,10 @@ function exportLines(rows) {
     const c = ensureClass();
     switch (name) {
       case 'wform': ui.wForm = ui.wForm === t.dataset.k ? null : t.dataset.k; render(); break;
-      case 'wsettings': ui.wSet = !ui.wSet; render(); break;
+      case 'wsettings': ui.wSet = !ui.wSet; lsSet('reg-wrates', ui.wSet ? 'on' : 'off'); render(); break;
+      case 'day': ui.day = t.dataset.d === 'all' ? 'all' : Number(t.dataset.d); ui.anim = true; render(); break;
+      case 'dayall': ui.day = 'all'; render(); break;
+      case 'attslip': openAtt(); break;
       case 'wall': ui.wAll = !ui.wAll; render(); break;
       case 'wprev': shiftDay(-1); break;
       case 'wnext': shiftDay(1); break;
@@ -2685,7 +2948,7 @@ function exportLines(rows) {
       case 'slip': openSlip(); break;
       case 'remics': downloadIcs(); break;
       case 'remhide': lsSet('reg-rem-hide', todayKey()); render(); break;
-      case 'remgo': { const now = new Date(); setYm({ y: now.getFullYear(), m: now.getMonth() }); ui.tab = 'attendance'; lsSet('reg-tab', 'attendance'); if (t.dataset.c && data.classes.has(t.dataset.c)) { ui.classId = t.dataset.c; lsSet('reg-class', ui.classId); } ui.examId = null; render(); window.scrollTo(0, 0); break; }
+      case 'remgo': { const now = new Date(); setYm({ y: now.getFullYear(), m: now.getMonth() }); ui.tab = 'attendance'; lsSet('reg-tab', 'attendance'); ui.day = now.getDay(); ui.examId = null; render(); window.scrollTo(0, 0); break; }
       case 'closemenu': setDrawer(false); break;
       case 'tab': setDrawer(false); ui.tab = t.dataset.tab; lsSet('reg-tab', ui.tab); ui.fallback = null; ui.anim = true; render(); break;
       case 'gotosetup': setDrawer(false); ui.tab = 'setup'; lsSet('reg-tab', ui.tab); ui.anim = true; render(); break;
@@ -2752,15 +3015,21 @@ function exportLines(rows) {
     }
     if (kind2 === 'meeting' || kind2 === 'exam') {
       const date = fd.get('date'); if (!date) return;
-      const type = kind2 === 'exam' ? 'exam' : fd.get('type');
-      const id = addMeeting(date, type, String(fd.get('title') || '').trim());
+      const type = kind2 === 'exam' ? 'exam' : fd.get('type'), title = String(fd.get('title') || '').trim();
+      if (kind2 === 'exam') {
+        const c = ensureClass(); const id = c ? addMeeting(c.id, date, 'exam', title) : null;
+        if (id) { ui.examId = id; toast('Exam added. Type the speaking scores below.'); }
+      } else {
+        const ids = fd.getAll('cls'); if (!ids.length) { toast('Tick at least one class.'); return; }
+        let added = 0, dup = 0; ids.forEach(cid => { const r = addMeeting(cid, date, type, title); if (r === 'dup') dup++; else if (r) added++; });
+        toast(added ? `Added ${added} meeting${added === 1 ? '' : 's'}.` + (dup ? ` ${dup} already had one on that date.` : '') : 'Those classes already have a regular meeting on that date.');
+      }
       f.querySelector('[name="title"]').value = '';
-      if (id && type === 'exam') { ui.examId = id; if (kind2 === 'exam') toast('Exam added. Type the speaking scores below.'); }
     } else if (kind2 === 'class') {
       const name = String(fd.get('name') || '').trim(); if (!name) return;
       const num = v => v === '' || v == null ? null : Number(v);
       const id = uid('c-');
-      write('classes', id, { name, day1: num(fd.get('day1')), day2: num(fd.get('day2')), color: classesSorted().length % 4 });
+      write('classes', id, { name, day1: num(fd.get('day1')), day2: num(fd.get('day2')), color: classesSorted().length % 7 });
       ui.classId = id; lsSet('reg-class', id); f.reset();
     } else if (kind2 === 'students') {
       const c = ensureClass(); if (!c) return;
@@ -2773,6 +3042,7 @@ function exportLines(rows) {
   }
   function changed(what, t) {
     switch (what) {
+      case 'mcls': if (t.checked) ui.mSkip.delete(t.value); else ui.mSkip.add(t.value); break;
       case 'sc': {
         const key = editScore(t.dataset.s, d => setSpeaking(d, t.value));
         if (key) { commitScore(key); scheduleRender(); }
@@ -2861,9 +3131,12 @@ function exportLines(rows) {
   document.getElementById('pdno').addEventListener('click', closePrintDlg);
   const closeSlip = () => { $id('slipdlg').hidden = true; if (slip.url) { URL.revokeObjectURL(slip.url); slip.url = null; } };
   $id('sliplist').addEventListener('change', e => { const t = e.target; if (!t.dataset || !t.dataset.k) return; slip.on[t.dataset.k] = t.checked; lsSet('reg-slip', JSON.stringify(slip.on)); refreshSlip(); });
+  const closeAtt = () => { $id('attdlg').hidden = true; if (aslip.url) { URL.revokeObjectURL(aslip.url); aslip.url = null; } };
+  $id('attlist').addEventListener('change', e => { const t = e.target; if (!t.dataset || !t.dataset.k) return; if (t.checked) aslip.off.delete(t.dataset.k); else aslip.off.add(t.dataset.k); lsSet('reg-attoff', JSON.stringify([...aslip.off])); refreshAtt(); });
+  $id('attno').addEventListener('click', closeAtt); $id('attshare').addEventListener('click', shareAtt); $id('attsave').addEventListener('click', saveAtt);
   $id('slipno').addEventListener('click', closeSlip); $id('slipshare').addEventListener('click', shareSlip); $id('slipsave').addEventListener('click', saveSlip);
   document.getElementById('prRange').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); if (!document.getElementById('pdgo').disabled) doPrint(); } });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$id('slipdlg').hidden) closeSlip(); else if (!document.getElementById('instdlg').hidden) document.getElementById('instdlg').hidden = true; else if (!document.getElementById('pdlg').hidden) closePrintDlg(); else if (!document.getElementById('docview').hidden) closeDoc(); else if (ui.drawer) setDrawer(false); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$id('attdlg').hidden) closeAtt(); else if (!$id('slipdlg').hidden) closeSlip(); else if (!document.getElementById('instdlg').hidden) document.getElementById('instdlg').hidden = true; else if (!document.getElementById('pdlg').hidden) closePrintDlg(); else if (!document.getElementById('docview').hidden) closeDoc(); else if (ui.drawer) setDrawer(false); } });
   // Swipe: from the left edge opens the menu, a swipe to the left closes it.
   let sw = null;
   document.addEventListener('touchstart', e => { const t = e.touches[0]; sw = e.touches.length === 1 ? { x: t.clientX, y: t.clientY } : null; }, { passive: true });

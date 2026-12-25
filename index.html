@@ -900,12 +900,22 @@ select, input[type="text"], input[type="date"], input[type="email"], input[type=
 .wtable tfoot th, .wtable tfoot td { border-bottom: 0; font-weight: 700; }
 
 /* library */
-.lcard, .fold { border: 2px solid var(--line2); border-radius: 18px; background: var(--surface); }
+.lcard { border: 2px solid var(--line2); border-radius: 18px; background: var(--surface); }
 .kick { display: block; font: 700 11px var(--font-body); letter-spacing: .14em; color: var(--clay); margin-bottom: 4px; }
-.fold { background: color-mix(in srgb, var(--fc) 38%, var(--surface)); border-color: var(--fc); }
+.fgrid { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); grid-auto-rows: 1fr; gap: 16px; padding-top: 10px; }
+.top { margin-bottom: 14px; }
+.fold { height: auto; min-height: 118px; background: color-mix(in srgb, var(--fc) 16%, var(--surface)); border: 2px solid color-mix(in srgb, var(--fc) 60%, #8C7A58); border-radius: 18px; overflow: hidden; }
+.fold::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 8px; background: color-mix(in srgb, var(--fc) 60%, #8C7A58); }
+.fold:hover, .fold:focus-visible { transform: translateY(-3px); }
 .fold .fback, .fold .fpeek { display: none; }
-.fold .ffront { position: static; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; min-height: 120px; padding: 16px; text-align: left; }
-.fold .ffront b { font: 700 18px var(--font-display); } .fold small { color: var(--muted); font-weight: 600; }
+.fold .ffront { position: static; height: auto; width: 100%; min-height: 114px; padding: 18px 18px 16px 24px; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 3px;
+  background: none; border: 0; border-radius: 0; box-shadow: none; text-align: left; color: var(--ink); }
+.fold .ffront b { font: 700 18px/1.25 var(--font-display); white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
+.fold .ffront small { color: var(--muted); font-weight: 600; opacity: 1; }
+.fold .kick { color: var(--clay); }
+:root[data-mode="dark"] .fold { background: color-mix(in srgb, var(--fc) 22%, var(--surface)); }
+.fold .lchk { top: 10px; right: 12px; }
+@media (max-width: 760px) { .fgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .fold .ffront { min-height: 104px; padding: 14px 12px 14px 20px; } .fold .ffront b { font-size: 16px; } }
 :root { --lav: var(--moss); --rose: var(--clay); --peach: var(--tan); }
 .lcard .btn.lgo { background: none; border: 0; padding: 4px 0; min-height: 0; color: var(--clay); text-decoration: underline; text-underline-offset: 3px; font-weight: 700; }
 

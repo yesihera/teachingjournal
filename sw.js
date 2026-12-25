@@ -1,6 +1,6 @@
 // Keeps the app opening even with a weak connection. Always tries the network first,
 // so a new index.html on GitHub shows up as soon as you are online.
-const CACHE = 'msyesi-shell-v1';
+const CACHE = 'msyesi-shell-v2';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {

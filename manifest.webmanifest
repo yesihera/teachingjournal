@@ -1,4 +1,5 @@
 {
+  "id": "./",
   "name": "Teaching Journal",
   "short_name": "Teaching Journal",
   "description": "Attendance, speaking scores, feedback notes, exam files and work hours.",
@@ -27,5 +28,10 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "prefer_related_applications": false,
+  "categories": [
+    "education",
+    "productivity"
   ]
 }

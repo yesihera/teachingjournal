@@ -1638,30 +1638,54 @@ function exportLines(rows) {
   }
   async function drawPlanImg() {
     const TT = '"Mr Dafoe", "Brush Script MT", cursive', QS = 'Quicksand, Nunito, sans-serif';
-    try { await Promise.race([Promise.all([document.fonts.load('400 90px "Mr Dafoe"'), document.fonts.load('700 26px Quicksand'), document.fonts.load('500 22px Quicksand')]), new Promise(r => setTimeout(r, 1500))]); } catch (e) {}
-    const dates = weekDates(), W = 1400, PAD = 56, rowsInfo = dates.map(d => ({ d, cs: classesOn(d) }));
-    const bandH = r => Math.max(110, 34 + r.cs.length * 74);
-    const H = 260 + rowsInfo.reduce((a, r) => a + bandH(r) + 18, 0) + PAD - 18;
-    const SC = Math.min(2, Math.sqrt(14e6 / (W * H))), c = newCanvas(Math.round(W * SC), Math.round(H * SC)), x = c.getContext('2d'); x.scale(SC, SC);
-    x.fillStyle = '#E9E2D2'; x.fillRect(0, 0, W, H);
+    try { await Promise.race([Promise.all([document.fonts.load('400 90px "Mr Dafoe"'), document.fonts.load('700 28px Quicksand'), document.fonts.load('500 22px Quicksand')]), new Promise(r => setTimeout(r, 1500))]); } catch (e) {}
+    const dates = weekDates(), days = dates.map(d => ({ d, cs: classesOn(d) })).filter(r => r.cs.length);
+    const COLS = Math.min(3, Math.max(1, days.length)), CW = 470, GAP = 32, PAD = 60, HEAD = 64, IN = 26, W = PAD * 2 + COLS * CW + (COLS - 1) * GAP;
+    const m = newCanvas(10, 10).getContext('2d');
+    const wrap = (t, f, mw) => { m.font = f; const out = []; String(t).split('\n').forEach(par => { let line = ''; par.split(/\s+/).filter(Boolean).forEach(w => { const tr = line ? line + ' ' + w : w; if (m.measureText(tr).width > mw && line) { out.push(line); line = w; } else line = tr; }); out.push(line); }); return out; };
+    const F = { name: '700 28px ' + QS, topic: '700 24px ' + QS, meta: '600 21px ' + QS, note: '500 21px ' + QS };
+    const mw = CW - IN * 2 - 22, LH = { name: 36, topic: 31, meta: 28, note: 28 };
+    // each class becomes a list of text lines, so the card height is known before drawing
+    const build = (c, d) => {
+      const p = planOf(c.id, d), L = [];
+      L.push({ t: c.name + '  ·  ' + fmtH(lessonHours(c)) + ' h' + (p.done ? '  ✓' : ''), k: 'name' });
+      if (p.topic) wrap(p.topic, F.topic, mw).forEach(t => L.push({ t, k: 'topic' })); else L.push({ t: 'Not planned yet', k: 'note', dim: true });
+      if (p.pages) L.push({ t: 'Pages: ' + p.pages, k: 'meta' });
+      if (p.homework) wrap('Homework: ' + p.homework, F.meta, mw).forEach(t => L.push({ t, k: 'meta' }));
+      if (p.note) wrap(p.note, F.note, mw).forEach(t => L.push({ t, k: 'note' }));
+      return { c, L, h: L.reduce((a, l) => a + LH[l.k], 0) + 26 };
+    };
+    days.forEach(r => { r.items = r.cs.map(c => build(c, r.d)); r.h = HEAD + r.items.reduce((a, i) => a + i.h, 0) + 14; });
+    const colH = Array(COLS).fill(0), put = [];
+    days.forEach(r => { let k = 0; colH.forEach((h, i) => { if (h < colH[k]) k = i; }); put.push({ r, col: k, y: colH[k] }); colH[k] += r.h + GAP; });
+    const TOP = 270, H = TOP + (days.length ? Math.max.apply(null, colH) - GAP : 80) + PAD, SC = Math.min(2, Math.sqrt(14e6 / (W * H)));
+    const c = newCanvas(Math.round(W * SC), Math.round(H * SC)), x = c.getContext('2d'); x.scale(SC, SC);
+    x.fillStyle = '#E8E8D8'; x.fillRect(0, 0, W, H);
     const txt = (t, xx, yy, f, col, al, ls) => { x.font = f; x.fillStyle = col; x.textAlign = al || 'left'; try { x.letterSpacing = ls || '0px'; } catch (e) {} x.fillText(t, xx, yy); try { x.letterSpacing = '0px'; } catch (e) {} };
-    const fit = (t, mw, f) => { x.font = f; if (x.measureText(t).width <= mw) return t; while (t.length > 1 && x.measureText(t + '…').width > mw) t = t.slice(0, -1); return t + '…'; };
-    txt('Weekly Plan', W / 2, 140, '400 110px ' + TT, '#3F4630', 'center'); txt(weekRange(dates).toUpperCase(), W / 2, 202, '700 26px ' + QS, '#6C7358', 'center', '6px');
-    let y = 250;
-    rowsInfo.forEach(r => {
-      const h = bandH(r), bw = W - PAD * 2;
-      x.save(); rrect(x, PAD, y, bw, h, 22); x.fillStyle = '#F2F1E5'; x.fill(); x.clip(); x.fillStyle = '#656D4A'; x.fillRect(PAD, y, 168, h); x.restore();
-      rrect(x, PAD + 1, y + 1, bw - 2, h - 2, 22); x.strokeStyle = '#B9BC9C'; x.lineWidth = 2; x.stroke();
-      const dt = dateParts(r.d); txt(DAYS[dt.getDay()], PAD + 84, y + h / 2 - 12, '700 28px Amaranth, ' + QS, '#fff', 'center'); txt(String(dt.getDate()), PAD + 84, y + h / 2 + 34, '700 54px ' + QS, '#fff', 'center');
-      if (!r.cs.length) txt('No classes', PAD + 200, y + h / 2 + 8, '600 24px ' + QS, '#656D4A');
-      r.cs.forEach((cl, i) => {
-        const p = planOf(cl.id, r.d), ly = y + 40 + i * 74, tx = PAD + 200, mw = bw - 168 - 60;
-        x.fillStyle = (getComputedStyle(document.documentElement).getPropertyValue('--cc' + classColor(cl)) || '#656D4A').trim() || '#656D4A'; x.beginPath(); x.arc(tx + 9, ly - 8, 9, 0, 7); x.fill();
-        txt(cl.name + '  ·  ' + fmtH(lessonHours(cl)) + ' h' + (p.done ? '  ✓ taught' : ''), tx + 30, ly, '700 26px ' + QS, '#333D29');
-        const bits = [p.topic, p.pages, p.homework ? 'HW: ' + p.homework : '', p.note].filter(Boolean).join('  ·  ') || 'Not planned yet';
-        txt(fit(bits, mw - 30, '500 22px ' + QS), tx + 30, ly + 32, '500 22px ' + QS, p.topic ? '#4E5638' : '#7B8162');
+    let tfs = 128; x.font = '400 ' + tfs + 'px ' + TT; while (x.measureText('Weekly Plan').width > W - PAD * 2 && tfs > 50) { tfs -= 4; x.font = '400 ' + tfs + 'px ' + TT; }
+    txt('Weekly Plan', W / 2, 150, '400 ' + tfs + 'px ' + TT, '#3F4630', 'center');
+    txt(weekRange(dates).toUpperCase(), W / 2, 212, '700 27px ' + QS, '#6C7358', 'center', '7px');
+    if (!days.length) txt('No classes this week', W / 2, TOP + 40, '600 28px ' + QS, '#656D4A', 'center');
+    const cssv = n => (getComputedStyle(document.documentElement).getPropertyValue(n) || '').trim();
+    put.forEach(pl => {
+      const r = pl.r, px = PAD + pl.col * (CW + GAP), py = TOP + pl.y, isT = r.d === todayKey();
+      x.save(); rrect(x, px, py, CW, r.h, 18); x.fillStyle = '#F2F1E5'; x.fill(); x.clip(); x.fillStyle = '#656D4A'; x.fillRect(px, py, CW, HEAD); x.restore();
+      rrect(x, px + 1, py + 1, CW - 2, r.h - 2, 18); x.strokeStyle = '#D0D2B6'; x.lineWidth = 2; x.stroke();
+      const dt = dateParts(r.d);
+      txt(DAYS_LONG[dt.getDay()], px + IN, py + 42, '700 30px ' + QS, '#FFFFFF');
+      txt(dt.getDate() + ' ' + fmt(r.d, { month: 'short' }).replace(/^\d+\s*/, ''), px + CW - IN, py + 42, '700 26px ' + QS, '#FFFFFF', 'right');
+      let y = py + HEAD + 10;
+      r.items.forEach((it, i) => {
+        if (i) { x.fillStyle = '#DCDDC6'; x.fillRect(px + IN, y - 8, CW - IN * 2, 1.5); }
+        const col = cssv('--cc' + classColor(it.c)) || '#656D4A'; y += 8;
+        it.L.forEach((l, j) => {
+          const base = y + LH[l.k] - 9;
+          if (j === 0) { x.fillStyle = col; x.beginPath(); x.arc(px + IN + 8, base - 10, 8, 0, 7); x.fill(); txt(l.t, px + IN + 26, base, F.name, '#333D29'); }
+          else txt(l.t, px + IN + 26, base, F[l.k], l.dim ? '#7B8162' : l.k === 'topic' ? '#333D29' : '#5A6341');
+          y += LH[l.k];
+        });
+        y += 18;
       });
-      y += h + 18;
     });
     return await new Promise(res => c.toBlob(res, 'image/jpeg', 0.93));
   }

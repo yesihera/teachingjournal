@@ -936,6 +936,55 @@ select, input[type="text"], input[type="date"], input[type="email"], input[type=
   .abtitle b { font: 700 19px var(--font-brand); } .burger { background: transparent; border: 2px solid var(--ink); border-radius: 12px; } .burger i { background: var(--ink); }
   .stu .actions .btn { background: var(--moss); border-color: var(--moss); color: #fff; }
 }
+
+/* ===================== Weekly planner ===================== */
+body[data-tab="planner"] { --tabbg: #E9E2D2; }
+:root[data-mode="dark"] body[data-tab="planner"] { --tabbg: #1C2117; }
+.pltool { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 18px; margin: 0 0 16px; background: var(--surface); border: 2px solid var(--line2); border-radius: 20px; }
+.plnav { display: flex; align-items: center; gap: 10px; }
+.plnav .sq { width: 42px; height: 42px; border-radius: 12px; border: 2px solid var(--line2); background: var(--paper); color: var(--ink); font: 700 20px var(--font-body); cursor: pointer; }
+.plwk { min-width: 200px; text-align: center; } .plwk small { display: block; font: 700 11px var(--font-body); letter-spacing: .13em; color: var(--moss); } .plwk b { font: 700 19px var(--font-display); }
+.plspace { flex: 1; } .plprog { font: 600 13px var(--font-body); color: var(--moss); }
+.plbar { width: 120px; height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; } .plbar i { display: block; height: 100%; background: var(--clay); }
+.plrows { display: flex; flex-direction: column; gap: 12px; }
+.plrow { display: flex; border: 2px solid #B9BC9C; border-radius: 20px; overflow: hidden; background: var(--surface); }
+.plrow header { width: 132px; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 12px 8px; background: var(--moss); color: #fff; }
+.plrow header b { font: 700 15px var(--font-brand); letter-spacing: .04em; } .plrow header span { font: 700 38px/1.05 var(--font-display); } .plrow header small { font: 700 10.5px var(--font-body); letter-spacing: .13em; opacity: .92; }
+.plrow.today { border-color: var(--clay); background: #EFE0C9; } .plrow.today header { background: var(--clay); }
+:root[data-mode="dark"] .plrow { border-color: var(--line2); } :root[data-mode="dark"] .plrow.today { background: #3A2E1E; }
+.plcards { flex: 1; min-width: 0; padding: 10px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: stretch; }
+.plnone { margin: 0; align-self: center; grid-column: 1 / -1; padding: 8px 6px; font-weight: 600; font-size: 13px; color: var(--muted); }
+.plcard { background: var(--paper); border: 2px solid var(--line2); border-radius: 14px; padding: 9px 12px 10px; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.plh { display: flex; align-items: center; gap: 8px; } .plh b { flex: 1; min-width: 0; font: 700 14px var(--font-body); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .plh small { font: 700 11.5px var(--font-body); color: var(--moss); }
+.pltick { width: 22px; height: 22px; flex: none; border-radius: 7px; border: 2px solid var(--moss); background: var(--paper); color: #fff; font: 700 12px var(--font-body); display: grid; place-items: center; padding: 0; cursor: pointer; }
+.plcard.done .pltick, .taughtbtn[aria-pressed="true"] .pltick { background: var(--moss); }
+.plbody { display: flex; flex-direction: column; gap: 4px; text-align: left; border: 0; background: none; padding: 0; color: inherit; font: inherit; cursor: pointer; min-width: 0; }
+.plbody:hover .pltopic { text-decoration: underline; text-underline-offset: 3px; } .plbody:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+.pltopic { font: 700 14px/1.3 var(--font-body); color: var(--ink); } .pltopic.none { font-style: italic; font-weight: 500; font-size: 13px; color: var(--muted); }
+.plmeta { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.plmeta .pg { font: 700 12px var(--font-body); font-style: normal; background: var(--surface); border: 2px solid var(--line2); border-radius: 99px; padding: 1px 9px; flex: none; }
+.plnote { font: 500 12px var(--font-body); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.plphone { display: none; }
+.plfoot { margin-top: 14px; }
+.pltwo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0; } .pcard .field { margin-bottom: 10px; }
+
+/* phone: the day strip and fields, like the first design */
+@media (max-width: 760px) {
+  .pltool, .plrows { display: none; } .plphone { display: block; }
+  .plnav2 .plnav { background: var(--surface); border: 2px solid var(--line2); border-radius: 18px; padding: 8px 10px; justify-content: space-between; } .plnav2 .plwk { min-width: 0; flex: 1; }
+  .plstrip { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 6px; margin: 14px 0; }
+  .pld { display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 66px; padding: 8px 0; border-radius: 14px; border: 2px solid var(--line2); background: var(--surface); color: var(--ink); font-family: var(--font-body); cursor: pointer; }
+  .pld b { font: 700 11px var(--font-brand); } .pld span { font: 700 19px var(--font-display); } .pld small { font: 700 10px var(--font-body); opacity: .85; }
+  .pld.today { border-color: var(--clay); } .pld.on { background: var(--clay); border-color: var(--clay); color: #fff; }
+  .plsel { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; } .plsel h2 { margin: 0; font: 700 20px var(--font-display); } .plsel small { color: var(--muted); font-weight: 600; }
+  .plform { padding: 0; overflow: hidden; border-radius: 20px; margin-bottom: 14px; gap: 0; }
+  .plform .plh { padding: 12px 16px; background: var(--k); color: #fff; } .plform .plh b, .plform .plh small { color: #fff; } .plform .plh b { font-size: 17px; } .plform .cdot { display: none; }
+  .plfields { padding: 16px; display: flex; flex-direction: column; gap: 12px; } .plfields .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .taughtbtn { display: flex; align-items: center; gap: 10px; border: 0; background: none; padding: 0; min-height: 44px; font: 700 14px var(--font-body); color: var(--moss); cursor: pointer; } .taughtbtn .pltick { width: 24px; height: 24px; }
+  .plbtns { display: flex; gap: 10px; margin-top: 6px; } .plbtns .btn { flex: 1; min-height: 48px; }
+}
+@media (max-width: 1560px) { .plbar { display: none; } .plwk { min-width: 160px; } .pltool { gap: 10px; } }
+@media (max-width: 980px) and (min-width: 761px) { .plcards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>
 </head>
 <body>
@@ -944,6 +993,12 @@ select, input[type="text"], input[type="date"], input[type="email"], input[type=
 <div class="pdlg" id="instdlg" role="dialog" aria-modal="true" aria-labelledby="insttitle" hidden><div class="pcard"><h3 id="insttitle">Install as an app</h3>
 <p class="hint">Chrome needs three small files next to index.html on GitHub. This is what it found:</p><ul class="instlist" id="instlist"></ul><p class="hint" id="instnote"></p>
 <div class="pbtns"><button type="button" class="btn" id="instclose">Close</button></div></div></div>
+<div class="pdlg" id="pldlg" role="dialog" aria-modal="true" aria-labelledby="pltitle" hidden><div class="pcard"><h3 id="pltitle">Plan</h3>
+<label class="field"><span>What to teach</span><input type="text" id="plTopic" autocomplete="off"></label>
+<div class="pltwo"><label class="field"><span>Pages</span><input type="text" id="plPages" autocomplete="off"></label><label class="field"><span>Homework</span><input type="text" id="plHome" autocomplete="off"></label></div>
+<label class="field"><span>Notes</span><textarea id="plNote" rows="4"></textarea></label>
+<label class="slipchk"><input type="checkbox" id="plDone"><span><b>Taught</b><small>Tick it once the lesson is done</small></span></label>
+<div class="pbtns"><button type="button" class="btn" id="plSave">Save</button><button type="button" class="btn ghost" id="plNo">Cancel</button></div></div></div>
 <div class="pdlg" id="attdlg" role="dialog" aria-modal="true" aria-labelledby="attttl" hidden><div class="pcard slipcard"><h3 id="attttl">Attendance slip</h3>
 <p class="hint">Choose the dates and tick the classes to put on one slip. Each student shows how many meetings they were present in that range. The range can cross months, for example the 26th of last month to the 25th of this month.</p>
 <div class="daterange"><label class="field"><span>From</span><input type="date" id="attfrom"></label><label class="field"><span>To</span><input type="date" id="attto"></label><button type="button" class="btn ghost small" id="attwhole">Whole month</button></div>
@@ -1055,7 +1110,7 @@ function exportLines(rows) {
   const STATUS = ['', 'P', 'A', 'S', 'I'];
   const STATUS_NAME = { P: 'Present', A: 'Absent', S: 'Sick', I: 'Permission' };
   const TYPE_ORDER = { regular: 0, fun: 1, exam: 2 };
-  const COLLS = ['classes', 'students', 'meetings', 'attendance', 'scores', 'work', 'settings'];
+  const COLLS = ['classes', 'students', 'meetings', 'attendance', 'scores', 'work', 'settings', 'plans'];
   const COLOR_NAMES = ['Moss', 'Clay brown', 'Tan', 'Sage', 'Caramel', 'Forest', 'Bark'];
   const BAND_LABEL = { excellent: 'Excellent', great: 'Very good', good: 'Good', fair: 'Fair', low: 'Needs practice' };
   const SYNC = {
@@ -1188,13 +1243,18 @@ function exportLines(rows) {
     const q = kind === 'firebase' ? db.collection('work').where('ym', '==', ymKey(ui.ym)) : db.collection('work');
     watch('work', q);
   }
+  function watchPlans() {
+    if (subs.plans) subs.plans();
+    const q = kind === 'firebase' ? db.collection('plans').where('wk', '==', ui.wk) : db.collection('plans');
+    watch('plans', q);
+  }
   function startWatching() {
     stopWatching();
     Object.keys(synced).forEach(k => delete synced[k]);
     ready = false; sync = 'connecting';
     slowT = setTimeout(() => { ready = true; if (sync !== 'ok') sync = 'slow'; scheduleRender(); }, 10000);
     ['classes', 'students', 'meetings', 'scores', 'settings'].forEach(n => watch(n, db.collection(n)));
-    watchAttendance(); watchWork();
+    watchAttendance(); watchWork(); watchPlans();
     if (kind === 'firebase') { watch('files', db.collection('files')); watch('folders', db.collection('folders')); }
   }
   function stopWatching() {
@@ -1493,6 +1553,133 @@ function exportLines(rows) {
     setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast('Image saved. Look in your downloads or gallery.');
   }
 
+  /* ---------- weekly planner ---------- */
+  const dkey = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  const addDays = (k, n) => { const d = dateParts(k); d.setDate(d.getDate() + n); return dkey(d); };
+  const mondayOf = k => addDays(k, -((dateParts(k).getDay() + 6) % 7));
+  ui.wk = mondayOf(todayKey()); ui.pday = todayKey(); ui.pSun = lsGet('reg-psun') === 'on';
+  const planKey = (cid, d) => cid + '_' + d;
+  const planOf = (cid, d) => data.plans.get(planKey(cid, d)) || {};
+  const weekDates = () => Array.from({ length: ui.pSun ? 7 : 6 }, (_, i) => addDays(ui.wk, i));
+  const classesOn = d => classesSorted().filter(c => hasDay(c, dateParts(d).getDay()));
+  function weekRange(dates) {
+    const a = dates[0], b = dates[dates.length - 1], same = a.slice(0, 7) === b.slice(0, 7);
+    return same ? fmt(a, { day: 'numeric' }) + ' – ' + fmt(b, { day: 'numeric', month: 'long', year: 'numeric' })
+      : fmt(a, { day: 'numeric', month: 'short', year: a.slice(0, 4) === b.slice(0, 4) ? undefined : 'numeric' }) + ' – ' + fmt(b, { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+  function savePlan(cid, d, patch) {
+    const old = planOf(cid, d);
+    const o = { classId: cid, date: d, wk: mondayOf(d), topic: old.topic || '', pages: old.pages || '', homework: old.homework || '', note: old.note || '', done: !!old.done };
+    Object.assign(o, patch);
+    if (!o.topic && !o.pages && !o.homework && !o.note && !o.done) { if (data.plans.has(planKey(cid, d))) write('plans', planKey(cid, d), null); return; }
+    write('plans', planKey(cid, d), o);
+  }
+  function setWeek(wk) {
+    if (wk === ui.wk) return;
+    ui.wk = wk; const tk = todayKey(); ui.pday = mondayOf(tk) === wk ? tk : wk;
+    if (kind === 'firebase' && db) { data.plans = new Map([...data.plans].filter(([id]) => dirty.has('plans/' + id))); watchPlans(); }
+    ui.anim = true; render();
+  }
+  function planCard(c, d) {
+    const p = planOf(c.id, d), has = (p.topic || '').trim(), a = `data-c="${esc(c.id)}" data-d="${d}"`, nm = esc(c.name);
+    return `<article class="plcard${p.done ? ' done' : ''}" style="--k:var(--cc${classColor(c)})"><div class="plh"><span class="cdot" aria-hidden="true"></span><b>${nm}</b><small>${esc(fmtH(lessonHours(c)))} h</small>
+      <button type="button" class="pltick" data-act="pldone" ${a} aria-pressed="${!!p.done}" aria-label="Mark ${nm} as taught">${p.done ? '✓' : ''}</button></div>
+      <button type="button" class="plbody" data-act="pledit" ${a} aria-label="Edit the plan for ${nm}"><span class="pltopic${has ? '' : ' none'}">${has ? esc(p.topic) : 'Tap to add what you will teach'}</span>
+      <span class="plmeta">${p.pages ? `<i class="pg">${esc(p.pages)}</i>` : ''}${p.note ? `<span class="plnote">${esc(p.note)}</span>` : ''}</span></button></article>`;
+  }
+  function planForm(c, d) {
+    const p = planOf(c.id, d), a = `data-chg="plf" data-c="${esc(c.id)}" data-d="${d}"`, fk = f => `data-fk="pl-${esc(c.id)}-${d}-${f}" data-f="${f}"`;
+    return `<article class="plcard plform${p.done ? ' done' : ''}" style="--k:var(--cc${classColor(c)})"><div class="plh"><span class="cdot" aria-hidden="true"></span><b>${esc(c.name)}</b><small>${esc(fmtH(lessonHours(c)))} h · ${studentsOf(c.id).length} students</small></div>
+      <div class="plfields"><label class="field"><span>What to teach</span><input type="text" ${a} ${fk('topic')} value="${esc(p.topic || '')}" autocomplete="off"></label>
+      <div class="two"><label class="field"><span>Pages</span><input type="text" ${a} ${fk('pages')} value="${esc(p.pages || '')}" autocomplete="off"></label>
+      <label class="field"><span>Homework</span><input type="text" ${a} ${fk('homework')} value="${esc(p.homework || '')}" autocomplete="off"></label></div>
+      <label class="field"><span>Notes</span><textarea rows="3" ${a} ${fk('note')}>${esc(p.note || '')}</textarea></label>
+      <button type="button" class="taughtbtn" data-act="pldone" data-c="${esc(c.id)}" data-d="${d}" aria-pressed="${!!p.done}"><span class="pltick">${p.done ? '✓' : ''}</span>${p.done ? 'Taught' : 'Mark as taught'}</button></div></article>`;
+  }
+  function plannerHTML() {
+    if (!classesSorted().length) return empty('No classes yet', 'Add your classes and their days first. The planner fills itself from your schedule.', 'Go to Classes and students', 'gotosetup');
+    const dates = weekDates(), tk = todayKey(), thisWk = mondayOf(tk);
+    let total = 0, planned = 0;
+    dates.forEach(d => classesOn(d).forEach(c => { total++; if ((planOf(c.id, d).topic || '').trim()) planned++; }));
+    const lab = ui.wk === thisWk ? 'This week' : ui.wk === addDays(thisWk, -7) ? 'Last week' : ui.wk === addDays(thisWk, 7) ? 'Next week' : 'Week of ' + fmt(ui.wk, { day: 'numeric', month: 'short' });
+    const nav = `<div class="plnav"><button type="button" class="sq" data-act="plprev" aria-label="Previous week">‹</button><div class="plwk"><small>${esc(lab.toUpperCase())}</small><b>${esc(weekRange(dates))}</b></div><button type="button" class="sq" data-act="plnext" aria-label="Next week">›</button></div>`;
+    const pct = total ? Math.round(planned / total * 100) : 0;
+    let h = `<div class="pltool">${nav}<button type="button" class="btn ghost small pltoday" data-act="pltoday">Today</button><div class="plspace"></div>
+      <span class="plprog">${planned} of ${total} lesson${total === 1 ? '' : 's'} planned</span><span class="plbar" aria-hidden="true"><i style="width:${pct}%"></i></span>
+      <button type="button" class="btn ghost small" data-act="plcopy">Copy week's plan</button><button type="button" class="btn small" data-act="plshare">Share as JPG</button></div>`;
+    h += '<div class="plrows">' + dates.map(d => {
+      const cs = classesOn(d), isT = d === tk, dt = dateParts(d);
+      return `<section class="plrow${isT ? ' today' : ''}" aria-label="${esc(fmt(d, { weekday: 'long', day: 'numeric', month: 'long' }))}"><header><b>${DAYS[dt.getDay()]}</b><span>${dt.getDate()}</span><small>${isT ? 'TODAY' : cs.length + (cs.length === 1 ? ' CLASS' : ' CLASSES')}</small></header>
+        <div class="plcards">${cs.length ? cs.map(c => planCard(c, d)).join('') : '<p class="plnone">No classes on ' + DAYS_LONG[dt.getDay()] + '.</p>'}</div></section>`;
+    }).join('') + '</div>';
+    const sel = dates.includes(ui.pday) ? ui.pday : dates[0], scs = classesOn(sel);
+    h += `<div class="plphone"><div class="plnav2">${nav}</div><div class="plstrip" role="group" aria-label="Choose a day">${dates.map(d => {
+      const n = classesOn(d).length;
+      return `<button type="button" class="pld${d === sel ? ' on' : ''}${d === tk ? ' today' : ''}" data-act="plday" data-d="${d}" aria-pressed="${d === sel}"><b>${DAYS[dateParts(d).getDay()]}</b><span>${dateParts(d).getDate()}</span><small>${n}</small></button>`;
+    }).join('')}</div>
+      <div class="plsel"><h2>${esc(fmt(sel, { weekday: 'long', day: 'numeric', month: 'long' }))}</h2><small>${scs.length} class${scs.length === 1 ? '' : 'es'}</small></div>
+      ${scs.length ? scs.map(c => planForm(c, sel)).join('') : '<p class="plnone">No classes on this day.</p>'}
+      <div class="plbtns"><button type="button" class="btn ghost" data-act="plcopy">Copy week's plan</button><button type="button" class="btn" data-act="plshare">Share as JPG</button></div></div>`;
+    h += `<p class="hint plfoot">Classes come from your schedule, sorted by level. <button type="button" class="linkbtn" data-act="plsun">${ui.pSun ? 'Hide Sunday' : 'Show Sunday'}</button></p>`;
+    if (ui.fallback) h += `<div class="fallback"><p>Your browser blocked automatic copying. Select the text below, then copy it.</p><textarea id="fbText" readonly>${esc(ui.fallback)}</textarea><div class="actions"><button type="button" class="btn ghost small" data-act="closefb">Close</button></div></div>`;
+    return h;
+  }
+  function planText() {
+    const dates = weekDates(); let t = 'Weekly plan, ' + weekRange(dates) + '\n';
+    dates.forEach(d => {
+      const cs = classesOn(d); if (!cs.length) return;
+      t += '\n' + fmt(d, { weekday: 'long', day: 'numeric', month: 'long' }) + '\n';
+      cs.forEach(c => {
+        const p = planOf(c.id, d), bits = [p.topic, p.pages, p.homework ? 'Homework: ' + p.homework : '', p.note].filter(Boolean);
+        t += '- ' + c.name + (bits.length ? ': ' + bits.join(' | ') : ': (not planned yet)') + (p.done ? ' [taught]' : '') + '\n';
+      });
+    });
+    return t.trim();
+  }
+  async function drawPlanImg() {
+    const TT = '"Mr Dafoe", "Brush Script MT", cursive', QS = 'Quicksand, Nunito, sans-serif';
+    try { await Promise.race([Promise.all([document.fonts.load('400 90px "Mr Dafoe"'), document.fonts.load('700 26px Quicksand'), document.fonts.load('500 22px Quicksand')]), new Promise(r => setTimeout(r, 1500))]); } catch (e) {}
+    const dates = weekDates(), W = 1400, PAD = 56, rowsInfo = dates.map(d => ({ d, cs: classesOn(d) }));
+    const bandH = r => Math.max(110, 34 + r.cs.length * 74);
+    const H = 260 + rowsInfo.reduce((a, r) => a + bandH(r) + 18, 0) + PAD - 18;
+    const SC = Math.min(2, Math.sqrt(14e6 / (W * H))), c = newCanvas(Math.round(W * SC), Math.round(H * SC)), x = c.getContext('2d'); x.scale(SC, SC);
+    x.fillStyle = '#E9E2D2'; x.fillRect(0, 0, W, H);
+    const txt = (t, xx, yy, f, col, al, ls) => { x.font = f; x.fillStyle = col; x.textAlign = al || 'left'; try { x.letterSpacing = ls || '0px'; } catch (e) {} x.fillText(t, xx, yy); try { x.letterSpacing = '0px'; } catch (e) {} };
+    const fit = (t, mw, f) => { x.font = f; if (x.measureText(t).width <= mw) return t; while (t.length > 1 && x.measureText(t + '…').width > mw) t = t.slice(0, -1); return t + '…'; };
+    txt('Weekly Plan', W / 2, 140, '400 110px ' + TT, '#3F4630', 'center'); txt(weekRange(dates).toUpperCase(), W / 2, 202, '700 26px ' + QS, '#6C7358', 'center', '6px');
+    let y = 250;
+    rowsInfo.forEach(r => {
+      const h = bandH(r), bw = W - PAD * 2;
+      x.save(); rrect(x, PAD, y, bw, h, 22); x.fillStyle = '#F2F1E5'; x.fill(); x.clip(); x.fillStyle = '#656D4A'; x.fillRect(PAD, y, 168, h); x.restore();
+      rrect(x, PAD + 1, y + 1, bw - 2, h - 2, 22); x.strokeStyle = '#B9BC9C'; x.lineWidth = 2; x.stroke();
+      const dt = dateParts(r.d); txt(DAYS[dt.getDay()], PAD + 84, y + h / 2 - 12, '700 28px Amaranth, ' + QS, '#fff', 'center'); txt(String(dt.getDate()), PAD + 84, y + h / 2 + 34, '700 54px ' + QS, '#fff', 'center');
+      if (!r.cs.length) txt('No classes', PAD + 200, y + h / 2 + 8, '600 24px ' + QS, '#656D4A');
+      r.cs.forEach((cl, i) => {
+        const p = planOf(cl.id, r.d), ly = y + 40 + i * 74, tx = PAD + 200, mw = bw - 168 - 60;
+        x.fillStyle = (getComputedStyle(document.documentElement).getPropertyValue('--cc' + classColor(cl)) || '#656D4A').trim() || '#656D4A'; x.beginPath(); x.arc(tx + 9, ly - 8, 9, 0, 7); x.fill();
+        txt(cl.name + '  ·  ' + fmtH(lessonHours(cl)) + ' h' + (p.done ? '  ✓ taught' : ''), tx + 30, ly, '700 26px ' + QS, '#333D29');
+        const bits = [p.topic, p.pages, p.homework ? 'HW: ' + p.homework : '', p.note].filter(Boolean).join('  ·  ') || 'Not planned yet';
+        txt(fit(bits, mw - 30, '500 22px ' + QS), tx + 30, ly + 32, '500 22px ' + QS, p.topic ? '#4E5638' : '#7B8162');
+      });
+      y += h + 18;
+    });
+    return await new Promise(res => c.toBlob(res, 'image/jpeg', 0.93));
+  }
+  async function sharePlanImg() {
+    toast('Making the image…');
+    const blob = await drawPlanImg(), f = new File([blob], 'weekly-plan-' + ui.wk + '.jpg', { type: 'image/jpeg' });
+    try { if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: 'Weekly plan' }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast('Image saved. Look in your downloads or gallery.');
+  }
+  const planEd = { c: null, d: null };
+  function openPlan(cid, d) {
+    const c = data.classes.get(cid); if (!c) return; const p = planOf(cid, d); planEd.c = cid; planEd.d = d;
+    $id('pltitle').textContent = c.name + ' · ' + fmt(d, { weekday: 'long', day: 'numeric', month: 'long' });
+    $id('plTopic').value = p.topic || ''; $id('plPages').value = p.pages || ''; $id('plHome').value = p.homework || ''; $id('plNote').value = p.note || ''; $id('plDone').checked = !!p.done;
+    $id('pldlg').hidden = false; $id('plTopic').focus();
+  }
+  const closePlan = () => { $id('pldlg').hidden = true; };
+
   /* ---------- reminders ---------- */
   const rem = { on: true, time: '15:00' };
   try { Object.assign(rem, JSON.parse(lsGet('reg-rem') || '{}')); } catch (e) {}
@@ -1546,7 +1733,7 @@ function exportLines(rows) {
     const h = new Date().getHours();
     return (h < 5 || h >= 18 ? 'Good evening' : h < 11 ? 'Good morning' : h < 15 ? 'Welcome to class' : 'Good afternoon') + ', Ms Yesi!';
   }
-  const TABNAME = { attendance: 'Attendance', scores: 'Scores & notes', library: 'Library', work: 'Work hours', setup: 'Classes and students' };
+  const TABNAME = { planner: 'Weekly planner', attendance: 'Attendance', scores: 'Scores & notes', library: 'Library', work: 'Work hours', setup: 'Classes and students' };
   function headerHTML(hasNav) {
     const showSync = !(kind === 'firebase' && authState !== 'in') && !fatal;
     const kick = hasNav ? new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) + ' · ' + (TABNAME[ui.tab] || 'Attendance') : 'Teaching Journal';
@@ -1572,6 +1759,7 @@ function exportLines(rows) {
   }
   const svgI = d => '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
   const NAVICON = {
+    planner: svgI('<rect x="3.5" y="4.5" width="17" height="15.5" rx="2.5"/><path d="M9 4.5V20M13 9.5h4.5M13 13.5h4.5"/>'),
     attendance: svgI('<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17M9 15l2 2 4-4"/>'),
     scores: svgI('<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.7 1-5.9-4.3-4.1 5.9-.8z"/>'),
     library: svgI('<path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/>'),
@@ -1594,7 +1782,7 @@ function exportLines(rows) {
     document.body.style.overflow = ui.drawer ? 'hidden' : '';
   }
   function navHTML() {
-    const t = [['attendance', 'Attendance'], ['scores', 'Scores & notes']];
+    const t = [['attendance', 'Attendance'], ['planner', 'Weekly planner'], ['scores', 'Scores & notes']];
     if (kind === 'firebase') t.push(['library', 'Library']);
     t.push(['work', 'Work hours']);
     t.push(['setup', 'Classes and students']);
@@ -2816,6 +3004,7 @@ function exportLines(rows) {
     else if (kind === 'firebase' && authState === 'unknown') body = loading;
     else if (kind === 'firebase' && authState === 'out') body = loginHTML();
     else if (!ready || !kind) body = loading;
+    else if (ui.tab === 'planner') body = navHTML() + `<div class="view${rise}">` + plannerHTML() + '</div>';
     else if (ui.tab === 'work') body = navHTML() + `<div class="view${rise}">` + workHTML() + '</div>';
     else if (ui.tab === 'library' && kind === 'firebase') body = navHTML() + `<div class="view${rise}">` + libraryHTML() + '</div>' + sheetHTML();
     else if (!c) {
@@ -2921,6 +3110,15 @@ function exportLines(rows) {
     switch (name) {
       case 'wform': ui.wForm = ui.wForm === t.dataset.k ? null : t.dataset.k; render(); break;
       case 'wsettings': ui.wSet = !ui.wSet; lsSet('reg-wrates', ui.wSet ? 'on' : 'off'); render(); break;
+      case 'plprev': setWeek(addDays(ui.wk, -7)); break;
+      case 'plnext': setWeek(addDays(ui.wk, 7)); break;
+      case 'pltoday': setWeek(mondayOf(todayKey())); ui.pday = todayKey(); render(); break;
+      case 'plday': ui.pday = t.dataset.d; render(); break;
+      case 'pledit': openPlan(t.dataset.c, t.dataset.d); break;
+      case 'pldone': savePlan(t.dataset.c, t.dataset.d, { done: !planOf(t.dataset.c, t.dataset.d).done }); break;
+      case 'plcopy': copyText(planText(), 'Weekly plan'); break;
+      case 'plshare': sharePlanImg(); break;
+      case 'plsun': ui.pSun = !ui.pSun; lsSet('reg-psun', ui.pSun ? 'on' : 'off'); render(); break;
       case 'day': ui.day = t.dataset.d === 'all' ? 'all' : Number(t.dataset.d); ui.anim = true; render(); break;
       case 'dayall': ui.day = 'all'; render(); break;
       case 'attslip': openAtt(); break;
@@ -3087,6 +3285,7 @@ function exportLines(rows) {
   }
   function changed(what, t) {
     switch (what) {
+      case 'plf': savePlan(t.dataset.c, t.dataset.d, { [t.dataset.f]: t.value.trim() }); break;
       case 'mcls': if (t.checked) ui.mSkip.delete(t.value); else ui.mSkip.add(t.value); break;
       case 'sc': {
         const key = editScore(t.dataset.s, d => setSpeaking(d, t.value));
@@ -3176,6 +3375,9 @@ function exportLines(rows) {
   document.getElementById('pdno').addEventListener('click', closePrintDlg);
   const closeSlip = () => { $id('slipdlg').hidden = true; if (slip.url) { URL.revokeObjectURL(slip.url); slip.url = null; } };
   $id('sliplist').addEventListener('change', e => { const t = e.target; if (!t.dataset || !t.dataset.k) return; slip.on[t.dataset.k] = t.checked; lsSet('reg-slip', JSON.stringify(slip.on)); refreshSlip(); });
+  $id('plSave').addEventListener('click', () => { savePlan(planEd.c, planEd.d, { topic: $id('plTopic').value.trim(), pages: $id('plPages').value.trim(), homework: $id('plHome').value.trim(), note: $id('plNote').value.trim(), done: $id('plDone').checked }); closePlan(); });
+  $id('plNo').addEventListener('click', closePlan);
+  $id('pldlg').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.type === 'text') { e.preventDefault(); $id('plSave').click(); } });
   const closeAtt = () => { $id('attdlg').hidden = true; if (aslip.url) { URL.revokeObjectURL(aslip.url); aslip.url = null; } };
   $id('attlist').addEventListener('change', e => { const t = e.target; if (!t.dataset || !t.dataset.k) return; if (t.checked) aslip.off.delete(t.dataset.k); else aslip.off.add(t.dataset.k); lsSet('reg-attoff', JSON.stringify([...aslip.off])); refreshAtt(); });
   ['attfrom', 'attto'].forEach(i => $id(i).addEventListener('change', refreshAtt));
@@ -3183,7 +3385,7 @@ function exportLines(rows) {
   $id('attno').addEventListener('click', closeAtt); $id('attshare').addEventListener('click', shareAtt); $id('attsave').addEventListener('click', saveAtt);
   $id('slipno').addEventListener('click', closeSlip); $id('slipshare').addEventListener('click', shareSlip); $id('slipsave').addEventListener('click', saveSlip);
   document.getElementById('prRange').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); if (!document.getElementById('pdgo').disabled) doPrint(); } });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$id('attdlg').hidden) closeAtt(); else if (!$id('slipdlg').hidden) closeSlip(); else if (!document.getElementById('instdlg').hidden) document.getElementById('instdlg').hidden = true; else if (!document.getElementById('pdlg').hidden) closePrintDlg(); else if (!document.getElementById('docview').hidden) closeDoc(); else if (ui.drawer) setDrawer(false); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$id('pldlg').hidden) closePlan(); else if (!$id('attdlg').hidden) closeAtt(); else if (!$id('slipdlg').hidden) closeSlip(); else if (!document.getElementById('instdlg').hidden) document.getElementById('instdlg').hidden = true; else if (!document.getElementById('pdlg').hidden) closePrintDlg(); else if (!document.getElementById('docview').hidden) closeDoc(); else if (ui.drawer) setDrawer(false); } });
   // Swipe: from the left edge opens the menu, a swipe to the left closes it.
   let sw = null;
   document.addEventListener('touchstart', e => { const t = e.touches[0]; sw = e.touches.length === 1 ? { x: t.clientX, y: t.clientY } : null; }, { passive: true });

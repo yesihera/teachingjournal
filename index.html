@@ -571,6 +571,7 @@ body:has(.lsheet) .wrap { padding-bottom: 150px; }
 .wbtns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
 .slipcard { max-height: calc(100vh - 32px); overflow-y: auto; }
 .sliplist { display: flex; flex-direction: column; gap: 8px; }
+.daterange { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin: 6px 0 12px; }
 .slipchk { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border: 2px solid var(--btn-edge); border-radius: 14px; background: var(--bg); cursor: pointer; }
 .slipchk.off { opacity: .55; cursor: default; }
 .slipchk input, .chkrow input { width: 20px; height: 20px; flex: none; accent-color: var(--btn-edge); }
@@ -934,7 +935,8 @@ select, input[type="text"], input[type="date"], input[type="email"], input[type=
 <p class="hint">Chrome needs three small files next to index.html on GitHub. This is what it found:</p><ul class="instlist" id="instlist"></ul><p class="hint" id="instnote"></p>
 <div class="pbtns"><button type="button" class="btn" id="instclose">Close</button></div></div></div>
 <div class="pdlg" id="attdlg" role="dialog" aria-modal="true" aria-labelledby="attttl" hidden><div class="pcard slipcard"><h3 id="attttl">Attendance slip</h3>
-<p class="hint">Tick the classes to put on one slip. Each student shows how many meetings they were present this month.</p>
+<p class="hint">Choose the dates and tick the classes to put on one slip. Each student shows how many meetings they were present in that range. Dates stay inside the month you are viewing, so change the month first for another one.</p>
+<div class="daterange"><label class="field"><span>From</span><input type="date" id="attfrom"></label><label class="field"><span>To</span><input type="date" id="attto"></label><button type="button" class="btn ghost small" id="attwhole">Whole month</button></div>
 <div id="attlist" class="sliplist"></div><p id="attinfo" class="sliptot" role="status"></p>
 <div class="slipprev"><img id="attimg" alt="Preview of the attendance slip" hidden></div>
 <div class="pbtns"><button type="button" class="btn" id="attshare" hidden>📤 Share</button><button type="button" class="btn" id="attsave">⬇️ Save JPG</button><button type="button" class="btn ghost" id="attno">Close</button></div></div></div>
@@ -1384,11 +1386,23 @@ function exportLines(rows) {
   /* ---------- attendance slip (one JPG with the classes you tick) ---------- */
   const ASLIP_COL = [['#656D4A', '#FFFFFF'], ['#7F4F24', '#FFFFFF'], ['#A68A64', '#2E2412'], ['#A4AC86', '#2B3320'], ['#936639', '#FFFFFF'], ['#414833', '#FFFFFF'], ['#582F0E', '#FFFFFF']];
   const aslip = { off: new Set((() => { try { return JSON.parse(lsGet('reg-attoff') || '[]'); } catch (e) { return []; } })()), blob: null, url: null, seq: 0, fontTries: 0 };
+  const attRange = () => {
+    const ym = ymKey(ui.ym), last = new Date(ui.ym.y, ui.ym.m + 1, 0).getDate();
+    let a = ($id('attfrom') && $id('attfrom').value) || ym + '-01', b = ($id('attto') && $id('attto').value) || ym + '-' + pad(last);
+    if (!a.startsWith(ym)) a = ym + '-01'; if (!b.startsWith(ym)) b = ym + '-' + pad(last);
+    if (a > b) { const t = a; a = b; b = t; }
+    return { a, b, whole: a === ym + '-01' && b === ym + '-' + pad(last) };
+  };
   function attData(c) {
-    const ms = meetingsFor(c.id, ui.ym);
+    const R = attRange(), ms = meetingsFor(c.id, ui.ym).filter(m => m.date >= R.a && m.date <= R.b);
     return { c, meets: ms.length, rows: studentsOf(c.id).map(s => ({ name: s.name, n: ms.filter(m => statusOf(m.id, s.id) === 'P').length })) };
   }
   const attChosen = () => classesSorted().filter(c => !aslip.off.has(c.id) && studentsOf(c.id).length).map(attData);
+  function attSub() {
+    const R = attRange(); if (R.whole) return monthLabel(ui.ym).toUpperCase();
+    const f = d => fmt(d, { day: 'numeric', month: 'short' });
+    return (f(R.a) + ' – ' + f(R.b) + ' ' + ui.ym.y).toUpperCase();
+  }
   async function drawAttSlip(list) {
     const TT = '"Mr Dafoe", "Brush Script MT", cursive', QS = 'Quicksand, Nunito, sans-serif';
     if (aslip.fontTries < 2) { aslip.fontTries++; try { await Promise.race([Promise.all([document.fonts.load('400 90px "Mr Dafoe"'), document.fonts.load('700 28px Quicksand'), document.fonts.load('500 26px Quicksand')]), new Promise(r => setTimeout(r, 1500))]); } catch (e) {} }
@@ -1401,7 +1415,7 @@ function exportLines(rows) {
     x.fillStyle = '#E8E8D8'; x.fillRect(0, 0, W, H);
     const txt = (t, xx, yy, font, col, al, ls) => { x.font = font; x.fillStyle = col; x.textAlign = al || 'left'; try { x.letterSpacing = ls || '0px'; } catch (e) {} x.fillText(t, xx, yy); try { x.letterSpacing = '0px'; } catch (e) {} };
     txt('Attendance Slip', W / 2, 150, '400 128px ' + TT, '#3F4630', 'center');
-    txt(monthLabel(ui.ym).toUpperCase(), W / 2, 212, '700 27px ' + QS, '#6C7358', 'center', '7px');
+    txt(attSub(), W / 2, 212, '700 27px ' + QS, '#6C7358', 'center', '7px');
     put.forEach(pl => {
       const d = pl.d, px = PAD + pl.col * (CW + GAP), py = TOP + pl.y, ch = cardH(d), col = ASLIP_COL[classColor(d.c)] || ASLIP_COL[0];
       x.save(); rrect(x, px, py, CW, ch, 18); x.fillStyle = '#F2F1E5'; x.fill(); x.clip(); x.fillStyle = col[0]; x.fillRect(px, py, CW, HEAD); x.restore();
@@ -1419,10 +1433,10 @@ function exportLines(rows) {
     return await new Promise(res => c.toBlob(res, 'image/jpeg', 0.93));
   }
   async function refreshAtt() {
-    const my = ++aslip.seq, list = attChosen(), img = $id('attimg'), info = $id('attinfo');
+    const R0 = attRange(), my = ++aslip.seq, list = attChosen(), img = $id('attimg'), info = $id('attinfo');
     ['attshare', 'attsave'].forEach(i => { const b = $id(i); if (b) b.disabled = !list.length; });
     if (!list.length) { img.hidden = true; info.textContent = 'Tick at least one class to make the slip.'; aslip.blob = null; return; }
-    info.textContent = list.length + ' class' + (list.length === 1 ? '' : 'es') + ' on the slip';
+    info.textContent = list.length + ' class' + (list.length === 1 ? '' : 'es') + ' on the slip · ' + (R0.whole ? monthLabel(ui.ym) : fmt(R0.a, { day: 'numeric', month: 'short' }) + ' – ' + fmt(R0.b, { day: 'numeric', month: 'short' }));
     const blob = await drawAttSlip(list); if (my !== aslip.seq) return;
     if (aslip.url) URL.revokeObjectURL(aslip.url);
     aslip.blob = blob; aslip.url = URL.createObjectURL(blob); img.src = aslip.url; img.hidden = false;
@@ -1430,6 +1444,9 @@ function exportLines(rows) {
   function openAtt() {
     const list = $id('attlist'); list.textContent = '';
     $id('attttl').textContent = 'Attendance slip · ' + monthLabel(ui.ym);
+    const ym = ymKey(ui.ym), last = ym + '-' + pad(new Date(ui.ym.y, ui.ym.m + 1, 0).getDate());
+    ['attfrom', 'attto'].forEach(i => { const e = $id(i); e.min = ym + '-01'; e.max = last; });
+    $id('attfrom').value = ym + '-01'; $id('attto').value = last;
     classesSorted().forEach(c => {
       const n = studentsOf(c.id).length, has = n > 0, lab = document.createElement('label'); lab.className = 'slipchk' + (has ? '' : ' off');
       const cb = document.createElement('input'); cb.type = 'checkbox'; cb.dataset.k = c.id; cb.checked = has && !aslip.off.has(c.id); cb.disabled = !has;
@@ -3136,6 +3153,8 @@ function exportLines(rows) {
   $id('sliplist').addEventListener('change', e => { const t = e.target; if (!t.dataset || !t.dataset.k) return; slip.on[t.dataset.k] = t.checked; lsSet('reg-slip', JSON.stringify(slip.on)); refreshSlip(); });
   const closeAtt = () => { $id('attdlg').hidden = true; if (aslip.url) { URL.revokeObjectURL(aslip.url); aslip.url = null; } };
   $id('attlist').addEventListener('change', e => { const t = e.target; if (!t.dataset || !t.dataset.k) return; if (t.checked) aslip.off.delete(t.dataset.k); else aslip.off.add(t.dataset.k); lsSet('reg-attoff', JSON.stringify([...aslip.off])); refreshAtt(); });
+  ['attfrom', 'attto'].forEach(i => $id(i).addEventListener('change', refreshAtt));
+  $id('attwhole').addEventListener('click', () => { const ym = ymKey(ui.ym); $id('attfrom').value = ym + '-01'; $id('attto').value = ym + '-' + pad(new Date(ui.ym.y, ui.ym.m + 1, 0).getDate()); refreshAtt(); });
   $id('attno').addEventListener('click', closeAtt); $id('attshare').addEventListener('click', shareAtt); $id('attsave').addEventListener('click', saveAtt);
   $id('slipno').addEventListener('click', closeSlip); $id('slipshare').addEventListener('click', shareSlip); $id('slipsave').addEventListener('click', saveSlip);
   document.getElementById('prRange').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); if (!document.getElementById('pdgo').disabled) doPrint(); } });

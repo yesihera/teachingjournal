@@ -935,7 +935,7 @@ select, input[type="text"], input[type="date"], input[type="email"], input[type=
 <p class="hint">Chrome needs three small files next to index.html on GitHub. This is what it found:</p><ul class="instlist" id="instlist"></ul><p class="hint" id="instnote"></p>
 <div class="pbtns"><button type="button" class="btn" id="instclose">Close</button></div></div></div>
 <div class="pdlg" id="attdlg" role="dialog" aria-modal="true" aria-labelledby="attttl" hidden><div class="pcard slipcard"><h3 id="attttl">Attendance slip</h3>
-<p class="hint">Choose the dates and tick the classes to put on one slip. Each student shows how many meetings they were present in that range. Dates stay inside the month you are viewing, so change the month first for another one.</p>
+<p class="hint">Choose the dates and tick the classes to put on one slip. Each student shows how many meetings they were present in that range. The range can cross months, for example the 26th of last month to the 25th of this month.</p>
 <div class="daterange"><label class="field"><span>From</span><input type="date" id="attfrom"></label><label class="field"><span>To</span><input type="date" id="attto"></label><button type="button" class="btn ghost small" id="attwhole">Whole month</button></div>
 <div id="attlist" class="sliplist"></div><p id="attinfo" class="sliptot" role="status"></p>
 <div class="slipprev"><img id="attimg" alt="Preview of the attendance slip" hidden></div>
@@ -1385,23 +1385,35 @@ function exportLines(rows) {
 
   /* ---------- attendance slip (one JPG with the classes you tick) ---------- */
   const ASLIP_COL = [['#656D4A', '#FFFFFF'], ['#7F4F24', '#FFFFFF'], ['#A68A64', '#2E2412'], ['#A4AC86', '#2B3320'], ['#936639', '#FFFFFF'], ['#414833', '#FFFFFF'], ['#582F0E', '#FFFFFF']];
-  const aslip = { off: new Set((() => { try { return JSON.parse(lsGet('reg-attoff') || '[]'); } catch (e) { return []; } })()), blob: null, url: null, seq: 0, fontTries: 0 };
+  const aslip = { off: new Set((() => { try { return JSON.parse(lsGet('reg-attoff') || '[]'); } catch (e) { return []; } })()), blob: null, url: null, seq: 0, fontTries: 0, extra: new Map(), months: new Set() };
   const attRange = () => {
-    const ym = ymKey(ui.ym), last = new Date(ui.ym.y, ui.ym.m + 1, 0).getDate();
-    let a = ($id('attfrom') && $id('attfrom').value) || ym + '-01', b = ($id('attto') && $id('attto').value) || ym + '-' + pad(last);
-    if (!a.startsWith(ym)) a = ym + '-01'; if (!b.startsWith(ym)) b = ym + '-' + pad(last);
+    const ym = ymKey(ui.ym), last = ym + '-' + pad(new Date(ui.ym.y, ui.ym.m + 1, 0).getDate());
+    let a = ($id('attfrom') && $id('attfrom').value) || ym + '-01', b = ($id('attto') && $id('attto').value) || last;
     if (a > b) { const t = a; a = b; b = t; }
-    return { a, b, whole: a === ym + '-01' && b === ym + '-' + pad(last) };
+    return { a, b, whole: a === ym + '-01' && b === last };
   };
+  // other months are read once when the slip needs them (online storage only keeps the viewed month open)
+  async function loadAttMonths(R) {
+    if (kind !== 'firebase') return;
+    const need = []; let y = Number(R.a.slice(0, 4)), m = Number(R.a.slice(5, 7)) - 1;
+    const endKey = R.b.slice(0, 7);
+    for (let i = 0; i < 120; i++) { const k = y + '-' + pad(m + 1); if (k > endKey) break; if (k !== ymKey(ui.ym) && !aslip.months.has(k)) need.push(k); if (++m > 11) { m = 0; y++; } }
+    await Promise.all(need.map(async k => {
+      const snap = await db.collection('attendance').where('ym', '==', k).get();
+      snap.docs.forEach(d => aslip.extra.set(d.id, d.data())); aslip.months.add(k);
+    }));
+  }
+  const attStatus = (mid, sid) => { const k = mid + '_' + sid; const a = data.attendance.get(k) || aslip.extra.get(k); return a && a.status ? a.status : ''; };
   function attData(c) {
-    const R = attRange(), ms = meetingsFor(c.id, ui.ym).filter(m => m.date >= R.a && m.date <= R.b);
-    return { c, meets: ms.length, rows: studentsOf(c.id).map(s => ({ name: s.name, n: ms.filter(m => statusOf(m.id, s.id) === 'P').length })) };
+    const R = attRange(), ms = [...data.meetings.values()].filter(m => m.classId === c.id && m.date >= R.a && m.date <= R.b).sort(sortMeetings);
+    return { c, meets: ms.length, rows: studentsOf(c.id).map(s => ({ name: s.name, n: ms.filter(m => attStatus(m.id, s.id) === 'P').length })) };
   }
   const attChosen = () => classesSorted().filter(c => !aslip.off.has(c.id) && studentsOf(c.id).length).map(attData);
+  function attFmt(d, yr) { return fmt(d, yr ? { day: 'numeric', month: 'short', year: 'numeric' } : { day: 'numeric', month: 'short' }); }
   function attSub() {
     const R = attRange(); if (R.whole) return monthLabel(ui.ym).toUpperCase();
-    const f = d => fmt(d, { day: 'numeric', month: 'short' });
-    return (f(R.a) + ' – ' + f(R.b) + ' ' + ui.ym.y).toUpperCase();
+    const same = R.a.slice(0, 4) === R.b.slice(0, 4);
+    return (same ? attFmt(R.a) + ' – ' + attFmt(R.b) + ' ' + R.b.slice(0, 4) : attFmt(R.a, true) + ' – ' + attFmt(R.b, true)).toUpperCase();
   }
   async function drawAttSlip(list) {
     const TT = '"Mr Dafoe", "Brush Script MT", cursive', QS = 'Quicksand, Nunito, sans-serif';
@@ -1414,7 +1426,8 @@ function exportLines(rows) {
     const c = newCanvas(Math.round(W * SC), Math.round(H * SC)), x = c.getContext('2d'); x.scale(SC, SC);
     x.fillStyle = '#E8E8D8'; x.fillRect(0, 0, W, H);
     const txt = (t, xx, yy, font, col, al, ls) => { x.font = font; x.fillStyle = col; x.textAlign = al || 'left'; try { x.letterSpacing = ls || '0px'; } catch (e) {} x.fillText(t, xx, yy); try { x.letterSpacing = '0px'; } catch (e) {} };
-    txt('Attendance Slip', W / 2, 150, '400 128px ' + TT, '#3F4630', 'center');
+    let tfs = 128; x.font = '400 ' + tfs + 'px ' + TT; while (x.measureText('Attendance Slip').width > W - PAD * 2 && tfs > 50) { tfs -= 4; x.font = '400 ' + tfs + 'px ' + TT; }
+    txt('Attendance Slip', W / 2, 150, '400 ' + tfs + 'px ' + TT, '#3F4630', 'center');
     txt(attSub(), W / 2, 212, '700 27px ' + QS, '#6C7358', 'center', '7px');
     put.forEach(pl => {
       const d = pl.d, px = PAD + pl.col * (CW + GAP), py = TOP + pl.y, ch = cardH(d), col = ASLIP_COL[classColor(d.c)] || ASLIP_COL[0];
@@ -1436,8 +1449,10 @@ function exportLines(rows) {
     const R0 = attRange(), my = ++aslip.seq, list = attChosen(), img = $id('attimg'), info = $id('attinfo');
     ['attshare', 'attsave'].forEach(i => { const b = $id(i); if (b) b.disabled = !list.length; });
     if (!list.length) { img.hidden = true; info.textContent = 'Tick at least one class to make the slip.'; aslip.blob = null; return; }
-    info.textContent = list.length + ' class' + (list.length === 1 ? '' : 'es') + ' on the slip · ' + (R0.whole ? monthLabel(ui.ym) : fmt(R0.a, { day: 'numeric', month: 'short' }) + ' – ' + fmt(R0.b, { day: 'numeric', month: 'short' }));
-    const blob = await drawAttSlip(list); if (my !== aslip.seq) return;
+    info.textContent = list.length + ' class' + (list.length === 1 ? '' : 'es') + ' on the slip · ' + (R0.whole ? monthLabel(ui.ym) : attFmt(R0.a) + ' – ' + attFmt(R0.b));
+    info.textContent += ' · loading…'; try { await loadAttMonths(R0); } catch (e) { info.textContent = 'Could not read the other months. Check your connection.'; return; }
+    if (my !== aslip.seq) return; const list2 = attChosen(); info.textContent = info.textContent.replace(' · loading…', '');
+    const blob = await drawAttSlip(list2); if (my !== aslip.seq) return;
     if (aslip.url) URL.revokeObjectURL(aslip.url);
     aslip.blob = blob; aslip.url = URL.createObjectURL(blob); img.src = aslip.url; img.hidden = false;
   }
@@ -1445,13 +1460,13 @@ function exportLines(rows) {
     const list = $id('attlist'); list.textContent = '';
     $id('attttl').textContent = 'Attendance slip · ' + monthLabel(ui.ym);
     const ym = ymKey(ui.ym), last = ym + '-' + pad(new Date(ui.ym.y, ui.ym.m + 1, 0).getDate());
-    ['attfrom', 'attto'].forEach(i => { const e = $id(i); e.min = ym + '-01'; e.max = last; });
+    aslip.extra.clear(); aslip.months.clear();
     $id('attfrom').value = ym + '-01'; $id('attto').value = last;
     classesSorted().forEach(c => {
       const n = studentsOf(c.id).length, has = n > 0, lab = document.createElement('label'); lab.className = 'slipchk' + (has ? '' : ' off');
       const cb = document.createElement('input'); cb.type = 'checkbox'; cb.dataset.k = c.id; cb.checked = has && !aslip.off.has(c.id); cb.disabled = !has;
       const sp = document.createElement('span'), b = document.createElement('b'), sm = document.createElement('small');
-      b.textContent = c.name; sm.textContent = has ? n + ' student' + (n === 1 ? '' : 's') + ' · ' + meetingsFor(c.id, ui.ym).length + ' meetings this month' : 'no students yet';
+      b.textContent = c.name; sm.textContent = has ? n + ' student' + (n === 1 ? '' : 's') : 'no students yet';
       sp.append(b, sm); lab.append(cb, sp); list.append(lab);
     });
     $id('attshare').hidden = !(navigator.canShare && navigator.share);
